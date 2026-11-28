@@ -1,8 +1,11 @@
 #!/bin/bash
 set -uo pipefail
 
-command=$(jq -r '.tool_input.command // empty')
+input=$(cat)
+command=$(jq -r '.tool_input.command // empty' <<<"$input")
 [ -n "$command" ] || exit 0
+cwd=$(jq -r '.cwd // empty' <<<"$input")
+cwd=${cwd:-$PWD}
 
 block() {
   echo "Blocked by house-rules guard: $1. Ask the user to run it themselves if it is intended." >&2
@@ -20,6 +23,16 @@ while IFS= read -r segment; do
     [[ "$segment" =~ [[:space:]](-f|--force|--force-with-lease)([[:space:]=]|$) ]] && block "force push"
     [[ "$segment" =~ [[:space:]]\+[^[:space:]]+ ]] && block "force push (+refspec)"
     [[ "$segment" =~ [[:space:]:](main|master)([[:space:]]|$) ]] && block "push to the default branch"
+  fi
+
+  # Secret scan of the staged changes before an agent commits. Skipped where gitleaks is not installed.
+  if [[ "$segment" =~ (^|[[:space:]])git([[:space:]]+-C[[:space:]]+([^[:space:]]+))?[[:space:]]+commit([[:space:]]|$) ]] && command -v gitleaks >/dev/null; then
+    repo="${BASH_REMATCH[3]:-$cwd}"
+    [[ "$repo" == /* ]] || repo="$cwd/$repo"
+    if ! report=$(cd "$repo" 2>/dev/null && gitleaks git --staged --redact --no-banner --log-level error 2>&1); then
+      echo "$report" >&2
+      block "gitleaks found a secret in the staged changes (unstage it, or add a .gitleaksignore entry if it is a false positive)"
+    fi
   fi
 
   [[ "$segment" =~ (^|[[:space:]])wrangler[[:space:]]+deploy([[:space:]]|$) ]] && block "wrangler deploy (deploys go through CI)"

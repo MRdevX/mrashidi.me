@@ -1,12 +1,12 @@
 {
   "source": "github.com/MRdevX/house-rules",
-  "commit": "f973915210a7434836f839baa58b4356dca69743",
+  "commit": "9c24ac95d404206142a86e548ef22c793751d5e5",
   "files": {
     ".agents/house-rules.md": "605eb9a37445d426b42f460d87d94a7252648779ce9611f32036709b9a9d4838",
     ".agents/cloud-session-start.sh": "2c498095de6fd79daa7c6b8298a328ed675582aecc6f55e7cfab71e5bff1f1af",
     ".agents/ticket-format.md": "692353cfa0fae81dc6fe54e69a3b13939bc0284586de4877b09c9c048ddeb0b0",
     ".agents/hooks/format-on-edit.sh": "0283d76293373c6e6ae645970ac63b16a233da7024607685123476d59c8d572d",
-    ".agents/hooks/guard-bash.sh": "935e6add2ac2924a838713823b255d3b115d91bdd3a80f1dd80174d5cc8020a5",
+    ".agents/hooks/guard-bash.sh": "9115e905e185ab28ae22fca7df7ed841aadbfa93df4cfb571c3b85c319063cd5",
     ".agents/hooks/post-compact.sh": "acce494a6eb4e1207fcd4cb884230dc24a5cba704523bff519e405e91be02884",
     ".agents/loop/agent-loop.mjs": "f656bb307dc1ad3e87ae388b26edbc6e21125914340acee4fa9fa553c4f4f4ba",
     ".agents/loop/agent-merge.mjs": "1e3147370b30746a64228527ebdafc2088d169466d533bb8b3b5a06b53345792",
