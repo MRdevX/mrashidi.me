@@ -1,13 +1,13 @@
 # Ticket format
 
-What a ticket looks like when an agent can finish it unattended. The `mr-ticket-loop` skill
-judges every ticket against this page before spending a model on it, and `mr-ticket-refine`
+What a ticket looks like when an agent can finish it unattended. The `autopilot` skill
+judges every ticket against this page before spending a model on it, and `refine`
 rewrites tickets to it. People writing tickets by hand follow the same page.
 
-Vendored from `github.com/MRdevX/house-rules`; never edit the copy. What differs per project
+Vendored from `github.com/MRdevX/capo`; never edit the copy. What differs per project
 lives in `docs/agent/ticket-loop.md` (surfaces, gate line per surface, skill per surface, size
 line, devices) and `docs/agent/ticket-loop.json` (tracker, states, commands). Ids below are
-`<id>`: `MAS-12` on Linear, `#12` on GitHub.
+`<id>`: `ABC-123` on Linear, `#123` on GitHub.
 
 ## Template
 
@@ -72,13 +72,13 @@ An epic is a parent issue, never claimable. Its first line is **Deliberately not
 
 The order section is a sentence the loop can read: `1 and 2 first, then 3 → 4 → 5, then 9, 10,
 11 → 12`. An arrow is a dependency, a comma is "any order". Every arrow must also exist as a
-`blockedBy` relation on the later sub-issue; `mr-ticket-refine` adds the missing relation and
+`blockedBy` relation on the later sub-issue; `refine` adds the missing relation and
 never removes one a person made.
 
 ## Labels and states
 
 - The ready label (`agent-ready` unless ticket-loop.json says otherwise) gates the
-  **workspace** run only (`/mr-ticket-loop` with no scope). Naming an epic or project
+  **workspace** run only (`/autopilot` with no scope). Naming an epic or project
   authorises every non-epic sub-issue in it, labelled or not.
 - The state names come from ticket-loop.json (`backlog`, `todo`, `inProgress`, `inReview`,
   `blocked`, then `shipped` and `dropped` lists). On GitHub, `backlog`, `in-progress`,

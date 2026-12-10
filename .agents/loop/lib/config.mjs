@@ -18,7 +18,7 @@ const STATE_DEFAULTS = {
 };
 
 const ID_SHAPES = {
-  linear: { source: '[A-Z][A-Z0-9]+-\\d+', example: 'MAS-12' },
+  linear: { source: '[A-Z][A-Z0-9]+-\\d+', example: 'ABC-12' },
   github: { source: '#\\d+', example: '#12' },
 };
 
@@ -60,26 +60,54 @@ export function loadRootEnv() {
   }
 }
 
+function trackersOf(raw) {
+  if (raw.trackers) return raw.trackers;
+  if (!raw.tracker) return {};
+  return { [raw.tracker]: raw.tracker === 'linear' ? { team: raw.team } : {} };
+}
+
+export function idShapes(names) {
+  const shapes = names.map((name) => ID_SHAPES[name]);
+  const source = shapes.length === 1 ? shapes[0].source : `(?:${shapes.map((s) => s.source).join('|')})`;
+  const dirSource = source.replace('#', 'gh-');
+  return {
+    source,
+    exact: new RegExp(`^${source}$`),
+    number: (id) => Number(/(\d+)$/.exec(id)[1]),
+    dirName: (id) => id.replace(/^#/, 'gh-'),
+    isDirName: (name) => new RegExp(`^${dirSource}$`).test(name),
+    trackerOf: (id) => names.find((name) => new RegExp(`^${ID_SHAPES[name].source}$`).test(id ?? '')) ?? null,
+  };
+}
+
+export function parseLoopConfig(raw) {
+  const trackers = trackersOf(raw);
+  const names = Object.keys(trackers);
+  if (names.length === 0 || names.some((name) => !ID_SHAPES[name])) {
+    throw new Error(`${CONFIG_FILE}: tracker (or each key of trackers) must be linear or github`);
+  }
+  const team = trackers.linear?.team;
+  if (names.includes('linear') && !team) throw new Error(`${CONFIG_FILE}: linear needs a team key`);
+  const defaultTracker = raw.default ?? names[0];
+  if (!names.includes(defaultTracker)) throw new Error(`${CONFIG_FILE}: default must be one of ${names.join(', ')}`);
+  const shapes = idShapes(names);
+  const examples = names.map((name) => (name === 'linear' ? `${team}-12` : ID_SHAPES[name].example));
+  const { tracker: _single, trackers: _all, ...rest } = raw;
+  return {
+    readyLabel: 'agent-ready',
+    ...rest,
+    trackers: names,
+    default: defaultTracker,
+    team,
+    states: { ...STATE_DEFAULTS, ...raw.states },
+    id: { ...shapes, example: examples.join(' or ') },
+  };
+}
+
 export function loopConfig(root = checkoutRoot) {
   const path = join(root, CONFIG_FILE);
   if (!existsSync(path)) {
-    throw new Error(`No ${CONFIG_FILE} in ${root}; see the mr-ticket-loop skill for its shape.`);
+    throw new Error(`No ${CONFIG_FILE} in ${root}; see the autopilot skill for its shape.`);
   }
-  const raw = JSON.parse(readFileSync(path, 'utf8'));
-  if (!ID_SHAPES[raw.tracker]) throw new Error(`${CONFIG_FILE}: tracker must be linear or github`);
-  if (raw.tracker === 'linear' && !raw.team) throw new Error(`${CONFIG_FILE}: linear needs a team key`);
-  const shape = ID_SHAPES[raw.tracker];
-  return {
-    readyLabel: 'agent-ready',
-    ...raw,
-    states: { ...STATE_DEFAULTS, ...raw.states },
-    id: {
-      source: shape.source,
-      example: raw.tracker === 'linear' ? `${raw.team}-12` : shape.example,
-      exact: new RegExp(`^${shape.source}$`),
-      number: (id) => Number(/(\d+)$/.exec(id)[1]),
-      dirName: (id) => id.replace(/^#/, 'gh-'),
-      isDirName: (name) => new RegExp(`^(${shape.source.replace('#', 'gh-')})$`).test(name),
-    },
-  };
+  return parseLoopConfig(JSON.parse(readFileSync(path, 'utf8')));
 }

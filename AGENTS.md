@@ -57,7 +57,7 @@ Run from the repo root. Per-package scripts: `pnpm --filter @mrashidi/web <scrip
 
 Skills live in `.agents/skills/`; `.claude/skills` and `.cursor/skills` are symlinks to it.
 `pnpm check:agent-tooling` checks the links, the frontmatter, and the vendored house files.
-`mr-*` skills are vendored from house-rules (never edit here); each `mrashidi-*` project skill
+capo's skills are vendored from house-rules (never edit here); each `mrashidi-*` project skill
 runs after or around its `mr-*` counterpart. Third-party skills are vendored with their source
 and hash in `skills-lock.json`; `design-taste-frontend` is long, so it loads only when invoked
 by name.
@@ -74,7 +74,7 @@ This project follows the shared house rules, vendored into `.agents/` from
 
 @.agents/house-rules.md
 
-Never edit `.agents/house-rules.md` or `.agents/skills/mr-*`: change them in the house-rules
+Never edit `.agents/house-rules.md` or `.agents/skills/`: change them in the house-rules
 repo, then run `pnpm house-rules:sync` (it clones or pulls `~/.house-rules`; set
 `HOUSE_RULES_DIR=<checkout>` to sync from a local checkout). `pnpm house-rules:install` links
 the rules into your global agent config.
@@ -112,7 +112,7 @@ These add to the house rules; none of them loosen one.
 ## Pull requests
 
 Every PR body follows [`.github/pull_request_template.md`](.github/pull_request_template.md);
-skill **mr-pr** writes it. Overview, What Changed (`Area | Before | After`), Breaking
+skill **deliver** writes it. Overview, What Changed (`Area | Before | After`), Breaking
 Changes and Affected Endpoints only when they apply, How to Test ending with `pnpm gate`, then
 References.
 
