@@ -45,8 +45,7 @@ updates:
       - "/infra/bootstrap"
       - "/infra/live/*"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
       time: "09:00"
     open-pull-requests-limit: 5
     cooldown:
@@ -75,8 +74,7 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
       time: "09:00"
     open-pull-requests-limit: 5
     cooldown:

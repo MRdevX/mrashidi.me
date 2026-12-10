@@ -1,5 +1,5 @@
-# Queue Dependabot PRs for auto-merge; GitHub merges once the required status
-# checks ("CI result", "Dependency audit") on the protect-main ruleset pass.
+# Queue Dependabot PRs for auto-merge; GitHub merges once the required "CI" status
+# check on the protect-main ruleset passes.
 # Requires repo setting "Allow auto-merge". No approval step: the repo does not
 # let Actions approve PRs, and the ruleset does not require reviews.
 # Major version bumps are ignored in dependabot.yml; the guard below is a backstop.
