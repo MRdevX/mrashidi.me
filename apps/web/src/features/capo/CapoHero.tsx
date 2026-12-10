@@ -7,6 +7,7 @@ import {
   CAPO_INSTALL_COMMAND,
   CAPO_PITCH,
   CAPO_REPO_URL,
+  CAPO_TAGLINE,
   capoCounts,
   capoRelease,
 } from "./capo.content";
@@ -24,7 +25,7 @@ export function CapoHero() {
           </p>
         </div>
         <h1 className="font-albert text-6xl font-semibold tracking-tight text-foreground">capo</h1>
-        <p className="font-mono text-xl text-brand-text">Your crew for Claude Code. Gabagool not included.</p>
+        <p className="font-mono text-xl text-brand-text">{CAPO_TAGLINE}</p>
         <p className="max-w-xl text-lg leading-[1.8] text-foreground/90">{CAPO_PITCH}</p>
         <div className="flex flex-wrap gap-3 pt-1">
           <CyberpunkButton asChild className="min-h-11 bg-primary text-black hover:bg-primary/90">

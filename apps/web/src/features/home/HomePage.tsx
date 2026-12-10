@@ -2,6 +2,7 @@
 
 import { PageStaggerContainer } from "@/components/ui";
 import { useContent } from "@/lib/content";
+import { HomeCapoSection } from "./HomeCapoSection";
 import { HomeContactSection } from "./HomeContactSection";
 import { HomeContributionSection } from "./HomeContributionSection";
 import { HomeHero } from "./HomeHero";
@@ -18,6 +19,7 @@ export function HomePage() {
       {({ itemVariants, prefersReducedMotion }) => (
         <>
           <HomeHero />
+          <HomeCapoSection variants={itemVariants} />
           <HomeTerminalSection variants={itemVariants} />
           <HomeTechStackSection variants={itemVariants} techStack={techStack} />
           <HomeContributionSection variants={itemVariants} />

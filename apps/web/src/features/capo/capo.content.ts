@@ -3,6 +3,8 @@ export const CAPO_DECISIONS_URL = `${CAPO_REPO_URL}/tree/main/docs/decisions`;
 export const CAPO_RELEASES_URL = `${CAPO_REPO_URL}/releases`;
 export const CAPO_INSTALL_COMMAND = "/plugin install capo --marketplace MRdevX/capo";
 
+export const CAPO_TAGLINE = "Your crew for Claude Code. Gabagool not included.";
+
 export const CAPO_PITCH =
   "House rules and a ticket-to-PR workflow for Claude Code that stops for your call before anything leaves your machine.";
 
