@@ -33,7 +33,9 @@ Never add a custom-domain hostname (`api`, `s3`) to `dns_records`: its owner cre
 To add a record, add an entry to `infra/live/global/dns_records.auto.tfvars.json` with a new slug key
 and a `comment` naming the service that needs it, then open a PR. To adopt records created in the
 dashboard, run `pnpm infra:import-dns`: it rewrites the JSON and `imports.tf`; delete `imports.tf` once applied.
-The apex and `www` are DNS-only: Vercel serves them and issues their certificates.
+The apex, `www` and `capo` are DNS-only: Vercel serves them and issues their certificates.
+`capo.mrashidi.me` is an alias of the web project: `apps/web/next.config.mjs` rewrites its `/` to
+`/projects/capo` and redirects the site's other pages to `www`.
 
 ## Tokens and secrets
 

@@ -58,6 +58,11 @@ resource "vercel_project_domain" "www" {
   domain     = "www.mrashidi.me"
 }
 
+resource "vercel_project_domain" "capo" {
+  project_id = vercel_project.web.id
+  domain     = "capo.mrashidi.me"
+}
+
 resource "vercel_project_environment_variable" "content_api_url" {
   project_id = vercel_project.web.id
   key        = "CONTENT_API_URL"
