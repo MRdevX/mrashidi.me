@@ -1,17 +1,12 @@
-# Lint, unit tests and Next.js build (CI skips assets + PWA; see job summary).
-# Playwright E2E is local-only (`pnpm test:e2e`).
-#
-# Smart triggering:
-#   push:main / workflow_dispatch  → all jobs always run (safety net before auto-release).
-#   pull_request                   → "changes" detects which buckets are affected;
-#                                    only impacted jobs run. "CI result" always runs and
-#                                    is the single required status check (skipped = ok).
+# One job: commitlint on PRs, then `pnpm gate` (the same command pre-push runs). Vercel builds the web
+# app for every PR preview, so CI does not build it again. Playwright E2E is local-only.
 
 name: CI
 
 run-name: CI — ${{ github.ref_name }}
 
 on:
+  # No paths filter on PRs: CI is the required check, and a filtered-out required check never reports.
   pull_request:
     branches: [main]
   push:
@@ -20,8 +15,6 @@ on:
       - "**.md"
       - "docs/**"
       - ".versionrc.json"
-      - "AGENTS.md"
-      - "CONTRIBUTING.md"
   workflow_dispatch:
 
 concurrency:
@@ -38,173 +31,23 @@ env:
 permissions:
   contents: read
 
-# ---------------------------------------------------------------------------
-# Job graph:
-#
-#   changes ──┬──► quality ──┐
-#             └──► build   ──┴──► CI result
-# ---------------------------------------------------------------------------
-
 jobs:
-  # ── 1. Detect which buckets are affected ──────────────────────────────────
-  changes:
-    name: Detect changes
+  ci:
+    name: CI
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      # On push/dispatch: always true. On PRs: true only when relevant paths changed.
-      quality: ${{ github.event_name != 'pull_request' || steps.filter.outputs.quality == 'true' }}
-      build:   ${{ github.event_name != 'pull_request' || steps.filter.outputs.build   == 'true' }}
-    steps:
-      # paths-filter uses the GitHub API for pull_request events — no checkout needed.
-      - name: Path filter (PRs only)
-        id: filter
-        if: github.event_name == 'pull_request'
-        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-        with:
-          filters: |
-            quality:
-              - 'apps/**'
-              - 'packages/**'
-              - 'package.json'
-              - 'pnpm-lock.yaml'
-              - 'pnpm-workspace.yaml'
-              - 'turbo.json'
-              - 'tsconfig.base.json'
-              - 'biome.json'
-              - '.agents/**'
-              - '.cursor/**'
-              - 'AGENTS.md'
-              - 'docs/agent/**'
-              - 'docs/decisions/**'
-              - 'scripts/**'
-              - '.github/workflows/ci.yml'
-              - '.github/actions/**'
-            build:
-              - 'apps/**'
-              - 'packages/**'
-              - 'package.json'
-              - 'pnpm-lock.yaml'
-              - 'pnpm-workspace.yaml'
-              - 'turbo.json'
-              - 'tsconfig.base.json'
-              - '.github/workflows/ci.yml'
-              - '.github/actions/**'
-
-  # ── 2. Lint · Typecheck · Unit tests ──────────────────────────────────────
-  quality:
-    name: Lint · Typecheck · Unit tests
-    needs: changes
-    if: needs.changes.outputs.quality == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          fetch-depth: ${{ github.event_name == 'pull_request' && 0 || 1 }}
 
       - name: Setup Node and pnpm
         uses: ./.github/actions/setup-node
 
-      - name: Commitlint (PRs only)
+      - name: Commitlint
         if: github.event_name == 'pull_request'
         run: pnpm exec commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }}
 
-      - name: Lint (Biome)
-        run: pnpm exec biome check . --reporter=github
-
-      - name: Agent tooling
-        run: pnpm check:agent-tooling
-
-      - name: D1 migration journal
-        run: pnpm check-migrations
-
-      - name: No personal data
-        run: pnpm check:personal-data
-
-      - name: Typecheck and unit tests (Turbo)
-        run: pnpm exec turbo run typecheck test --continue
-
-      - name: Job summary — quality
-        if: success()
-        run: |
-          {
-            echo "## Quality passed"
-            echo ""
-            echo "- Lint: Biome (\`pnpm check\`)"
-            echo "- Types and unit tests: \`turbo run typecheck test\`"
-            echo ""
-            echo "_PR pushes also run Commitlint against the commit range above._"
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        name: Upload unit test artifacts (on failure)
-        if: failure()
-        with:
-          name: unit-test-results
-          path: |
-            apps/*/test-results/
-            apps/*/coverage/
-          if-no-files-found: ignore
-          retention-days: 7
-
-  # ── 3. Next.js build (parallel with quality) ──────────────────────────────
-  build:
-    name: Build
-    needs: changes
-    if: needs.changes.outputs.build == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Setup Node and pnpm
-        uses: ./.github/actions/setup-node
-
-      - name: Restore Next.js cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        id: next-cache
-        with:
-          path: apps/web/.next/cache
-          key: ${{ runner.os }}-next-cache-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-next-cache-
-
-      - name: Next.js build (CI profile)
-        run: pnpm --filter @mrashidi/web build:ci
-
-      - name: Job summary — build
-        if: success()
-        run: |
-          {
-            echo "## Build passed"
-            echo ""
-            echo "- Command: \`pnpm --filter @mrashidi/web build:ci\` (= \`build:fast\`: no asset pregeneration)."
-            echo "- Production deploy should use \`pnpm build\` (assets + **PWA**)."
-            CACHE_HIT="${{ steps.next-cache.outputs.cache-hit }}"
-            if [ "$CACHE_HIT" = 'true' ]; then
-              echo "- Next cache: **hit** (restored \`apps/web/.next/cache\`)."
-            else
-              echo "- Next cache: **miss** (\`pnpm-lock.yaml\` key or first run — cold compile)."
-            fi
-          } >> "$GITHUB_STEP_SUMMARY"
-
-  # ── 4. Required status check: aggregates every job above ──────────────────
-  ci-result:
-    name: CI result
-    needs: [changes, quality, build]
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Check job results
-        env:
-          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
-        run: |
-          echo "changes=${{ needs.changes.result }} quality=${{ needs.quality.result }} build=${{ needs.build.result }}"
-          if [ "$FAILED" = "true" ]; then
-            echo "::error::One or more CI jobs failed or were cancelled."
-            exit 1
-          fi
+      - name: Gate
+        run: pnpm gate

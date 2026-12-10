@@ -1,29 +1,23 @@
-# Supply chain and static analysis: dependency audit, CodeQL (JS), PR dependency review.
+# Supply chain and static analysis. PRs that change dependencies get the dependency diff; the
+# audit and CodeQL run weekly and on demand (DR-0017).
 
 name: Security
 
 run-name: Security — ${{ github.ref_name }}
 
 on:
-  # No paths-ignore on PRs: "Dependency audit" is a required status check.
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
-      - ".versionrc.json"
-      - "AGENTS.md"
-      - "CONTRIBUTING.md"
+    paths:
+      - "pnpm-lock.yaml"
+      - "**/package.json"
   schedule:
     - cron: "0 0 * * 1"
   workflow_dispatch:
 
-# cancel-in-progress is intentionally omitted: scheduled security scans must
-# not be interrupted by a concurrent push to main.
 concurrency:
   group: security-${{ github.ref }}
+  cancel-in-progress: true
 
 defaults:
   run:
@@ -35,6 +29,7 @@ permissions:
 jobs:
   pnpm-audit:
     name: Dependency audit
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -47,16 +42,9 @@ jobs:
       - name: pnpm audit --audit-level=high
         run: pnpm audit --audit-level=high
 
-      - name: Job summary — audit
-        if: success()
-        run: |
-          cat << EOF >> "$GITHUB_STEP_SUMMARY"
-          ## Dependency audit passed
-          \`pnpm audit --audit-level=high\` — tighten or upstream-only exceptions if this fails later.
-          EOF
-
   codeql:
     name: CodeQL (JavaScript)
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:

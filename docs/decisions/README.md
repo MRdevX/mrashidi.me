@@ -70,3 +70,4 @@ repo; this folder covers this site's choices, including how it adopts them
 | [DR-0014](0014-ask-mr-on-workers-ai.md) | Run the Ask MR model on Workers AI inside the API Worker | `accepted` | 2026-11-01 |
 | [DR-0015](0015-email-from-api-via-resend.md) | Send transactional email from the API Worker through Resend | `accepted` | 2026-11-01 |
 | [DR-0016](0016-read-only-content-token-for-previews.md) | Give preview deployments a read-only content API token | `accepted` | 2026-11-04 |
+| [DR-0017](0017-one-ci-check-and-weekly-security-scans.md) | Run one CI check on PRs and the security scans weekly | `accepted` | 2026-12-10 |

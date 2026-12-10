@@ -1,6 +1,6 @@
-# Deploys @mrashidi/api to Cloudflare Workers after the deploy-gate environment's approval:
-# Worker tests, remote D1 migrations, the CONTENT_API_TOKEN, GH_API_TOKEN and RESEND_API_TOKEN secrets, wrangler deploy, then a check that the
-# version this run deployed serves 100% of traffic. Not an HTTP probe: Bot Fight Mode on the zone challenges
+# Deploys @mrashidi/api to Cloudflare Workers after the deploy-gate environment's approval: remote D1
+# migrations, the Worker secrets in one bulk call, wrangler deploy, then a check that the version this
+# run deployed serves 100% of traffic. The Worker tests already ran in CI on the PR (DR-0017). Not an HTTP probe: Bot Fight Mode on the zone challenges
 # requests from runner IPs (docs/infrastructure.md).
 
 name: Deploy API
@@ -42,35 +42,22 @@ jobs:
       - name: Setup Node and pnpm
         uses: ./.github/actions/setup-node
 
-      - name: Worker tests
-        run: pnpm --filter @mrashidi/api test
-
       - name: Migrate D1
         run: pnpm --filter @mrashidi/api db:migrate:remote
 
-      - name: Set CONTENT_API_TOKEN
+      - name: Set Worker secrets
         working-directory: apps/api
         env:
           CONTENT_API_TOKEN: ${{ secrets.CONTENT_API_TOKEN }}
-        run: printf '%s' "$CONTENT_API_TOKEN" | pnpm exec wrangler secret put CONTENT_API_TOKEN
-
-      - name: Set CONTENT_API_READ_TOKEN
-        working-directory: apps/api
-        env:
           CONTENT_API_READ_TOKEN: ${{ secrets.CONTENT_API_READ_TOKEN }}
-        run: printf '%s' "$CONTENT_API_READ_TOKEN" | pnpm exec wrangler secret put CONTENT_API_READ_TOKEN
-
-      - name: Set GH_API_TOKEN
-        working-directory: apps/api
-        env:
           GH_API_TOKEN: ${{ secrets.GH_API_TOKEN }}
-        run: printf '%s' "$GH_API_TOKEN" | pnpm exec wrangler secret put GH_API_TOKEN
-
-      - name: Set RESEND_API_TOKEN
-        working-directory: apps/api
-        env:
           RESEND_API_TOKEN: ${{ secrets.RESEND_API_TOKEN }}
-        run: printf '%s' "$RESEND_API_TOKEN" | pnpm exec wrangler secret put RESEND_API_TOKEN
+        run: |
+          set -o pipefail
+          # Actions passes an unset secret as "", and a null in the JSON would delete the secret.
+          jq -n '{CONTENT_API_TOKEN, CONTENT_API_READ_TOKEN, GH_API_TOKEN, RESEND_API_TOKEN}
+            | with_entries(.value = (env[.key] // "") | if .value == "" then error("missing secret " + .key) else . end)' \
+            | pnpm exec wrangler secret bulk
 
       - name: Deploy Worker
         id: deploy

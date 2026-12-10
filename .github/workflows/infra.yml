@@ -1,6 +1,6 @@
 # Terraform for the Cloudflare zone, D1, the API custom domain and the Vercel project (infra/).
-# Every run lints all roots and plans global and production into the job summary; PRs also get the
-# plan as a comment. A push to main applies both behind the deploy-gate environment's approval
+# PRs lint all roots; every run plans global and production into the job summary, and PRs also get
+# the plan as a comment. A push to main applies both behind the deploy-gate environment's approval
 # (DR-0008), after the ungated plan jobs, so the approver reads the plan before approving. A weekly
 # run fails when main has drifted from the live resources. live/github is applied only from a
 # workstation: it writes the secrets this workflow runs with.
@@ -41,7 +41,7 @@ env:
 jobs:
   lint:
     name: Lint
-    if: github.event_name != 'schedule'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -163,7 +163,7 @@ jobs:
   apply:
     name: Apply (${{ matrix.root }})
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    needs: [lint, plan]
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: deploy-gate
