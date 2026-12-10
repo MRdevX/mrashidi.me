@@ -8,4 +8,10 @@ describe("HomeCapoSection", () => {
     expect(screen.getByRole("heading", { level: 2, name: "capo" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Meet the crew" })).toHaveAttribute("href", "/projects/capo");
   });
+
+  it("shows the install command with a copy button", () => {
+    render(<HomeCapoSection variants={{}} />);
+    expect(screen.getByText("/plugin install capo --marketplace MRdevX/capo")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Copy command" })).toBeInTheDocument();
+  });
 });
