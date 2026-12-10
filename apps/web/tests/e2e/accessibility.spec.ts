@@ -5,6 +5,7 @@ import type { Result } from "axe-core";
 const routes = [
   { path: "/", name: "home" },
   { path: "/projects", name: "projects" },
+  { path: "/projects/capo", name: "capo" },
   { path: "/contact", name: "contact" },
   { path: "/blog", name: "blog" },
   { path: "/about", name: "about" },

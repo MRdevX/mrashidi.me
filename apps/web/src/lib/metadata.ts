@@ -160,6 +160,14 @@ export const pageMetadataConfigs = (profile: Profile) =>
         "full-stack",
       ],
     },
+    capo: {
+      page: "projects/capo",
+      title: "capo",
+      description:
+        "capo is a Claude Code plugin: house rules and a ticket-to-PR workflow that stops for your call before anything leaves your machine.",
+      keywords: [profile.person.name, "capo", "Claude Code", "plugin", "skills", "subagents", "code review"],
+      ogImage: "og-projects.png",
+    },
     resume: {
       page: "resume",
       title: "Resume",
