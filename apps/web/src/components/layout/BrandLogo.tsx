@@ -6,11 +6,13 @@ import { useEffect, useState } from "react";
 import { getThemeConfig } from "@/config/theme.config";
 import { useContent } from "@/lib/content";
 import { detectDeviceCapabilities } from "@/lib/utils/performance";
+import { useHomeHref } from "./useHomeHref";
 
 export const BrandLogo = () => {
   const { profile } = useContent();
   const { getSectionTitle, brandHex } = getThemeConfig();
   const [isLowPerformance, setIsLowPerformance] = useState(false);
+  const homeHref = useHomeHref();
 
   useEffect(() => {
     const { isLowEnd } = detectDeviceCapabilities();
@@ -18,7 +20,7 @@ export const BrandLogo = () => {
   }, []);
 
   return (
-    <Link href="/" className="flex items-center shrink-0 group" aria-label={`MR, ${profile.person.name}: home`}>
+    <Link href={homeHref} className="flex items-center shrink-0 group" aria-label={`MR, ${profile.person.name}: home`}>
       <motion.div
         className="relative"
         initial={{ opacity: 0, y: -20 }}
