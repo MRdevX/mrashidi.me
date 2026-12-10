@@ -37,6 +37,9 @@ const CONTENT_SECURITY_POLICY = [
   "upgrade-insecure-requests",
 ].join("; ");
 
+const CAPO_HOST = [{ type: "host", value: "capo.mrashidi.me" }];
+const MAIN_SITE = "https://www.mrashidi.me";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: {
@@ -71,6 +74,23 @@ const nextConfig = {
   turbopack: {
     resolveExtensions: [".tsx", ".ts", ".jsx", ".js", ".mjs", ".json", ".css", ".scss"],
     resolveAlias: {},
+  },
+
+  async rewrites() {
+    return {
+      beforeFiles: [{ source: "/", has: CAPO_HOST, destination: "/projects/capo" }],
+    };
+  },
+
+  async redirects() {
+    return [
+      {
+        source: "/:section(about|blog|contact|privacy|projects|resume)/:rest*",
+        has: CAPO_HOST,
+        destination: `${MAIN_SITE}/:section/:rest*`,
+        permanent: true,
+      },
+    ];
   },
 
   async headers() {

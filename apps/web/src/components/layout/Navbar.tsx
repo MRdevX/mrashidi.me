@@ -5,12 +5,15 @@ import { ThemeToggle } from "@/components/ui";
 import { desktopNavigationItems } from "@/data/navigation";
 import { BrandLogo } from "./BrandLogo";
 import { NavigationItem } from "./NavigationItem";
+import { useHomeHref } from "./useHomeHref";
 import { useScrollPosition } from "./useScrollPosition";
 import { VersionBadge } from "./VersionBadge";
 
 export default function Navbar() {
   const isScrolled = useScrollPosition();
   const pathname = usePathname();
+  const homeHref = useHomeHref();
+  const items = desktopNavigationItems.map((item) => (item.href === "/" ? { ...item, href: homeHref } : item));
 
   const getNavbarClasses = () => {
     return `fixed w-full z-50 transition-all duration-300 ${isScrolled ? "navbar-glass" : "bg-transparent"}`;
@@ -27,7 +30,7 @@ export default function Navbar() {
             </div>
 
             <div className="hidden sm:ml-6 sm:flex sm:items-center sm:space-x-8">
-              {desktopNavigationItems.map((item) => (
+              {items.map((item) => (
                 <NavigationItem key={item.name} item={item} isActive={pathname === item.href} />
               ))}
               <ThemeToggle size="sm" />

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { HomeLink } from "@/components/layout/HomeLink";
 import { PageWrapper } from "@/components/ui";
 import { Button } from "@/components/ui/Button";
 
@@ -12,7 +12,7 @@ export default function NotFound() {
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
         <Button asChild>
-          <Link href="/">Go Home</Link>
+          <HomeLink>Go Home</HomeLink>
         </Button>
       </div>
     </PageWrapper>

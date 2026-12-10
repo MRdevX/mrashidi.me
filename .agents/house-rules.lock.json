@@ -1,6 +1,6 @@
 {
   "source": "github.com/MRdevX/capo",
-  "commit": "c92e81eb858d79f83ca180a5bb0aef45306f295d",
+  "commit": "6a7a267c875927c92fa3bb412598ae21aa601cd5",
   "files": {
     ".agents/house-rules.md": "8b6cf092425286d38c892b9598ad54ecd3c0c3a78f715c0e33d0bf04018b1517",
     ".agents/cloud-session-start.sh": "f4940b09d3b7a6364df4735dc05639a087c457e531830086c02d742a4ca2c888",
