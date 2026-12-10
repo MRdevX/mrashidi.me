@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
+### [0.3.1](https://github.com/MRdevX/mrashidi.me/compare/v0.3.0...v0.3.1) (2026-12-10)
+
+
+### Features
+
+* **projects:** make the capo flow and crew interactive and cut repeated sections ([#251](https://github.com/MRdevX/mrashidi.me/issues/251)) ([b7aac5c](https://github.com/MRdevX/mrashidi.me/commit/b7aac5cb65c3b3b8a5706849334bb25e45a985a0))
+
 ## [0.3.0](https://github.com/MRdevX/mrashidi.me/compare/v0.2.37...v0.3.0) (2026-12-10)
 
 
