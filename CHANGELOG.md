@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
+### [0.3.2](https://github.com/MRdevX/mrashidi.me/compare/v0.3.1...v0.3.2) (2026-12-10)
+
+
+### Continuous Integration
+
+* run one CI check on PRs and the security scans weekly ([#252](https://github.com/MRdevX/mrashidi.me/issues/252)) ([13f0d20](https://github.com/MRdevX/mrashidi.me/commit/13f0d20b99569a13918b1791612d06c4d344c42f))
+
 ### [0.3.1](https://github.com/MRdevX/mrashidi.me/compare/v0.3.0...v0.3.1) (2026-12-10)
 
 
