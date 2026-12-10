@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The merge half of the agent ticket loop. The orchestrator in the mr-ticket-loop skill
+// The merge half of the agent ticket loop. The orchestrator in the autopilot skill
 // decides which ticket is worked on (ranked by agent-loop.mjs); this decides whether the PR
 // that came out of it may land without a human.
 //
@@ -18,7 +18,7 @@
 // merge is the one step of the loop that the loop cannot undo, so it is an exit code rather
 // than a model reading a screenful of CI output and deciding it looks fine.
 //
-// Some projects run no workflow on a PR at all (masir dispatches them on demand), so a PR
+// Some projects run no workflow on a PR at all (some dispatch them on demand), so a PR
 // with no Actions check is green rather than pending -- but only once the grace window
 // has passed, because "no checks reported" is also what GitHub says in the seconds between
 // the push and a dispatched run being queued. Merging inside that window merges before it starts.
@@ -29,6 +29,7 @@
 // Exit codes: 0 done, 1 error, 4 checks red, 5 timed out, 6 blocked, 7 main is red.
 
 import { execFileSync } from 'node:child_process';
+import { fail, out } from './lib/cli.mjs';
 import { loopConfig } from './lib/config.mjs';
 
 const EXIT = { ok: 0, error: 1, red: 4, timeout: 5, blocked: 6, mainRed: 7 };
@@ -50,15 +51,6 @@ function num(name, fallback) {
   const value = Number(raw);
   if (!Number.isFinite(value) || value < 0) fail(`--${name} must be a non-negative number.`);
   return value;
-}
-
-function out(payload) {
-  console.log(JSON.stringify(payload, null, 2));
-}
-
-function fail(message, code = EXIT.error) {
-  out({ ok: false, error: message });
-  process.exit(code);
 }
 
 function stop(payload, code) {

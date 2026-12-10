@@ -1,4 +1,6 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# SessionStart, cloud sessions only: seed env files from their examples, install dependencies and run the project's
+# cloud:session script. Does nothing locally. Fails open: a failed step is reported, the session still starts.
 set -uo pipefail
 
 [ "${CLAUDE_CODE_REMOTE:-}" = "true" ] || exit 0

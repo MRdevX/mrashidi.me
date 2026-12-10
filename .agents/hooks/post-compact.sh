@@ -1,4 +1,6 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# SessionStart (compact): after a compaction, print the branch, ticket, gate, commits and uncommitted changes.
+# Fails open: prints nothing outside a git branch.
 set -uo pipefail
 cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
 
