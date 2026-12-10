@@ -8,79 +8,215 @@ export const CAPO_TAGLINE = "Your crew for Claude Code. Gabagool not included.";
 export const CAPO_PITCH =
   "House rules and a ticket-to-PR workflow for Claude Code that stops for your call before anything leaves your machine.";
 
-export const capoRelease = { version: "v1.0.1", license: "MIT", date: "2026-12-10" } as const;
+export const CAPO_HERO_PITCH =
+  "Give it a ticket. It plans, builds, reviews and opens the PR, and stops for your call before anything leaves your machine.";
 
-export const capoCounts = [
-  { value: 20, label: "Skills" },
-  { value: 8, label: "Agents" },
-  { value: 17, label: "Decision records" },
+export const capoRelease = { version: "v1.0.1", license: "MIT" } as const;
+
+export const capoCounts = { skills: 20, agents: 8, decisionRecords: 17 } as const;
+
+export const capoCrewKinds = [
+  { id: "review", label: "Review" },
+  { id: "investigate", label: "Investigate" },
+  { id: "tickets", label: "Tickets" },
+  { id: "build", label: "Build" },
 ] as const;
 
-export const capoFlowSteps = [
-  { command: "/capo:fetch", description: "The ticket, its PRs, and what is actually deployed." },
-  { command: "/capo:scout", description: "Plans with you before any code is written.", gate: "You approve the plan." },
-  { command: "/capo:build", description: "Builds the plan test-first.", gate: "You approve the build." },
-  {
-    command: "/capo:vet",
-    description: "Reviews on four axes and verifies every finding.",
-    gate: "No review is posted without your say.",
-  },
-  {
-    command: "/capo:deliver",
-    description: "Commit, push, open the PR in the house format.",
-    gate: "You see the exact text first.",
-  },
-  { command: "/capo:verify", description: "Proves the shipped ticket is live and works, with screenshots." },
-] as const;
-
-export const capoCommands = [
-  { command: "/capo:roundup", description: "Morning digest: your tickets, PRs waiting for you, CI, new errors" },
-  { command: "/capo:fetch ABC-123", description: "A ticket, its PRs, and what is actually deployed" },
-  { command: "/capo:handle ABC-123", description: "Takes one ticket from start to PR, stopping at each gate" },
-  { command: "/capo:scout → /capo:build", description: "Plan before any code, then build it test-first" },
-  { command: "/capo:probe <symptom>", description: "Finds why something is broken, evidence first" },
-  { command: "/capo:vet <branch or PR>", description: "Reviews on four axes and verifies every finding" },
-  { command: "/capo:deliver", description: "Commit, push, open the PR in the house format" },
-  { command: "/capo:rescue <pr>", description: "Diagnoses (and on request fixes) a red CI build" },
-  { command: "/capo:verify ABC-123", description: "Proves a shipped ticket is live and works, with screenshots" },
-  { command: "/capo:autopilot [epic]", description: "Works a queue of tickets unattended, one PR at the end" },
-] as const;
-
-export const capoOtherSkills = [
-  "grill",
-  "tdd",
-  "refine",
-  "errors",
-  "cleanup",
-  "omerta • no needless comments",
-  "decide • decision records",
-  "onboard",
-  "retro",
-] as const;
+export type CapoCrewKind = (typeof capoCrewKinds)[number]["id"];
 
 export const capoCrew = [
   {
     name: "silvio",
+    kind: "review",
+    role: "House rules check",
     why: "The consigliere, keeper of protocol",
-    job: "Checks the diff against the house rules and decision records.",
+    job: "Checks the diff or plan against the house rules, the decision records and the project's standards.",
+    returns: "Findings, each with the rule it breaks",
+    calledBy: ["/capo:scout", "/capo:build", "/capo:vet"],
   },
-  { name: "furio", why: "The bodyguard", job: "Security read of the diff." },
   {
     name: "melfi",
+    kind: "review",
+    role: "Spec check",
     why: "“Is that what you really asked for?”",
-    job: "Checks the diff against what the ticket asked.",
+    job: "Checks the diff against what the ticket asked: missing requirements and scope creep, each quoted.",
+    returns: "Missing, partial or wrong requirements",
+    calledBy: ["/capo:scout", "/capo:build", "/capo:vet"],
   },
-  { name: "paulie", why: "Trusts nobody", job: "Tries to refute every finding before you see it." },
-  { name: "harris", why: "The agent who builds the case", job: "Finds the cheapest evidence for one hypothesis." },
-  { name: "christopher", why: "Does the jobs", job: "Implements one ticket in the unattended queue." },
-  { name: "artie", why: "The chef, refines until it's right", job: "Rewrites or splits a ticket until it is ready." },
-  { name: "hesh", why: "Sizes up a deal fast", job: "Quick check: is the ticket ready, or too big." },
+  {
+    name: "furio",
+    kind: "review",
+    role: "Security read",
+    why: "The bodyguard",
+    job: "Reads the diff for security defects it introduces or exposes.",
+    returns: "Findings that name the attacker, the input, the path and the asset",
+    calledBy: ["/capo:build", "/capo:vet"],
+  },
+  {
+    name: "paulie",
+    kind: "review",
+    role: "Skeptic",
+    why: "Trusts nobody",
+    job: "Tries to refute every finding before it reaches you.",
+    returns: "CONFIRMED, REFUTED or UNPROVEN, with the deciding line",
+    calledBy: ["/capo:vet", "/capo:probe"],
+  },
+  {
+    name: "harris",
+    kind: "investigate",
+    role: "Evidence",
+    why: "The agent who builds the case",
+    job: "Settles one hypothesis with the cheapest evidence: the error tracker, then logs, then code history.",
+    returns: "The query, what it showed, and a verdict",
+    calledBy: ["/capo:probe", "/capo:verify"],
+  },
+  {
+    name: "hesh",
+    kind: "tickets",
+    role: "Ready check",
+    why: "Sizes up a deal fast",
+    job: "Quick check before any work is spent: is the ticket ready, or too big?",
+    returns: "Ready or too big, the gaps, and a model tier",
+    calledBy: ["/capo:autopilot"],
+  },
+  {
+    name: "artie",
+    kind: "tickets",
+    role: "Ticket refiner",
+    why: "The chef, refines until it's right",
+    job: "Rewrites or splits a ticket until it is ready to build.",
+    returns: "A rewrite, or a split into ready pieces",
+    calledBy: ["/capo:refine", "/capo:autopilot"],
+  },
+  {
+    name: "christopher",
+    kind: "build",
+    role: "Implementer",
+    why: "Does the jobs",
+    job: "Implements one ticket in the unattended queue and gets the gate green.",
+    returns: "A commit or PR, plus a JSON report",
+    calledBy: ["/capo:autopilot"],
+  },
+] as const satisfies readonly {
+  name: string;
+  kind: CapoCrewKind;
+  role: string;
+  why: string;
+  job: string;
+  returns: string;
+  calledBy: readonly string[];
+}[];
+
+export type CapoAgent = (typeof capoCrew)[number];
+export type CapoAgentName = CapoAgent["name"];
+
+export const capoFlowSteps = [
+  {
+    command: "/capo:fetch",
+    short: "Get the facts",
+    description: "Pulls the ticket, its PRs, and what is actually deployed, so planning starts from the truth.",
+    agents: [],
+    exampleRun: [
+      "ticket ABC-123: Add export to CSV",
+      "1 open PR, 0 merged",
+      "production is on v2.14.0",
+      "no related errors in the last 7 days",
+    ],
+  },
+  {
+    command: "/capo:scout",
+    short: "Plan with you",
+    description: "Plans the change with you before any code is written: scope, approach, tests and risks.",
+    gate: "You approve the plan.",
+    agents: ["silvio", "melfi"],
+    exampleRun: [
+      "plan written to docs/plans/ABC-123.md",
+      "silvio: the plan follows the house rules",
+      "melfi: covers 4 of 4 acceptance criteria",
+      "waiting for your approval",
+    ],
+  },
+  {
+    command: "/capo:build",
+    short: "Test-first",
+    description: "Builds the approved plan test-first, then runs the project gate until it is green.",
+    gate: "You approve the build.",
+    agents: ["silvio", "melfi", "furio"],
+    exampleRun: [
+      "12 tests written, 12 passing",
+      "gate: green",
+      "furio: no security findings",
+      "waiting for your approval",
+    ],
+  },
+  {
+    command: "/capo:vet",
+    short: "Four-axis review",
+    description:
+      "Reviews the diff on standards, spec, security and contracts, then a skeptic tries to refute every finding.",
+    gate: "No review is posted without your say.",
+    agents: ["silvio", "melfi", "furio", "paulie"],
+    exampleRun: [
+      "5 findings raised",
+      "paulie: 3 confirmed, 2 refuted",
+      "review drafted, not posted",
+      "waiting for your approval",
+    ],
+  },
+  {
+    command: "/capo:deliver",
+    short: "Open the PR",
+    description: "Commits, pushes and opens the pull request in the house format.",
+    gate: "You see the exact text first.",
+    agents: [],
+    exampleRun: [
+      "commit: feat(export): add CSV export",
+      "PR body drafted in the house format",
+      "showing you the exact text",
+      "waiting for your approval",
+    ],
+  },
+  {
+    command: "/capo:verify",
+    short: "Prove it shipped",
+    description: "Checks the shipped ticket is live and works, with screenshots as evidence.",
+    agents: ["harris"],
+    exampleRun: [
+      "v2.15.0 is live on production",
+      "harris: no new errors since the deploy",
+      "2 screenshots attached",
+      "verified",
+    ],
+  },
+] as const satisfies readonly {
+  command: string;
+  short: string;
+  description: string;
+  gate?: string;
+  agents: readonly CapoAgentName[];
+  exampleRun: readonly string[];
+}[];
+
+export type CapoFlowStep = (typeof capoFlowSteps)[number];
+
+export const capoMoreCommands = [
+  { command: "/capo:roundup", description: "Morning digest: your tickets, PRs waiting for you, CI, new errors" },
+  { command: "/capo:probe <symptom>", description: "Finds why something is broken, evidence first" },
+  { command: "/capo:rescue <pr>", description: "Diagnoses (and on request fixes) a red CI build" },
+  { command: "/capo:autopilot [epic]", description: "Works a queue of tickets unattended, one PR at the end" },
 ] as const;
 
-export const capoProofPoints = [
-  "Every outward action (push, PR, ticket comment, review post) waits for explicit approval.",
-  "Reviews run four independent axes (standards, spec, security, contracts), and a dedicated skeptic agent tries to refute each finding.",
-  "Works with Linear, Jira and GitHub issues; reads Sentry and Cloudflare for errors and deploys.",
-  "Trigger evals: each skill fires on the prompts it should and stays quiet on unrelated ones.",
-  "Decision records HR-0001 to HR-0017 explain why each rule exists.",
+export const capoTrustPoints = [
+  {
+    title: "You approve every outward action",
+    body: "Push, PR, ticket comment, review post: each waits until you have seen the exact text.",
+  },
+  {
+    title: "Four review axes, one skeptic",
+    body: "Standards, spec, security and contracts, and paulie tries to refute every finding before you see it.",
+  },
+  {
+    title: "Rules with reasons",
+    body: `${capoCounts.decisionRecords} decision records explain why each house rule exists.`,
+  },
 ] as const;
