@@ -1,38 +1,130 @@
-import { GitPullRequest } from "lucide-react";
+import { GitPullRequest, Pause, Play } from "lucide-react";
+import { CyberpunkButton } from "@/components/ui";
+import { cn } from "@/lib/utils";
 import { CapoSection } from "./CapoSection";
-import { capoFlowSteps } from "./capo.content";
+import { type CapoAgentName, capoFlowSteps, capoMoreCommands } from "./capo.content";
 
-export function CapoFlowSection() {
+export const STEP_PANEL_ID = "capo-step-panel";
+
+const labelClass = "text-xs font-semibold uppercase tracking-wider text-muted-foreground";
+
+interface CapoFlowSectionProps {
+  stepIndex: number;
+  playing: boolean;
+  onSelectStep: (index: number) => void;
+  onTogglePlay: () => void;
+  onShowAgent: (name: CapoAgentName) => void;
+}
+
+export function CapoFlowSection({ stepIndex, playing, onSelectStep, onTogglePlay, onShowAgent }: CapoFlowSectionProps) {
+  const step = capoFlowSteps[stepIndex];
+  const PlayIcon = playing ? Pause : Play;
+
   return (
     <CapoSection icon={GitPullRequest} title="How a ticket flows">
-      <p className="max-w-3xl text-foreground/90">
-        Give it a ticket and it plans, builds test-first, reviews, writes the pull request and checks the deploy. It
-        stops for my call at each gate.
-      </p>
-      <ol className="flex flex-wrap gap-3">
-        {capoFlowSteps.map((step, index) => (
-          <li key={step.command} className="glass-card flex min-w-0 flex-[1_1_10rem] flex-col gap-2 p-4">
-            <div className="flex justify-between font-mono text-sm text-muted-foreground">
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <span aria-hidden>{index === capoFlowSteps.length - 1 ? "•" : "→"}</span>
-            </div>
-            <p className="font-mono text-[0.9375rem] text-terminal">{step.command}</p>
-            <p className="text-[0.9375rem] leading-6 text-foreground/90">{step.description}</p>
-            {"gate" in step && (
-              <div className="mt-auto flex flex-col items-start gap-1.5 pt-2">
-                <span className="rounded-full border border-primary/60 bg-primary/10 px-2.5 py-0.5 font-mono text-xs uppercase tracking-wider text-brand-text">
-                  Gate
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <p className="max-w-2xl text-foreground/90">Six steps. Pick one to see who works it and where you decide.</p>
+        <CyberpunkButton
+          type="button"
+          onClick={onTogglePlay}
+          aria-pressed={playing}
+          icon={<PlayIcon className="size-4" aria-hidden />}
+          className="min-h-11 px-4 py-2"
+        >
+          {playing ? "Pause" : "Play the flow"}
+        </CyberpunkButton>
+      </div>
+
+      <ol className="flex flex-wrap gap-2.5">
+        {capoFlowSteps.map((item, index) => {
+          const selected = index === stepIndex;
+          return (
+            <li key={item.command} className="flex min-w-0 flex-[1_1_9.5rem]">
+              <button
+                type="button"
+                onClick={() => onSelectStep(index)}
+                aria-pressed={selected}
+                aria-controls={STEP_PANEL_ID}
+                className={cn(
+                  "glass-card focus-ring flex w-full flex-col gap-1.5 p-3.5 text-left transition-all duration-200",
+                  selected
+                    ? "border-primary! bg-primary/10! shadow-[0_0_18px_rgb(255_95_31/0.25)]"
+                    : "hover:border-primary/50!"
+                )}
+              >
+                <span className="flex justify-between font-mono text-xs text-muted-foreground">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  {"gate" in item && <span className="text-brand-text">gate</span>}
                 </span>
-                <span className="text-sm text-muted-foreground">{step.gate}</span>
-              </div>
-            )}
-          </li>
-        ))}
+                <span className="font-mono text-[0.9375rem] text-terminal">{item.command}</span>
+                <span className="text-sm text-muted-foreground">{item.short}</span>
+              </button>
+            </li>
+          );
+        })}
       </ol>
-      <p className="font-mono text-sm text-muted-foreground">
-        <span className="text-terminal">/capo:handle ABC-123</span> takes one ticket down the whole line, stopping at
-        each gate.
-      </p>
+
+      <div id={STEP_PANEL_ID} className="flex scroll-mt-24 flex-wrap gap-4" aria-live={playing ? "off" : "polite"}>
+        <div className="glass-card flex min-w-0 flex-[1_1_26rem] flex-col gap-4 p-6">
+          <h3 className="font-mono text-xl text-terminal">{step.command}</h3>
+          <p className="text-lg leading-[1.7] text-foreground/90">{step.description}</p>
+          {"gate" in step && (
+            <p className="flex items-start gap-3 rounded-lg border border-primary/60 bg-primary/10 px-3.5 py-3">
+              <span className="rounded-full border border-primary px-2 py-0.5 font-mono text-xs tracking-wider text-brand-text">
+                GATE
+              </span>
+              <span className="text-foreground">{step.gate}</span>
+            </p>
+          )}
+          <div className="flex flex-col gap-2">
+            <h4 className={labelClass}>Who's on it</h4>
+            {step.agents.length > 0 ? (
+              <ul className="flex flex-wrap gap-2">
+                {step.agents.map((name) => (
+                  <li key={name}>
+                    <button
+                      type="button"
+                      onClick={() => onShowAgent(name)}
+                      className="focus-ring min-h-9 rounded-full border border-border bg-secondary px-3.5 font-mono text-sm text-secondary-foreground transition-colors hover:border-primary"
+                    >
+                      {name} →
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-muted-foreground">The skill runs this step itself, no agent called.</p>
+            )}
+          </div>
+        </div>
+
+        <div className="terminal-window flex min-h-0! min-w-0 flex-[1_1_22rem] flex-col gap-1 pt-11! font-mono text-sm leading-7">
+          <p className="text-muted-foreground">example run</p>
+          <p className="text-terminal">&gt; {step.command} ABC-123</p>
+          <ul>
+            {step.exampleRun.map((line) => (
+              <li key={line} className="text-foreground/80">
+                → {line}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <details className="group">
+        <summary className="focus-ring inline-flex min-h-11 cursor-pointer items-center text-brand-text marker:content-none hover:underline">
+          <span className="group-open:hidden">Show {capoMoreCommands.length} more commands →</span>
+          <span className="hidden group-open:inline">Hide the other commands</span>
+        </summary>
+        <ul className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-2.5">
+          {capoMoreCommands.map(({ command, description }) => (
+            <li key={command} className="glass-card flex flex-col gap-1 p-4">
+              <code className="font-mono text-sm text-terminal">{command}</code>
+              <span className="text-sm text-muted-foreground">{description}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
     </CapoSection>
   );
 }

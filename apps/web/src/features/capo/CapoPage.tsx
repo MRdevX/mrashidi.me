@@ -1,9 +1,7 @@
 import { FilamentDivider, PageWrapper } from "@/components/ui";
-import { CapoCommandsSection } from "./CapoCommandsSection";
-import { CapoCrewSection } from "./CapoCrewSection";
-import { CapoFlowSection } from "./CapoFlowSection";
+import { CapoExplorer } from "./CapoExplorer";
 import { CapoHero } from "./CapoHero";
-import { CapoProofSection } from "./CapoProofSection";
+import { CapoTrustSection } from "./CapoTrustSection";
 import { CAPO_DECISIONS_URL, CAPO_RELEASES_URL, CAPO_REPO_URL, capoRelease } from "./capo.content";
 
 const footerLinks = [
@@ -16,10 +14,8 @@ export function CapoPage() {
   return (
     <PageWrapper>
       <CapoHero />
-      <CapoFlowSection />
-      <CapoCommandsSection />
-      <CapoCrewSection />
-      <CapoProofSection />
+      <CapoExplorer />
+      <CapoTrustSection />
       <footer className="flex flex-col items-center gap-5 text-center">
         <FilamentDivider align="center" symmetric />
         <p className="font-mono text-sm text-muted-foreground">
