@@ -5,7 +5,7 @@
 // them is `todo`, and closed issues are the first `shipped` or `dropped` state.
 //
 //   whoami                                   -> the gh user; exit 3 when gh is not signed in
-//   graph <#epic> [--order #a,#b]            -> rank input for `agent-loop.mjs rank`
+//   graph <#epic> [--order #a,#b]            -> rank input for `agent-loop.mjs rank`, every level below the epic
 //   queue                                    -> rank input for workspace mode
 //   issue <#n>                               -> description, relations, latest comment
 //   update <#n> [--state S] [--assignee me|none] [--title T]
@@ -18,37 +18,12 @@
 
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { fail, LOOP_PARK_MARKER, out, parseArgs, TRACKER_EXIT } from './lib/cli.mjs';
 import { checkoutRoot, loopConfig } from './lib/config.mjs';
 import { applyPatch, PatchError } from './lib/description-patch.mjs';
+import { descendants } from './lib/tree.mjs';
 
-const EXIT = { ok: 0, error: 1, noAuth: 3 };
-const LOOP_PARK_MARKER = 'Parked by the ticket loop';
-
-function out(payload) {
-  console.log(JSON.stringify(payload, null, 2));
-}
-
-function fail(message, code = EXIT.error) {
-  out({ ok: false, error: message });
-  process.exit(code);
-}
-
-function parseArgs(argv) {
-  const positional = [];
-  const flags = {};
-  for (let i = 0; i < argv.length; i++) {
-    if (!argv[i].startsWith('--')) {
-      positional.push(argv[i]);
-      continue;
-    }
-    const name = argv[i].slice(2);
-    const value = argv[i + 1];
-    if (value === undefined || value.startsWith('--')) fail(`--${name} needs a value`);
-    flags[name] = [...(flags[name] ?? []), value];
-    i++;
-  }
-  return { positional, one: (name) => flags[name]?.at(-1), many: (name) => flags[name] ?? [] };
-}
+const EXIT = TRACKER_EXIT;
 
 let config;
 try {
@@ -144,7 +119,7 @@ function rankNode(issue) {
     labels: issue.labels.map((l) => l.name),
     priority: 0,
     assignee: issue.assignee?.login ?? null,
-    hasChildren: (issue.sub_issues_summary?.total ?? 0) > 0,
+    hasChildren: childrenCount(issue) > 0,
     blockedBy: blockersOf(issue.number),
     branch: branchFor(issue),
     startedAt: status === states.inProgress ? issue.updated_at : null,
@@ -161,13 +136,22 @@ function whoami() {
   out({ ok: true, me: me(), repo: repo.replace('repos/', '') });
 }
 
-function graph(args) {
+function childrenCount(issue) {
+  return issue.sub_issues_summary?.total ?? 0;
+}
+
+async function graph(args) {
   const epic = number(args.positional[0]);
   const order = (args.one('order') ?? '')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
-  const issues = list(`${repo}/issues/${epic}/sub_issues`).map(rankNode);
+  const tree = await descendants(list(`${repo}/issues/${epic}/sub_issues`), {
+    childrenOf: (issue) => list(`${repo}/issues/${issue.number}/sub_issues`),
+    hasChildren: (issue) => childrenCount(issue) > 0,
+    key: (issue) => issue.number,
+  });
+  const issues = tree.map(rankNode);
   out({ mode: 'project', me: me(), order, issues });
 }
 
@@ -193,7 +177,7 @@ function issue(args) {
     assignee: data.assignee?.login ?? null,
     branch: branchFor(data),
     parent: parent.status === 0 ? `#${JSON.parse(parent.stdout).number}` : null,
-    children: (data.sub_issues_summary?.total ?? 0) > 0
+    children: childrenCount(data) > 0
       ? list(`${repo}/issues/${n}/sub_issues`).map((child) => ({ id: `#${child.number}`, title: child.title }))
       : [],
     blockedBy: blockersOf(n),
@@ -285,4 +269,4 @@ const [command, ...argv] = process.argv.slice(2);
 if (!commands[command]) {
   fail('Usage: github.mjs whoami | graph <#epic> | queue | issue <#n> | update <#n> … | comment <#n> … | create …');
 }
-commands[command](parseArgs(argv));
+await commands[command](parseArgs(argv));

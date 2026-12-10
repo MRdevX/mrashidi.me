@@ -7,10 +7,8 @@ description: >-
   or splitting a ticket or epic, or un-parking a blocked ticket.
 ---
 
-# Ticket refine
-
 Standard: `.agents/ticket-format.md`, plus the project's `docs/agent/ticket-loop.md` (size line,
-gate lines) and `docs/agent/ticket-loop.json` (tracker, team, states). The `mr-ticket-refiner`
+gate lines) and `docs/agent/ticket-loop.json` (trackers, team, states). The `mr-ticket-refiner`
 subagent judges; this session reads and writes the tracker through the Tracker table in
 `mr-ticket-loop`, applies the result and writes one marker comment. Retry an MCP write the
 classifier denies once. No ticket-loop.json: stop and say the project is not set up for the loop.
@@ -38,7 +36,7 @@ classifier denies once. No ticket-loop.json: stop and say the project is not set
 ## 2. Split
 
 The original keeps the **last** piece, so every relation pointing at it stays true. Each earlier
-piece becomes a new issue: the config's team (Linear), same project and parent, `backlog`, title
+piece becomes a new issue in the original's tracker: the config's team (Linear), same project and parent, `backlog`, title
 `<Area> <n><letter>: <piece>`, the ticket template written ready from the refiner's scope. Chain
 them: the first new piece copies the original's `blockedBy`, each later piece is blocked by the
 one before, the original by the last new one. Patch the original down to its piece, `backlog`
@@ -52,7 +50,8 @@ List relations the epic does not mention; keep them. The epic text stays as writ
 ## 4. New ticket (`new`)
 
 Fill the template from the conversation and `rg`, show the draft, then create it: the epic as
-parent (and the project on Linear), `blockedBy`, `backlog`. The ready label only when asked.
+parent (and the project on Linear), `blockedBy`, `backlog`. Without an epic it goes to the
+config's `default` tracker unless the user names one. The ready label only when asked.
 
 ## Limits
 

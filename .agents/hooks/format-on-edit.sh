@@ -1,4 +1,5 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# PostToolUse (Edit, Write): format the edited file with the project's formatter. Fails open: never blocks an edit.
 set -uo pipefail
 
 file=$(jq -r '.tool_input.file_path // empty')

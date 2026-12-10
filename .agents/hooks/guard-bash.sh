@@ -1,4 +1,7 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# PreToolUse (Bash): block force pushes, pushes to the default branch, deploys, rm -rf outside the project and
+# DROP/TRUNCATE on a remote database; scan staged changes with gitleaks before a commit.
+# Fails open on its own errors: a broken hook must not block every Bash call.
 set -uo pipefail
 
 input=$(cat)
@@ -42,6 +45,7 @@ while IFS= read -r segment; do
   if [[ "$segment" =~ (^|[[:space:]])rm[[:space:]]+-[a-z]*r[a-z]*f|(^|[[:space:]])rm[[:space:]]+-[a-z]*f[a-z]*r ]]; then
     for word in "${words[@]:1}"; do
       [[ "$word" == -* || "$word" == rm ]] && continue
+      # shellcheck disable=SC2088 # matches the literal text of the command, nothing expands
       case "$word" in
         /tmp/*|/private/tmp/*|/private/var/folders/*|/var/folders/*) continue ;;
         /|/*|'~'|'~/'*|'$HOME'*|'${HOME}'*|..|../*) ;;

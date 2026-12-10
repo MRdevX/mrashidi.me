@@ -6,8 +6,6 @@ description: >-
   issues for the new ones. Use when triaging production errors, asked what is broken in prod, or on a scheduled triage run.
 ---
 
-# Triage production errors
-
 The deliverable is tracker issues and a short report. Do not change code here; fixes go
 through a ticket.
 

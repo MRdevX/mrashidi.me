@@ -29,6 +29,7 @@
 // Exit codes: 0 done, 1 error, 4 checks red, 5 timed out, 6 blocked, 7 main is red.
 
 import { execFileSync } from 'node:child_process';
+import { fail, out } from './lib/cli.mjs';
 import { loopConfig } from './lib/config.mjs';
 
 const EXIT = { ok: 0, error: 1, red: 4, timeout: 5, blocked: 6, mainRed: 7 };
@@ -50,15 +51,6 @@ function num(name, fallback) {
   const value = Number(raw);
   if (!Number.isFinite(value) || value < 0) fail(`--${name} must be a non-negative number.`);
   return value;
-}
-
-function out(payload) {
-  console.log(JSON.stringify(payload, null, 2));
-}
-
-function fail(message, code = EXIT.error) {
-  out({ ok: false, error: message });
-  process.exit(code);
 }
 
 function stop(payload, code) {

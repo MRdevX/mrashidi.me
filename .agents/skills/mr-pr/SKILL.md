@@ -8,8 +8,6 @@ description: >-
   a PR or its description, or to respond to reviewers.
 ---
 
-# House PR
-
 A reviewer should understand the change in under a minute. Plain words, short sentences. Lead with
 why it exists, put the changes in a table, and say how to check it.
 
@@ -91,8 +89,11 @@ Section rules:
   has them). List added, removed, and changed routes. Methods in upper case.
 - **How to Test**: runnable commands with the expected result beside them, or for UI the
   click-path and what should appear; a reviewer follows it without asking you anything. The last
-  line is the gate command that ran, not its output.
-- Issue references follow **Issue reference** in Project facts, one per line. Without a project
+  line is the gate command that ran, not its output. When the diff touched a security surface
+  ([`security.md`](../../shared/references/security.md)), the scan command that ran goes on the line
+  after it, with the tools it skipped.
+- Issue references follow **Issue reference** in Project facts, one per line, in the form for the
+  ticket's tracker when the fact gives one per tracker. Without a project
   rule, they go at the end of the Overview section. Claim a closing reference (`Closes`,
   `Fixes`) only when every acceptance criterion is met; otherwise use the project's "relates to"
   form.
@@ -103,7 +104,7 @@ A full body: [`references/example.md`](references/example.md).
 
 ## 4. Style
 
-Tone, noise list and the accuracy self-check: the `mr-work` skill's `references/writing.md`. On top
+Tone, noise list and the accuracy self-check: [`writing.md`](../../shared/references/writing.md). On top
 of that:
 
 - No agent attribution lines, no emoji, no em dashes, no marketing words.
@@ -113,7 +114,7 @@ of that:
 
 ## 5. Commit and push
 
-Each on the user's go, with the exact message shown first.
+Show the exact message, then run the command; approval works as "Leaving the machine" in [`output.md`](../../shared/references/output.md) says.
 
 - Message: one conventional line in the project's commit convention, lowercase after the colon,
   at most 72 characters, no body, no trailers, no attribution.
@@ -146,4 +147,4 @@ gh api repos/{owner}/{repo}/pulls -f base=main -f head="$(git branch --show-curr
 
 ## 7. Review comments on the user's own PR
 
-Answering reviewers after the PR is open: [`references/responding.md`](references/responding.md).
+Answering reviewers after the PR is open: [`pr-responding.md`](../../shared/references/pr-responding.md).

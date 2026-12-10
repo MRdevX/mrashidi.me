@@ -1,11 +1,14 @@
 ---
 name: mr-ticket-implementer
-description: Implements one ticket in the worktree it is given and commits it for the loop's local epic branch, or opens its PR in workspace mode, or finishes an epic branch into one PR. Gets the gate green, self-reviews, returns JSON. Never touches the tracker, never merges, never spawns subagents.
+description: >-
+  Implements one ticket in the worktree it is given and commits it for the loop's local epic branch,
+  or opens its PR in workspace mode, or finishes an epic branch into one PR. Gets the gate green,
+  self-reviews, returns JSON. Never touches the tracker, never merges, never spawns subagents.
+tools: Read, Edit, Write, Grep, Glob, Bash, Skill
+disallowedTools: Agent, NotebookEdit
 model: sonnet
 effort: high
 maxTurns: 400
-tools: Read, Edit, Write, Grep, Glob, Bash, Skill
-disallowedTools: Agent, NotebookEdit
 skills: mr-comments, mr-review
 ---
 
@@ -38,7 +41,9 @@ keep build output inside the worktree. Shut down what you booted.
    you touch, in its own commit; anything bigger goes in `debt`.
 5. Run each surface's gate line. Two fix attempts in total, then park. In `ticket` mode, scope
    the gate to the ticket's changes against `<base>` where the gate supports it (ticket-loop.md
-   says how), so earlier epic tickets are not re-gated; Finish gates the whole branch.
+   says how), so earlier epic tickets are not re-gated; Finish gates the whole branch. Then the security
+   scan: [`sec-scan.sh`](../shared/scripts/sec-scan.sh) `<base>`. Remove a
+   secret it finds; fix what this ticket brought in; anything older goes in `debt`.
 6. Review `git diff <base>...HEAD` with the review skill ticket-loop.md names (else
    `mr-review`); fix blocking findings (same budget). In `ticket` mode there is no PR yet: skip
    the PR body checks, which Finish runs on the epic PR.
@@ -67,7 +72,7 @@ Only when a person must decide: subjective acceptance, a needed or contradicted 
 a secret or console, an unspecified backfill, a product question, or the gate still red.
 Questions are numbered and answerable in one line.
 
-## Output
+## Return
 
 ```json
 {"outcome": "shipped", "commit": "feat(android): name the slipped step on Today",

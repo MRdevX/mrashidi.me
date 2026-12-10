@@ -6,8 +6,6 @@ description: >-
   code, or tidying files a change already touches.
 ---
 
-# House cleanup
-
 Leave touched code matching `house-rules.md`, in its own commit, with no behaviour change.
 
 ## 1. Scope
@@ -52,6 +50,10 @@ Work through the scope against `house-rules.md`:
 - [ ] Real duplication (third copy, or copies that must change together) → one home
 - [ ] Speculative parameters, options, or abstractions with one caller → inline
 - [ ] Names that need a comment to be understood → rename
+- [ ] File names without a subject or role, grab-bag files, tests named after a behaviour →
+      rename or move per `house-rules.md` §1 and the **Code structure** fact; about 15 files
+      per PR, then run the project's structure check (and its prune step) if it has one
+- [ ] Non-test files over 400 lines → split by responsibility
 - [ ] Deprecated framework APIs → current API per the project's stack doc
 
 Do not change behaviour, public contracts, or visuals. Do not move files across slices unless

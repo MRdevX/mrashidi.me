@@ -5,7 +5,7 @@
 // multi-line text so nothing passes through shell quoting.
 //
 //   whoami                                   -> the key's user; exit 3 when no key is set
-//   graph <project|TEAM-epic> [--order …]     -> rank input for `agent-loop.mjs rank`
+//   graph <project|TEAM-epic> [--order …]     -> rank input for `agent-loop.mjs rank`, every level below an epic
 //   queue                                    -> rank input for workspace mode
 //   issue <TEAM-nn>                          -> description, relations, latest comment
 //   update <TEAM-nn> [--state S] [--assignee me|none] [--title T]
@@ -18,40 +18,15 @@
 // Exit codes: 0 ok, 1 error, 3 LINEAR_API_KEY not set.
 
 import { readFileSync } from 'node:fs';
+import { fail, LOOP_PARK_MARKER, out, parseArgs, TRACKER_EXIT } from './lib/cli.mjs';
 import { applyPatch, PatchError } from './lib/description-patch.mjs';
 import { loadRootEnv, loopConfig } from './lib/config.mjs';
 import { linearGraphql } from './lib/linear-api.mjs';
+import { descendants } from './lib/tree.mjs';
 
-const EXIT = { ok: 0, error: 1, noKey: 3 };
-const LOOP_PARK_MARKER = 'Parked by the ticket loop';
+const EXIT = TRACKER_EXIT;
 const PAGE = 100;
 const LIST_PAGE = 25;
-
-function out(payload) {
-  console.log(JSON.stringify(payload, null, 2));
-}
-
-function fail(message, code = EXIT.error) {
-  out({ ok: false, error: message });
-  process.exit(code);
-}
-
-function parseArgs(argv) {
-  const positional = [];
-  const flags = {};
-  for (let i = 0; i < argv.length; i++) {
-    if (!argv[i].startsWith('--')) {
-      positional.push(argv[i]);
-      continue;
-    }
-    const name = argv[i].slice(2);
-    const value = argv[i + 1];
-    if (value === undefined || value.startsWith('--')) fail(`--${name} needs a value`);
-    flags[name] = [...(flags[name] ?? []), value];
-    i++;
-  }
-  return { positional, one: (name) => flags[name]?.at(-1), many: (name) => flags[name] ?? [] };
-}
 
 loadRootEnv();
 const token = process.env.LINEAR_API_KEY;
@@ -143,14 +118,22 @@ async function projectId(name) {
   return project.id;
 }
 
+async function childIssues(identifier) {
+  return allIssues(
+    `query($id: String!, $after: String) { issue(id: $id) { children(first: ${LIST_PAGE}, after: $after) {
+       pageInfo { hasNextPage endCursor } nodes { ${ISSUE_NODE} } } } }`,
+    { id: identifier },
+    (data) => data.issue.children,
+  );
+}
+
 async function scopeIssues(scope) {
-  if (/^[A-Z]+-\d+$/.test(scope)) {
-    return allIssues(
-      `query($id: String!, $after: String) { issue(id: $id) { children(first: ${LIST_PAGE}, after: $after) {
-         pageInfo { hasNextPage endCursor } nodes { ${ISSUE_NODE} } } } }`,
-      { id: scope },
-      (data) => data.issue.children,
-    );
+  if (/^[A-Z][A-Z0-9]*-\d+$/.test(scope)) {
+    return descendants(await childIssues(scope), {
+      childrenOf: (node) => childIssues(node.identifier),
+      hasChildren: (node) => node.children.nodes.length > 0,
+      key: (node) => node.identifier,
+    });
   }
   const id = await projectId(scope);
   return allIssues(
@@ -404,7 +387,7 @@ if (!run) fail(`Usage: linear.mjs <${Object.keys(COMMANDS).join('|')}> ...`);
 if (!token) {
   fail(
     'LINEAR_API_KEY is not set. Put it in the main checkout .env (see docs/agent/ticket-loop.md), or use the Linear MCP.',
-    EXIT.noKey,
+    EXIT.noAuth,
   );
 }
 await run(parseArgs(rest));

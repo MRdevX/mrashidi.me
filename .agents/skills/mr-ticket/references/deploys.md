@@ -1,6 +1,6 @@
 # What is actually deployed
 
-`scripts/shipped.sh` answers "which release contains this commit". This file answers "and did that
+[`shipped.sh`](../../../shared/scripts/shipped.sh) answers "which release contains this commit". This file answers "and did that
 release reach the environment".
 
 Containment test: `gh api repos/O/R/compare/<tag>...<sha> --jq .ahead_by`, where `0` means the

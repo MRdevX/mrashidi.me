@@ -6,8 +6,6 @@ description: >-
   comments and doc blocks.
 ---
 
-# House comments
-
 **Default: write none.** A comment claims the code alone is not enough. Usually that claim is
 false. This covers `//`, `/* */`, JSDoc, `///`, `#`, and SQL comments alike.
 

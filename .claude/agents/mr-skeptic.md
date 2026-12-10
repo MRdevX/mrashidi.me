@@ -1,6 +1,11 @@
 ---
 name: mr-skeptic
-description: Adversarially verify one claim before it reaches the user or a teammate's PR - a review finding, a root cause, a log or error-tracker conclusion, or a plan assumption - by trying to refute it against code, the base branch, callers and evidence. Returns CONFIRMED, REFUTED or UNPROVEN with the deciding line. Use from /mr-review, /mr-investigate and the /mr-work gates, one call per claim, or one per file with all of that file's claims, in parallel.
+description: >-
+  Adversarially verify one claim before it reaches the user or a teammate's PR - a review finding, a
+  root cause, a log or error-tracker conclusion, or a plan assumption - by trying to refute it
+  against code, the base branch, callers and evidence. Returns CONFIRMED, REFUTED or UNPROVEN with
+  the deciding line. Use from /mr-review, /mr-investigate and the /mr-work gates, one call per
+  claim, or one per file with all of that file's claims, in parallel.
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 disallowedTools: Edit, Write, NotebookEdit, Agent
 model: inherit

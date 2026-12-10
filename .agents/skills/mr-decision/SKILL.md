@@ -6,8 +6,6 @@ description: >-
   decision needs superseding.
 ---
 
-# House decision records
-
 The decision records folder (Project facts → **Decision records**, usually `docs/decisions/`)
 holds the **why** behind engineering choices. Issues hold the what and when. `docs/` guides hold
 how the system works today.

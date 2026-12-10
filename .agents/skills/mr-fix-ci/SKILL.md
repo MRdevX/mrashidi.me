@@ -9,8 +9,6 @@ argument-hint: "<pr-number> [repo] [fix]"
 context: fork
 ---
 
-# Fix CI
-
 Diagnose first (steps 1 and 2 change nothing). Go on to step 3 only when the user asked to fix the
 build; otherwise return the diagnosis and stop. Repo defaults to the current checkout's `origin`.
 

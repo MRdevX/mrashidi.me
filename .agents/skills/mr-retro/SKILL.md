@@ -41,16 +41,16 @@ Count is the evidence: quote the messages (date and skill) behind each pattern. 
 
 ## 3. Propose
 
-At most seven proposals, most valuable first, as a table: what to change, the file, the messages behind it, and the exact new wording. Prefer deleting or shortening over adding. A new rule states its reason; "never" is kept for real invariants, and anything softer is written as "prefer X because Y". Put the decisions to the user with AskUserQuestion (format in the `mr-work` skill's `references/decisions.md`). Mark each proposal **shared** (this repo) or **local** (the owner's facts or rules).
+At most seven proposals, most valuable first, as a table: what to change, the file, the messages behind it, and the exact new wording. Prefer deleting or shortening over adding. A new rule states its reason; "never" is kept for real invariants, and anything softer is written as "prefer X because Y". Put the decisions to the user with AskUserQuestion (format in [`decisions.md`](../../shared/references/decisions.md)). Mark each proposal **shared** (this repo) or **local** (the owner's facts or rules).
 
-After a model upgrade, add one proposal of a different kind: one piece of the harness to remove (a gate agent, a checklist, a caution) because the new model may not need it, measured with the golden replay in the `mr-review` skill's `references/eval.md` before and after.
+After a model upgrade, add one proposal of a different kind: one piece of the harness to remove (a gate agent, a checklist, a caution) because the new model may not need it, measured with the golden replay in [`review-eval.md`](../../shared/references/review-eval.md) before and after.
 
 ## 4. Apply
 
 Only what the user approved. Then run the tests of every repo that changed (`npm test` here, and the overlay's own tests).
 
-A change to `mr-review`, the `mr-work` skill's `references/writing.md`, `reviewer-lessons.md` or a review agent also gets one golden replay, with its row added to the set's scores. Show the diff summary and wait for the user's go before committing (`feat(skills): retro <month>`), and open a draft PR for shared edits.
+A change to `mr-review`, [`writing.md`](../../shared/references/writing.md), [`reviewer-lessons.md`](../../shared/references/reviewer-lessons.md) or a review agent also gets one golden replay, with its row added to the set's scores. Show the diff summary, then commit (`feat(skills): retro <month>`), and open a draft PR for shared edits.
 
 ## Report
 
-What / Why / How / Evidence / Next: runs per skill, the patterns with their quotes, what was applied, what was declined and why.
+The phase report in [`output.md`](../../shared/references/output.md): runs per skill, the patterns with their quotes, what was applied, what was declined and why.

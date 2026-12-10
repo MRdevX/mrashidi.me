@@ -1,6 +1,9 @@
 ---
 name: mr-spec
-description: Check a diff against what was asked - the ticket's acceptance criteria and the Decisions in its plan file - reporting missing or partial requirements, scope creep, and requirements implemented wrongly, each quoted. Read-only. Use for the Spec axis of /mr-review and the /mr-work build gate.
+description: >-
+  Check a diff against what was asked - the ticket's acceptance criteria and the Decisions in its
+  plan file - reporting missing or partial requirements, scope creep, and requirements implemented
+  wrongly, each quoted. Read-only. Use for the Spec axis of /mr-review and the /mr-work build gate.
 tools: Read, Grep, Glob, Bash
 disallowedTools: Edit, Write, NotebookEdit, Agent
 model: inherit
@@ -14,7 +17,7 @@ The lead gives you the diff command, the commit list, and the spec: the ticket f
 
 Read the whole diff and the code around each hunk before judging; a criterion can be met by code that did not change.
 
-## Report
+## Return
 
 - **Missing or partial**: a criterion or plan decision the diff does not satisfy. Quote it, say what is absent.
 - **Wrong**: looks implemented, but the behaviour differs at an edge (empty, duplicate, concurrent, wrong tenant, failure path). Quote the spec line and the `path:line` that disagrees, and describe the input that shows it.

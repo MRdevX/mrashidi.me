@@ -16,13 +16,13 @@ Environments, their URLs, how to tell which release is live, and which ones are 
 
 ## 1. Ground
 
-Run `/mr-ticket` steps 1 to 3: the acceptance criteria, the merged PRs and their diffs, and which release reached which environment. Per environment, the change is either live (the version query in the `mr-investigate` skill's `references/logs.md` shows the new release on every touched service) or not. An environment without the change gets ⏳ on every row and nothing else is checked there.
+Run `/mr-ticket` steps 1 to 3: the acceptance criteria, the merged PRs and their diffs, and which release reached which environment. Per environment, the change is either live (the version query in [`logs.md`](../../shared/references/logs.md) shows the new release on every touched service) or not. An environment without the change gets ⏳ on every row and nothing else is checked there.
 
 The diff names the observables: the route, status code, log message, event name, UI text. Use those, not a guess at what the ticket meant.
 
 ## 2. Test plan
 
-Add `## Verification` to the ticket's plan file (the path the `mr-work` skill's `scripts/plan-path.sh <ticket>` prints, in the main checkout; gitignored; create it if missing). One row per acceptance criterion, plus one row for "nothing new broke":
+Add `## Verification` to the ticket's plan file (the path [`plan-path.sh`](../../shared/scripts/plan-path.sh) `<ticket>` prints, in the main checkout; gitignored; create it if missing). One row per acceptance criterion, plus one row for "nothing new broke":
 
 | AC | How it is observed | Env | Verdict | Evidence |
 | --- | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ Pick the cheapest observation that settles each criterion: a read-only HTTP requ
 
 Evidence lives next to the plan in `docs/plans/<ticket>-evidence/<env>/`, with an `INDEX.md` listing each file and the criterion it proves. Saved outputs are trimmed to the fields that matter; auth headers, tokens, and anything about a real person (users, patients, customers) stay out.
 
-**Health of the release** (every live environment, one `mr-evidence` per environment in one message): new error-tracker issues for the release, error and 5xx lines on the touched services and routes since the rollout, and the diff's own log signal firing. Commands and traps: the `mr-investigate` skill's `references/logs.md` and `references/error-tracker.md`. An error-tracker issue or 5xx tied to the change is ❌ and goes to `/mr-investigate`; verifying stops for that criterion rather than debugging here.
+**Health of the release** (every live environment, one `mr-evidence` per environment in one message): new error-tracker issues for the release, error and 5xx lines on the touched services and routes since the rollout, and the diff's own log signal firing. Commands and traps: [`logs.md`](../../shared/references/logs.md) and `references/error-tracker.md`. An error-tracker issue or 5xx tied to the change is ❌ and goes to `/mr-investigate`; verifying stops for that criterion rather than debugging here.
 
 **Repro** (no organic traffic exercised the change since rollout, or the criterion is UI-visible): when the project has an end-to-end suite (the **Stack doc** or **Environments** fact names it), reuse its page objects, login and fixtures. Write a throwaway spec at `tests/_verify/<ticket>.spec.ts` built from those pieces, with `test.use({ channel: 'chrome', video: 'on', screenshot: 'on', trace: 'on' })` and a `page.screenshot` at each criterion's checkpoint, named `ac1-<what>.png`. `channel: 'chrome'` drives the installed Google Chrome, so no Playwright browser download is needed. Backend criteria are driven through the API with the suite's request helper, and the proof is the request's trace in the logs, not a screenshot.
 
@@ -64,13 +64,13 @@ The step is done when no row is blank. Update the plan's Status (`Phase: 7 Verif
 
 ## 5. Report
 
-Write it for a person, not an engineer: plain sentences, first person, no hashes, metric names, log lines or file references, no em dashes. Shape, what to leave out, and a worked example: [`references/report.md`](references/report.md).
+Write it for a person, not an engineer: plain sentences, first person, no hashes, metric names, log lines or file references, no em dashes. Shape, what to leave out, and a worked example: [`verify-report.md`](../../shared/references/verify-report.md).
 
-First run the accuracy gate and the `mr-work` skill's `scripts/draft-lint.py` (rules in its `references/writing.md`) before showing the draft. Then show the draft and the chosen screenshots to the user. On their OK, post it as a ticket comment through the tracker adapter for the **Tracker** fact (the `mr-ticket` skill's references). A correction to the same report edits that comment, never a second comment.
+First run the accuracy gate and [`draft-lint.py`](../../shared/scripts/draft-lint.py) (rules in [`writing.md`](../../shared/references/writing.md)) before showing the draft. Then show the draft and the chosen screenshots to the user and post it ("Leaving the machine" in [`output.md`](../../shared/references/output.md); the browser pass below is not seen by a hook, so it waits for their OK) as a ticket comment through the tracker adapter for the **Tracker** fact ([`trackers/`](../../shared/references/trackers)). A correction to the same report edits that comment, never a second comment.
 
 When the tracker's CLI cannot embed media (Jira through `acli`, for one), post in two passes:
 
-1. **Text**, converted as the adapter says (for Jira, the `mr-ticket` skill's `scripts/md2adf.py`), ending with the "Screenshots: ..." line.
+1. **Text**, converted as the adapter says (for Jira, [`md2adf.py`](../../shared/scripts/md2adf.py)), ending with the "Screenshots: ..." line.
 2. **Screenshots inline**, in the browser. Copy the 4 to 6 numbered images into the scratchpad first (Chrome's `file_upload` only reads session folders, not `docs/plans`). Open the ticket in Chrome, click the comment's **Edit**, click the end of the last line, `cmd+End`, `Return`, then `find` the editor's `type=file` input and `file_upload` all images to it in order. Wait a few seconds for the previews, then **Save**. Uploading through the editor also attaches them to the ticket, so never attach them separately first: that leaves duplicates.
 
 Check it landed: the ticket's last comment shows one embedded image per screenshot, and the ticket's attachments are only those images. Log files, traces and camera screenshots stay in the local evidence folder. Replacing an earlier post: edit the text, delete its old attachments, then the browser pass.
@@ -79,4 +79,4 @@ Transitions and release labels wait for the user to ask.
 
 ## Monitoring
 
-`/loop 15m /mr-verify <ticket>` re-runs until every row on every environment has a final verdict (✅, ❓, or ❌), then stops. A tick starts with the `mr-ticket` skill's `scripts/shipped.sh <ticket> <owner>`: when every open row is ⏳ and its output equals the copy saved as `.shipped` in the evidence folder, the tick ends with one line ("no new release") and runs nothing else; otherwise save the new output and carry on. Typical arc: the first environment verified first, later rows ⏳ until the release reaches them.
+`/loop 15m /mr-verify <ticket>` re-runs until every row on every environment has a final verdict (✅, ❓, or ❌), then stops. A tick starts with [`shipped.sh`](../../shared/scripts/shipped.sh) `<ticket> <owner>`: when every open row is ⏳ and its output equals the copy saved as `.shipped` in the evidence folder, the tick ends with one line ("no new release") and runs nothing else; otherwise save the new output and carry on. Typical arc: the first environment verified first, later rows ⏳ until the release reaches them.

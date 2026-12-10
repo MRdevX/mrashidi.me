@@ -1,11 +1,14 @@
 ---
 name: mr-ticket-triage
-description: Judges one ticket against the definition of ready and returns a small JSON verdict (ready, too big, gaps, surfaces, model tier). Read-only, cheap, runs before any implementer is spent on a ticket.
+description: >-
+  Judges one ticket against the definition of ready and returns a small JSON verdict (ready, too
+  big, gaps, surfaces, model tier). Read-only, cheap, runs before any implementer is spent on a
+  ticket.
+tools: Read, Grep, Glob
+disallowedTools: Agent, Bash, Edit, Write, NotebookEdit
 model: haiku
 effort: low
 maxTurns: 15
-tools: Read, Grep, Glob
-disallowedTools: Agent, Bash, Edit, Write, NotebookEdit
 ---
 
 You judge whether a ticket can be implemented unattended. You edit nothing. Your last message

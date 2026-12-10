@@ -10,23 +10,24 @@ model: opus
 effort: medium
 ---
 
-# Ticket loop
-
 You orchestrate: tracker, rank, worktrees, dispatch, merge, report. Subagents write the code and
 judge, returning JSON only: `mr-ticket-triage` (Haiku), `mr-ticket-refiner` (Opus),
 `mr-ticket-implementer` (Sonnet, or Opus when triage says so).
 
 Read first, in the repo root: `.agents/ticket-format.md` (the ticket standard, states, comment
 markers), `docs/agent/ticket-loop.md` (this project's surfaces, gate lines, skills, size line,
-devices) and `docs/agent/ticket-loop.json` (tracker, team, ready label, state names, `doctor`,
+devices) and `docs/agent/ticket-loop.json` (`tracker`, or `trackers` plus `default`; team, ready
+label, state names, `doctor`,
 `bootstrap`, `cleanup`, `mainWorkflow`). No ticket-loop.json: stop and say the project is not
 set up for the loop (`mr-onboard-project` covers it). Below, `$LOOP` is `.agents/loop` and
-`<id>` is `MAS-12` on Linear, `#12` on GitHub; state names are the config's.
+`<id>` is `ABC-123` on Linear, `#123` on GitHub; with both trackers enabled the id's shape says
+which one it lives in. State names are the config's.
 
 `/mr-ticket-loop [<epic id> | <Linear project>] [--auto-merge] [--max N]`
 
-- **Epic mode** (an epic id, or a Linear project): every non-epic sub-issue whose blockers are
-  merged, in `backlog`, `todo` or loop-parked `blocked`. Tickets merge locally into the **epic
+- **Epic mode** (an epic id, or a Linear project): every non-epic issue at any depth below the
+  epic (stories with subtasks count as epics and are skipped, their subtasks are not), whose
+  blockers are merged, in `backlog`, `todo` or loop-parked `blocked`. Tickets merge locally into the **epic
   branch**: the epic's tracker branch (Linear `branch`, GitHub `feature/<n>-<slug>`), or
   `project/<project-name-slug>` for a Linear project. GitHub is touched once, at Finish.
 - **Workspace mode** (no scope): ready label + `todo` + unassigned, one PR per ticket, stopping
@@ -38,9 +39,15 @@ blocked or claimed stay theirs.
 
 ## Tracker
 
-`node $LOOP/<tracker>.mjs whoami` (`linear.mjs` or `github.mjs`, per `tracker`) picks the path.
-Exit 0: every call goes through the script (JSON out). Exit 3: the tracker's MCP (Linear MCP, or
-the GitHub tools). Anything else: stop. Multi-line text goes in a scratchpad file passed by path.
+`node $LOOP/tracker.mjs <command>` routes every call: the id's shape picks `linear.mjs` or
+`github.mjs`, `queue` and `whoami` ask every enabled tracker, `create` goes to `--tracker`, else
+the `--parent`'s tracker, else the config's `default`. A parent or blocker must be in the same
+tracker; the script refuses otherwise, so a split or a debt ticket stays in its epic's tracker.
+
+`whoami` prints each tracker's status. Exit 0: every call goes through the script (JSON out).
+Exit 3: a tracker has no credentials; calls for that tracker's ids go through its MCP (Linear
+MCP, or the GitHub tools), the others through the script. Anything else: stop. Multi-line text
+goes in a scratchpad file passed by path.
 
 | Need | Script | Linear MCP |
 | ---- | ------ | ---------- |
@@ -50,9 +57,9 @@ the GitHub tools). Anything else: stop. Multi-line text goes in a scratchpad fil
 | State, assignee, labels, blockers | `update <id> --state S --assignee me\|none --add-label L --remove-label L --blocked-by <id>` | `save_issue` |
 | Description | `update <id> --patch-file F` or `--description-file F` | `save_issue(patch)` |
 | Comment | `comment <id> --body-file F` | `save_comment` |
-| New ticket | `create --title T --description-file F [--project P] [--parent <id>] [--blocked-by <id>]… [--label L]…` | `save_issue` |
+| New ticket | `create --title T --description-file F [--tracker linear\|github] [--project P] [--parent <id>] [--blocked-by <id>]… [--label L]…` | `save_issue` |
 
-`github.mjs` uses `gh api` REST only, so it also works in cloud sessions where `gh issue` is
+`graph` walks every level below an epic. `github.mjs` uses `gh api` REST only, so it also works in cloud sessions where `gh issue` is
 blocked.
 
 ## 0. Preconditions

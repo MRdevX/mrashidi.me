@@ -7,7 +7,7 @@ rewrites tickets to it. People writing tickets by hand follow the same page.
 Vendored from `github.com/MRdevX/house-rules`; never edit the copy. What differs per project
 lives in `docs/agent/ticket-loop.md` (surfaces, gate line per surface, skill per surface, size
 line, devices) and `docs/agent/ticket-loop.json` (tracker, states, commands). Ids below are
-`<id>`: `MAS-12` on Linear, `#12` on GitHub.
+`<id>`: `ABC-123` on Linear, `#123` on GitHub.
 
 ## Template
 
