@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
+### [0.3.3](https://github.com/MRdevX/mrashidi.me/compare/v0.3.2...v0.3.3) (2026-12-11)
+
+
+### Features
+
+* **projects:** update the capo page to capo 2.0 and show every command ([#254](https://github.com/MRdevX/mrashidi.me/issues/254)) ([ed3f76a](https://github.com/MRdevX/mrashidi.me/commit/ed3f76a568c25e642a34238866641b6d14aba5f0))
+
 ### [0.3.2](https://github.com/MRdevX/mrashidi.me/compare/v0.3.1...v0.3.2) (2026-12-10)
 
 
