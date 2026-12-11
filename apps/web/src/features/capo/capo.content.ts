@@ -11,9 +11,9 @@ export const CAPO_PITCH =
 export const CAPO_HERO_PITCH =
   "Give it a ticket. It plans, builds, reviews and opens the PR, and stops for your call before anything leaves your machine.";
 
-export const capoRelease = { version: "v1.0.1", license: "MIT" } as const;
+export const capoRelease = { version: "v2.0.0", license: "MIT" } as const;
 
-export const capoCounts = { skills: 20, agents: 8, decisionRecords: 17 } as const;
+export const capoCounts = { skills: 20, agents: 8, decisionRecords: 18 } as const;
 
 export const capoCrewKinds = [
   { id: "review", label: "Review" },
@@ -28,29 +28,29 @@ export const capoCrew = [
   {
     name: "silvio",
     kind: "review",
-    role: "House rules check",
+    role: "Standards review",
     why: "The consigliere, keeper of protocol",
     job: "Checks the diff or plan against the house rules, the decision records and the project's standards.",
     returns: "Findings, each with the rule it breaks",
-    calledBy: ["/capo:scout", "/capo:build", "/capo:vet"],
+    calledBy: ["/capo:plan", "/capo:build", "/capo:review"],
   },
   {
     name: "melfi",
     kind: "review",
-    role: "Spec check",
+    role: "Spec review",
     why: "“Is that what you really asked for?”",
     job: "Checks the diff against what the ticket asked: missing requirements and scope creep, each quoted.",
     returns: "Missing, partial or wrong requirements",
-    calledBy: ["/capo:scout", "/capo:build", "/capo:vet"],
+    calledBy: ["/capo:build", "/capo:review"],
   },
   {
     name: "furio",
     kind: "review",
-    role: "Security read",
+    role: "Security review",
     why: "The bodyguard",
     job: "Reads the diff for security defects it introduces or exposes.",
     returns: "Findings that name the attacker, the input, the path and the asset",
-    calledBy: ["/capo:build", "/capo:vet"],
+    calledBy: ["/capo:build", "/capo:review"],
   },
   {
     name: "paulie",
@@ -59,7 +59,7 @@ export const capoCrew = [
     why: "Trusts nobody",
     job: "Tries to refute every finding before it reaches you.",
     returns: "CONFIRMED, REFUTED or UNPROVEN, with the deciding line",
-    calledBy: ["/capo:vet", "/capo:probe"],
+    calledBy: ["/capo:plan", "/capo:build", "/capo:review", "/capo:debug"],
   },
   {
     name: "harris",
@@ -68,12 +68,12 @@ export const capoCrew = [
     why: "The agent who builds the case",
     job: "Settles one hypothesis with the cheapest evidence: the error tracker, then logs, then code history.",
     returns: "The query, what it showed, and a verdict",
-    calledBy: ["/capo:probe", "/capo:verify"],
+    calledBy: ["/capo:review", "/capo:debug", "/capo:verify"],
   },
   {
     name: "hesh",
     kind: "tickets",
-    role: "Ready check",
+    role: "Ticket sizer",
     why: "Sizes up a deal fast",
     job: "Quick check before any work is spent: is the ticket ready, or too big?",
     returns: "Ready or too big, the gaps, and a model tier",
@@ -112,9 +112,10 @@ export type CapoAgentName = CapoAgent["name"];
 
 export const capoFlowSteps = [
   {
-    command: "/capo:fetch",
+    command: "/capo:ticket",
     short: "Get the facts",
-    description: "Pulls the ticket, its PRs, and what is actually deployed, so planning starts from the truth.",
+    description:
+      "Pulls the ticket, its PRs, and what is actually deployed, so planning starts from the truth. It can also comment on the ticket or file a new one.",
     agents: [],
     exampleRun: [
       "ticket ABC-123: Add export to CSV",
@@ -124,15 +125,15 @@ export const capoFlowSteps = [
     ],
   },
   {
-    command: "/capo:scout",
+    command: "/capo:plan",
     short: "Plan with you",
-    description: "Plans the change with you before any code is written: scope, approach, tests and risks.",
+    description: "Reads the code, asks you what is still open, and writes the plan before any code is written.",
     gate: "You approve the plan.",
-    agents: ["silvio", "melfi"],
+    agents: ["silvio", "paulie"],
     exampleRun: [
       "plan written to docs/plans/ABC-123.md",
       "silvio: the plan follows the house rules",
-      "melfi: covers 4 of 4 acceptance criteria",
+      "paulie: 2 risky decisions hold up",
       "waiting for your approval",
     ],
   },
@@ -141,7 +142,7 @@ export const capoFlowSteps = [
     short: "Test-first",
     description: "Builds the approved plan test-first, then runs the project gate until it is green.",
     gate: "You approve the build.",
-    agents: ["silvio", "melfi", "furio"],
+    agents: ["silvio", "melfi", "furio", "paulie"],
     exampleRun: [
       "12 tests written, 12 passing",
       "gate: green",
@@ -150,11 +151,11 @@ export const capoFlowSteps = [
     ],
   },
   {
-    command: "/capo:vet",
+    command: "/capo:review",
     short: "Four-axis review",
     description:
-      "Reviews the diff on standards, spec, security and contracts, then a skeptic tries to refute every finding.",
-    gate: "No review is posted without your say.",
+      "Reviews a change or a teammate's PR on standards, spec, security and contracts, then a skeptic tries to refute every finding.",
+    gate: "Nothing is posted on a teammate's PR without your say.",
     agents: ["silvio", "melfi", "furio", "paulie"],
     exampleRun: [
       "5 findings raised",
@@ -164,9 +165,9 @@ export const capoFlowSteps = [
     ],
   },
   {
-    command: "/capo:deliver",
+    command: "/capo:pr",
     short: "Open the PR",
-    description: "Commits, pushes and opens the pull request in the house format.",
+    description: "Commits, pushes and opens the draft pull request in the house format, then answers reviewers.",
     gate: "You see the exact text first.",
     agents: [],
     exampleRun: [
@@ -200,10 +201,14 @@ export const capoFlowSteps = [
 export type CapoFlowStep = (typeof capoFlowSteps)[number];
 
 export const capoMoreCommands = [
-  { command: "/capo:roundup", description: "Morning digest: your tickets, PRs waiting for you, CI, new errors" },
-  { command: "/capo:probe <symptom>", description: "Finds why something is broken, evidence first" },
-  { command: "/capo:rescue <pr>", description: "Diagnoses (and on request fixes) a red CI build" },
-  { command: "/capo:autopilot [epic]", description: "Works a queue of tickets unattended, one PR at the end" },
+  { command: "/capo:today", description: "Morning digest: your tickets, PRs waiting for you, CI, new errors" },
+  { command: "/capo:debug <symptom>", description: "Finds why something is broken, evidence first" },
+  { command: "/capo:ci <pr>", description: "Finds why CI is red; add fix to apply the fix" },
+  {
+    command: "/capo:autopilot [epic]",
+    description:
+      "A loop: works an epic or the ready queue unattended, sizing, refining or splitting each ticket, building it, then one PR at the end",
+  },
 ] as const;
 
 export const capoTrustPoints = [

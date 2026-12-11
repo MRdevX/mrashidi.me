@@ -111,11 +111,8 @@ export function CapoFlowSection({ stepIndex, playing, onSelectStep, onTogglePlay
         </div>
       </div>
 
-      <details className="group">
-        <summary className="focus-ring inline-flex min-h-11 cursor-pointer items-center text-brand-text marker:content-none hover:underline">
-          <span className="group-open:hidden">Show {capoMoreCommands.length} more commands →</span>
-          <span className="hidden group-open:inline">Hide the other commands</span>
-        </summary>
+      <div>
+        <p className={labelClass}>More commands</p>
         <ul className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-2.5">
           {capoMoreCommands.map(({ command, description }) => (
             <li key={command} className="glass-card flex flex-col gap-1 p-4">
@@ -124,7 +121,7 @@ export function CapoFlowSection({ stepIndex, playing, onSelectStep, onTogglePlay
             </li>
           ))}
         </ul>
-      </details>
+      </div>
     </CapoSection>
   );
 }
