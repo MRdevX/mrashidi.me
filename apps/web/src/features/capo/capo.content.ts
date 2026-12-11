@@ -1,3 +1,4 @@
+export const CAPO_SITE_URL = "https://capo.mrashidi.me";
 export const CAPO_REPO_URL = "https://github.com/MRdevX/capo";
 export const CAPO_DECISIONS_URL = `${CAPO_REPO_URL}/tree/main/docs/decisions`;
 export const CAPO_RELEASES_URL = `${CAPO_REPO_URL}/releases`;

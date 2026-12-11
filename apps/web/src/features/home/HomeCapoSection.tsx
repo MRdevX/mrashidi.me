@@ -4,7 +4,14 @@ import type { Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { CyberpunkButton, MotionSection } from "@/components/ui";
-import { CAPO_INSTALL_COMMAND, CAPO_PITCH, CAPO_TAGLINE, CapoIcon, CopyInstallCommandButton } from "@/features/capo";
+import {
+  CAPO_INSTALL_COMMAND,
+  CAPO_PITCH,
+  CAPO_SITE_URL,
+  CAPO_TAGLINE,
+  CapoIcon,
+  CopyInstallCommandButton,
+} from "@/features/capo";
 
 export function HomeCapoSection({ variants }: { variants: Variants }) {
   return (
@@ -33,7 +40,7 @@ export function HomeCapoSection({ variants }: { variants: Variants }) {
             iconPosition="right"
             className="min-h-11"
           >
-            <Link href="/projects/capo">Meet the crew</Link>
+            <Link href={CAPO_SITE_URL}>Meet the crew</Link>
           </CyberpunkButton>
         </div>
       </section>
