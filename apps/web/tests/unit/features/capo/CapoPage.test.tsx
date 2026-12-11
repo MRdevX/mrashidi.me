@@ -31,8 +31,8 @@ describe("CapoPage", () => {
     const user = userEvent.setup();
     render(<CapoPage />);
     await user.click(screen.getByRole("button", { name: /^04/ }));
-    expect(within(stepPanel()).getByRole("heading", { name: "/capo:vet" })).toBeInTheDocument();
-    expect(within(stepPanel()).getByText("No review is posted without your say.")).toBeInTheDocument();
+    expect(within(stepPanel()).getByRole("heading", { name: "/capo:review" })).toBeInTheDocument();
+    expect(within(stepPanel()).getByText("Nothing is posted on a teammate's PR without your say.")).toBeInTheDocument();
     expect(
       within(stepPanel())
         .getAllByRole("button")
@@ -49,7 +49,7 @@ describe("CapoPage", () => {
 
     await user.click(within(agentPanel()).getByRole("button", { name: "/capo:verify" }));
     expect(within(stepPanel()).getByRole("heading", { name: "/capo:verify" })).toBeInTheDocument();
-    expect(within(agentPanel()).getByText("/capo:probe").tagName).toBe("SPAN");
+    expect(within(agentPanel()).getByText("/capo:debug").tagName).toBe("SPAN");
   });
 
   it("filters the crew and keeps the gabagool seat to the full roster", async () => {
@@ -71,12 +71,20 @@ describe("CapoPage", () => {
     vi.useFakeTimers();
     render(<CapoPage />);
     act(() => screen.getByRole("button", { name: "Play the flow" }).click());
-    expect(within(stepPanel()).getByRole("heading", { name: "/capo:fetch" })).toBeInTheDocument();
+    expect(within(stepPanel()).getByRole("heading", { name: "/capo:ticket" })).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(2400));
-    expect(within(stepPanel()).getByRole("heading", { name: "/capo:scout" })).toBeInTheDocument();
+    expect(within(stepPanel()).getByRole("heading", { name: "/capo:plan" })).toBeInTheDocument();
     act(() => screen.getByRole("button", { name: "Pause" }).click());
     act(() => vi.advanceTimersByTime(4800));
-    expect(within(stepPanel()).getByRole("heading", { name: "/capo:scout" })).toBeInTheDocument();
+    expect(within(stepPanel()).getByRole("heading", { name: "/capo:plan" })).toBeInTheDocument();
+  });
+
+  it("shows the other commands without a click, autopilot as a loop", () => {
+    render(<CapoPage />);
+    for (const command of ["/capo:today", "/capo:debug <symptom>", "/capo:ci <pr>", "/capo:autopilot [epic]"]) {
+      expect(screen.getByText(command)).toBeVisible();
+    }
+    expect(screen.getByText(/^A loop:/)).toBeVisible();
   });
 
   it("copies the install command", async () => {
