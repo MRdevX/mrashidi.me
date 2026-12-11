@@ -1,6 +1,7 @@
 import { Users } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { CapoAvatar } from "./CapoAvatar";
 import { CapoSection } from "./CapoSection";
 import {
   type CapoAgentName,
@@ -74,12 +75,7 @@ export function CapoCrewSection({ agentName, activeStep, onSelectAgent, onShowSt
                       selected ? selectedClass : "hover:border-primary/50!"
                     )}
                   >
-                    <span
-                      aria-hidden
-                      className="flex size-9 items-center justify-center rounded-full border border-border bg-secondary font-mono text-brand-text"
-                    >
-                      {name[0]}
-                    </span>
+                    <CapoAvatar name={name} className="size-12" />
                     <span className="font-mono text-[0.9375rem] text-foreground">{name}</span>
                     <span className="text-sm leading-5 text-muted-foreground">{role}</span>
                     {activeAgents.includes(name) && (
@@ -91,12 +87,7 @@ export function CapoCrewSection({ agentName, activeStep, onSelectAgent, onShowSt
             })}
             {filter === "all" && (
               <li className="flex flex-col gap-1.5 rounded-xl border border-dashed border-border p-3.5">
-                <span
-                  aria-hidden
-                  className="flex size-9 items-center justify-center rounded-full border border-dashed border-border font-mono text-muted-foreground"
-                >
-                  ?
-                </span>
+                <CapoAvatar name="gabagool" className="size-12" />
                 <span className="font-mono text-[0.9375rem] text-muted-foreground line-through">gabagool</span>
                 <span className="text-sm leading-5 text-muted-foreground">Not included. The crew ate it.</span>
               </li>
@@ -110,12 +101,7 @@ export function CapoCrewSection({ agentName, activeStep, onSelectAgent, onShowSt
             className={cn("glass-card flex min-w-0 flex-[1_1_20rem] scroll-mt-24 flex-col gap-4 p-6", selectedClass)}
           >
             <div className="flex items-center gap-3">
-              <span
-                aria-hidden
-                className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary font-mono text-xl text-black"
-              >
-                {agent.name[0]}
-              </span>
+              <CapoAvatar name={agent.name} className="size-16 ring-2 ring-primary" />
               <div className="flex flex-col">
                 <h3 id="capo-agent-name" className="font-mono text-xl text-foreground">
                   {agent.name}

@@ -1,6 +1,7 @@
 import { GitPullRequest, Pause, Play } from "lucide-react";
 import { CyberpunkButton } from "@/components/ui";
 import { cn } from "@/lib/utils";
+import { CapoAvatar } from "./CapoAvatar";
 import { CapoSection } from "./CapoSection";
 import { type CapoAgentName, capoFlowSteps, capoMoreCommands } from "./capo.content";
 
@@ -85,8 +86,9 @@ export function CapoFlowSection({ stepIndex, playing, onSelectStep, onTogglePlay
                     <button
                       type="button"
                       onClick={() => onShowAgent(name)}
-                      className="focus-ring min-h-9 rounded-full border border-border bg-secondary px-3.5 font-mono text-sm text-secondary-foreground transition-colors hover:border-primary"
+                      className="focus-ring inline-flex min-h-9 items-center gap-2 rounded-full border border-border bg-secondary py-1 pr-3.5 pl-1 font-mono text-sm text-secondary-foreground transition-colors hover:border-primary"
                     >
+                      <CapoAvatar name={name} className="size-7" />
                       {name} →
                     </button>
                   </li>
