@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
+### [0.3.6](https://github.com/MRdevX/mrashidi.me/compare/v0.3.5...v0.3.6) (2026-12-11)
+
+
+### Bug Fixes
+
+* **ci:** fetch full history on PRs so commitlint can read the range ([#257](https://github.com/MRdevX/mrashidi.me/issues/257)) ([e3fbf55](https://github.com/MRdevX/mrashidi.me/commit/e3fbf552d2431cb274a5a9209864e80cf759f3d7)), closes [#252](https://github.com/MRdevX/mrashidi.me/issues/252) [#254](https://github.com/MRdevX/mrashidi.me/issues/254) [#255](https://github.com/MRdevX/mrashidi.me/issues/255) [#256](https://github.com/MRdevX/mrashidi.me/issues/256) [#252](https://github.com/MRdevX/mrashidi.me/issues/252)
+
 ### [0.3.5](https://github.com/MRdevX/mrashidi.me/compare/v0.3.4...v0.3.5) (2026-12-11)
 
 
