@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
+### [0.3.4](https://github.com/MRdevX/mrashidi.me/compare/v0.3.3...v0.3.4) (2026-12-11)
+
+
+### Features
+
+* **home:** send the capo link to capo.mrashidi.me ([#255](https://github.com/MRdevX/mrashidi.me/issues/255)) ([10b6e53](https://github.com/MRdevX/mrashidi.me/commit/10b6e53152a1cdf4f728d9473adc496ac920900d)), closes [#254](https://github.com/MRdevX/mrashidi.me/issues/254)
+
 ### [0.3.3](https://github.com/MRdevX/mrashidi.me/compare/v0.3.2...v0.3.3) (2026-12-11)
 
 
