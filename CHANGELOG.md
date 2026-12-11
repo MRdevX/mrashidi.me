@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
+### [0.3.5](https://github.com/MRdevX/mrashidi.me/compare/v0.3.4...v0.3.5) (2026-12-11)
+
+
+### Features
+
+* **projects:** give the capo crew cartoon avatars ([#256](https://github.com/MRdevX/mrashidi.me/issues/256)) ([7c414f7](https://github.com/MRdevX/mrashidi.me/commit/7c414f71f4b70d5bfec5a3771a0b7415d0e9454b)), closes [#254](https://github.com/MRdevX/mrashidi.me/issues/254)
+
 ### [0.3.4](https://github.com/MRdevX/mrashidi.me/compare/v0.3.3...v0.3.4) (2026-12-11)
 
 
