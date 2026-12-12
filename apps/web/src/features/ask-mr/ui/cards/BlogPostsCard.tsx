@@ -2,8 +2,8 @@
 
 import type { AskMrBlogPost } from "@mrashidi/types";
 import Link from "next/link";
-import { trackAskMr } from "@/features/ask-mr/client/analytics";
 import { NewTabSrOnly } from "@/lib/a11y/new-tab-hint";
+import { trackAskMr } from "../../client/analytics";
 import { CardShell } from "./CardShell";
 
 const dateFormat = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric" });

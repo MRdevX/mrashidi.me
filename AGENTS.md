@@ -35,7 +35,6 @@ Paths in the rest of this file are from the repo root.
 - `@/` → `src/`
 - `@app/*` → `src/app/*`
 - `@components/*` → `src/components/*`
-- `@features/*` → `src/features/*`
 - `@lib/*` → `src/lib/*`
 
 ## Commands
