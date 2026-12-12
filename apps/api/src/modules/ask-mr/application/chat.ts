@@ -14,7 +14,7 @@ import {
   toUIMessageStream,
   type UIMessage,
 } from "ai";
-import type { BlogQueries } from "#modules/blog/application/blog-queries.ts";
+import type { BlogQueries } from "#modules/blog/index.ts";
 import type { ProfileQueries } from "#modules/profile/index.ts";
 import type { ProjectQueries } from "#modules/projects/index.ts";
 import { ASK_MR_TOOLS, buildInstructions, buildKnowledgeBlock, buildPageContext } from "../domain/instructions.ts";

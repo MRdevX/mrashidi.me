@@ -3,6 +3,7 @@ import { createBlogQueries } from "./application/blog-queries.ts";
 import type { BlogSnapshotRepository, FeedGateway } from "./application/ports.ts";
 import { createRefreshBlog } from "./application/refresh-blog.ts";
 
+export type { BlogQueries } from "./application/blog-queries.ts";
 export { blogRoutes } from "./http/blog-routes.ts";
 export { createD1BlogSnapshotRepository } from "./infrastructure/d1-blog-snapshot-repository.ts";
 export { createMediumFeedGateway } from "./infrastructure/medium-feed-gateway.ts";
