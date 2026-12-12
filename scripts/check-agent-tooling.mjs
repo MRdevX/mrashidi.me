@@ -103,7 +103,7 @@ async function checkSkills(skills) {
   }
 }
 
-async function checkHouseRules(skills) {
+async function checkHouseRules() {
   const lockPath = join(root, HOUSE_RULES_LOCK);
   if (!(await exists(lockPath))) {
     errors.push(`Missing ${HOUSE_RULES_LOCK}: run pnpm house-rules:sync`);
@@ -120,12 +120,7 @@ async function checkHouseRules(skills) {
       .update(await readFile(path))
       .digest("hex");
     if (actual !== hash) {
-      errors.push(`Vendored house file edited: ${file}: change it in the house-rules repo, then pnpm house-rules:sync`);
-    }
-  }
-  for (const skill of skills.filter((name) => name.startsWith("mr-"))) {
-    if (!files[`.agents/skills/${skill}/SKILL.md`]) {
-      errors.push(`mr-* skill not in ${HOUSE_RULES_LOCK}: ${skill}: add it upstream, then sync`);
+      errors.push(`Vendored house file edited: ${file}: change it in the capo repo, then pnpm house-rules:sync`);
     }
   }
   const agents = await readFile(join(root, "AGENTS.md"), "utf8");
@@ -161,15 +156,14 @@ const ruleFiles = await listMarkdown(".cursor/rules");
 
 await checkCursorRules(ruleFiles);
 await checkSkills(skills);
-await checkHouseRules(skills);
+await checkHouseRules();
 await checkSkillHosts();
 
 const linkedFiles = [
   "AGENTS.md",
   ...ruleFiles,
-  ".agents/house-rules.md",
   ...skills
-    .filter((skill) => skill.startsWith(PROJECT_SKILL_PREFIX) || skill.startsWith("mr-"))
+    .filter((skill) => skill.startsWith(PROJECT_SKILL_PREFIX))
     .map((skill) => `.agents/skills/${skill}/SKILL.md`),
   ...(await listMarkdown("docs/agent")),
   ...(await listMarkdown("docs/decisions")),
