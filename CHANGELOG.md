@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
+### [0.3.13](https://github.com/MRdevX/mrashidi.me/compare/v0.3.12...v0.3.13) (2026-12-12)
+
+
+### Code Refactoring
+
+* **web:** strip comments that fail the house bar ([#269](https://github.com/MRdevX/mrashidi.me/issues/269)) ([c6fa5d3](https://github.com/MRdevX/mrashidi.me/commit/c6fa5d3870ca108bb53572b727c87e3a1e9a95db)), closes [#264](https://github.com/MRdevX/mrashidi.me/issues/264) [#265](https://github.com/MRdevX/mrashidi.me/issues/265) [#266](https://github.com/MRdevX/mrashidi.me/issues/266) [#267](https://github.com/MRdevX/mrashidi.me/issues/267)
+
 ### [0.3.12](https://github.com/MRdevX/mrashidi.me/compare/v0.3.11...v0.3.12) (2026-12-12)
 
 
