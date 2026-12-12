@@ -2,7 +2,7 @@ import type { Contributions } from "@mrashidi/types";
 import { contributionWindow } from "../domain/contribution-window.ts";
 import type { RepoActivity } from "../domain/repo-activity.ts";
 import { InvalidGitHubProfileUrlError, parseGitHubLogin, parseRepoRef, type RepoRef } from "../domain/repo-ref.ts";
-import type { GitHubGateway, GitHubSnapshotRepository } from "./ports.ts";
+import type { GitHubGateway, GitHubSnapshotRepository } from "./github-ports.ts";
 
 export interface RefreshContributionsInput {
   profileUrl: string;

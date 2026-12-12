@@ -1,7 +1,7 @@
 import { orNotFound } from "#shared/content-not-found-error.ts";
 import { describeCatalog } from "../domain/catalog.ts";
 import { toProjectEntry } from "../domain/project-entry.ts";
-import type { ProjectRepository, RepoActivityReader } from "./ports.ts";
+import type { ProjectRepository, RepoActivityReader } from "./project-ports.ts";
 
 export function createProjectQueries(repository: ProjectRepository, activity: RepoActivityReader) {
   return {

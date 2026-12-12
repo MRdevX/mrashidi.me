@@ -1,7 +1,7 @@
 import type { ContactMessage, CvRequest } from "@mrashidi/types";
 import type { ProfileQueries } from "#modules/profile/index.ts";
 import { contactEmails, cvRequestEmails, mailBrand } from "../domain/outbound-email.ts";
-import type { Mailer } from "./ports.ts";
+import type { Mailer } from "./mail-ports.ts";
 
 export interface MailCommandDependencies {
   mailer: Mailer;

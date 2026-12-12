@@ -1,6 +1,6 @@
 import type { Profile } from "@mrashidi/types";
 import { orNotFound } from "#shared/content-not-found-error.ts";
-import type { ProfileRepository } from "./ports.ts";
+import type { ProfileRepository } from "./profile-ports.ts";
 
 export function createProfileQueries(repository: ProfileRepository) {
   async function profile() {

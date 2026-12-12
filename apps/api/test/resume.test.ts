@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createDb } from "#db/index.ts";
 import { workExperience } from "#db/schema.ts";
-import { authedApi } from "./api.ts";
+import { authedApi } from "./api-client.ts";
 
 const FIXTURES = "../../../packages/types/fixtures/api";
 

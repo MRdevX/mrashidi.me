@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { api } from "./api.ts";
+import { api } from "./api-client.ts";
 
 describe("app", () => {
   it.each([
