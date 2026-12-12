@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
+### [0.3.11](https://github.com/MRdevX/mrashidi.me/compare/v0.3.10...v0.3.11) (2026-12-12)
+
+
+### Code Refactoring
+
+* **web:** close ask-mr terminal slice leak ([#264](https://github.com/MRdevX/mrashidi.me/issues/264)) ([87157c4](https://github.com/MRdevX/mrashidi.me/commit/87157c47d33e989eb3f3cd5d2a8805f4edb11e80))
+* **web:** push use client to blog and contact islands ([#267](https://github.com/MRdevX/mrashidi.me/issues/267)) ([13f1cc5](https://github.com/MRdevX/mrashidi.me/commit/13f1cc5940bd5744089b13bd85686e3daba5dc1b))
+
 ### [0.3.10](https://github.com/MRdevX/mrashidi.me/compare/v0.3.9...v0.3.10) (2026-12-12)
 
 
