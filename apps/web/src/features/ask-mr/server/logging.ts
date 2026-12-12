@@ -61,7 +61,6 @@ async function finalMessage(body: ReadableStream<Uint8Array>): Promise<AskMrUIMe
   return message;
 }
 
-/** Reads a copy of the streamed answer once it is done and logs it with the usage the API reports. */
 export async function logAnsweredExchange(body: ReadableStream<Uint8Array>, asked: AnsweredQuestion): Promise<void> {
   try {
     const message = await finalMessage(body);

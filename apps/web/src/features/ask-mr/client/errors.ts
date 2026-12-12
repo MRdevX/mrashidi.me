@@ -18,9 +18,7 @@ export function parseAskMrError(error: Error | undefined): AskMrClientError | nu
     if (body && typeof body.error === "string" && typeof body.message === "string") {
       return { code: body.error, message: body.message, retryAfter: body.retryAfter };
     }
-  } catch {
-    // Not JSON: a network failure or an in-stream error.
-  }
+  } catch {}
   if (error.message === "Failed to fetch" || error.name === "TypeError") {
     return { code: "server", message: "Couldn't reach Ask MR. Check your connection and try again." };
   }

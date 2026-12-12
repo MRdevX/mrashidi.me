@@ -7,9 +7,7 @@ const STICKY_THRESHOLD_PX = 48;
 
 interface MessageListProps {
   children: ReactNode;
-  /** Changes whenever content grows (message count, streamed length). */
   contentKey: string;
-  /** Changes when the visitor sends a message; always scrolls to the bottom. */
   sendKey: number;
 }
 

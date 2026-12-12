@@ -47,7 +47,6 @@ interface VoiceButtonProps {
   disabled?: boolean;
 }
 
-/** Dictation via the browser's Web Speech API. Hidden where unsupported (e.g. Firefox); never auto-sends. */
 export function VoiceButton({ onTranscript, baseText, disabled }: VoiceButtonProps) {
   const supported = useSyncExternalStore(
     subscribe,

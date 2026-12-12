@@ -13,7 +13,6 @@ const hostOf = (url: string | undefined): string | null => {
 
 export type SafeLink = { href: string; external: boolean } | null;
 
-/** Hosts the assistant may link to: anything that appears in the site's own data. */
 export function createSafeLink({ profile, projects, certificates, education }: SiteContent) {
   const allowedHosts = new Set(
     [
