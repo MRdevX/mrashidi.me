@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
+### [0.3.10](https://github.com/MRdevX/mrashidi.me/compare/v0.3.9...v0.3.10) (2026-12-12)
+
+
+### Code Refactoring
+
+* **api:** fix a slice leak and name ports files after their module ([#263](https://github.com/MRdevX/mrashidi.me/issues/263)) ([3595479](https://github.com/MRdevX/mrashidi.me/commit/35954793fe0022b37104ea6eb79ad4934b75ac82))
+
 ### [0.3.9](https://github.com/MRdevX/mrashidi.me/compare/v0.3.8...v0.3.9) (2026-12-12)
 
 
