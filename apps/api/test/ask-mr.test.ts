@@ -1,6 +1,6 @@
 import { fixtureContent } from "@mrashidi/types/fixtures";
 import { describe, expect, it } from "vitest";
-import { authedApi } from "./api.ts";
+import { authedApi } from "./api-client.ts";
 
 const FIXTURES = "../../../packages/types/fixtures/api";
 

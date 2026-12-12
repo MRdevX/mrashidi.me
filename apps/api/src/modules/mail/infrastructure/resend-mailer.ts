@@ -1,5 +1,5 @@
 import { MailDeliveryError } from "../application/mail-delivery-error.ts";
-import type { MailBatch, Mailer } from "../application/ports.ts";
+import type { MailBatch, Mailer } from "../application/mail-ports.ts";
 import { renderEmail } from "./render-email.tsx";
 
 const RESEND_BATCH_URL = "https://api.resend.com/emails/batch";

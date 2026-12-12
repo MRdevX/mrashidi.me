@@ -2,7 +2,7 @@ import { ContributionsSchema } from "@mrashidi/types";
 import { z } from "zod";
 import type { Db } from "#db/index.ts";
 import { readSnapshot, writeSnapshot } from "#db/snapshots.ts";
-import type { GitHubSnapshotRepository } from "../application/ports.ts";
+import type { GitHubSnapshotRepository } from "../application/github-ports.ts";
 
 const RepoActivitySchema = z.record(z.string(), z.object({ hash: z.string().min(1), committedAt: z.iso.datetime() }));
 

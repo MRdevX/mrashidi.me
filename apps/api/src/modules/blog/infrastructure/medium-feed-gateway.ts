@@ -1,5 +1,5 @@
 import { XMLParser } from "fast-xml-parser";
-import type { FeedGateway } from "../application/ports.ts";
+import type { FeedGateway } from "../application/blog-ports.ts";
 import type { FeedItem } from "../domain/blog-post.ts";
 
 const USER_AGENT = "Mozilla/5.0 (compatible; mrashidi-api/1.0)";

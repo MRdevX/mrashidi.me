@@ -4,14 +4,14 @@ import { fixtureContent } from "@mrashidi/types/fixtures";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createDb } from "#db/index.ts";
 import { snapshots } from "#db/schema.ts";
+import type { GitHubGateway } from "#modules/github/application/github-ports.ts";
 import { createGitHubQueries } from "#modules/github/application/github-queries.ts";
-import type { GitHubGateway } from "#modules/github/application/ports.ts";
 import { createRefreshContributions, createRefreshRepoActivity } from "#modules/github/application/refresh-github.ts";
 import { contributionWindow } from "#modules/github/domain/contribution-window.ts";
 import { InvalidGitHubProfileUrlError, parseGitHubLogin, parseRepoRef } from "#modules/github/domain/repo-ref.ts";
 import { createD1GitHubSnapshotRepository } from "#modules/github/infrastructure/d1-github-snapshot-repository.ts";
 import { createGraphQLGitHubGateway } from "#modules/github/infrastructure/graphql-github-gateway.ts";
-import { authedApi } from "./api.ts";
+import { authedApi } from "./api-client.ts";
 
 const FIXTURES = "../../../packages/types/fixtures/api";
 const NOW = new Date("2026-03-04T05:00:00Z");

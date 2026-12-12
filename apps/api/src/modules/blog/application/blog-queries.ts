@@ -1,7 +1,7 @@
 import type { BlogPost } from "@mrashidi/types";
 import { type Background, readThrough } from "#shared/snapshot-read-through.ts";
 import { pageOf } from "../domain/blog-post.ts";
-import type { BlogSnapshotRepository } from "./ports.ts";
+import type { BlogSnapshotRepository } from "./blog-ports.ts";
 
 export function createBlogQueries(
   repository: BlogSnapshotRepository,

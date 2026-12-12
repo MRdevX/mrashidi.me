@@ -1,6 +1,6 @@
 import type { Background } from "#shared/snapshot-read-through.ts";
+import type { GitHubGateway, GitHubSnapshotRepository } from "./application/github-ports.ts";
 import { createGitHubQueries } from "./application/github-queries.ts";
-import type { GitHubGateway, GitHubSnapshotRepository } from "./application/ports.ts";
 import { createRefreshContributions, createRefreshRepoActivity } from "./application/refresh-github.ts";
 
 export type { RepoCommit } from "./domain/repo-activity.ts";

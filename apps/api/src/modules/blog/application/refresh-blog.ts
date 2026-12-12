@@ -1,6 +1,6 @@
 import type { BlogPost } from "@mrashidi/types";
 import { InvalidMediumProfileUrlError, mediumFeedUrl, toBlogPosts } from "../domain/blog-post.ts";
-import type { BlogSnapshotRepository, FeedGateway } from "./ports.ts";
+import type { BlogSnapshotRepository, FeedGateway } from "./blog-ports.ts";
 
 export interface RefreshBlogInput {
   profileUrl: string;

@@ -3,8 +3,8 @@ import { fixtureContent } from "@mrashidi/types/fixtures";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createDb } from "#db/index.ts";
 import { snapshots } from "#db/schema.ts";
+import type { FeedGateway } from "#modules/blog/application/blog-ports.ts";
 import { createBlogQueries } from "#modules/blog/application/blog-queries.ts";
-import type { FeedGateway } from "#modules/blog/application/ports.ts";
 import { createRefreshBlog } from "#modules/blog/application/refresh-blog.ts";
 import {
   EXCERPT_LENGTH,
@@ -17,7 +17,7 @@ import {
 } from "#modules/blog/domain/blog-post.ts";
 import { createD1BlogSnapshotRepository } from "#modules/blog/infrastructure/d1-blog-snapshot-repository.ts";
 import { createMediumFeedGateway, readHtml } from "#modules/blog/infrastructure/medium-feed-gateway.ts";
-import { authedApi } from "./api.ts";
+import { authedApi } from "./api-client.ts";
 
 const FIXTURES = "../../../packages/types/fixtures/api";
 const NOW = new Date("2026-03-04T05:00:00Z");

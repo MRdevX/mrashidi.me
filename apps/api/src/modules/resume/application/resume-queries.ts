@@ -2,7 +2,7 @@ import type { ExperienceEntry } from "@mrashidi/types";
 import { orNotFound } from "#shared/content-not-found-error.ts";
 import { describeSkills } from "../domain/skills.ts";
 import { durationMonths, parseWorkPeriod, toIsoMonth, yearMonthOf } from "../domain/work-period.ts";
-import type { ResumeRepository } from "./ports.ts";
+import type { ResumeRepository } from "./resume-ports.ts";
 
 export function createResumeQueries(repository: ResumeRepository) {
   async function skills() {
