@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
+### [0.3.12](https://github.com/MRdevX/mrashidi.me/compare/v0.3.11...v0.3.12) (2026-12-12)
+
+
+### Documentation
+
+* **agents:** add code-structure check ([#268](https://github.com/MRdevX/mrashidi.me/issues/268)) ([cb1be27](https://github.com/MRdevX/mrashidi.me/commit/cb1be27ed31120557c939fdc24437995d23bd5ca)), closes [#264](https://github.com/MRdevX/mrashidi.me/issues/264) [#265](https://github.com/MRdevX/mrashidi.me/issues/265)
+
 ### [0.3.11](https://github.com/MRdevX/mrashidi.me/compare/v0.3.10...v0.3.11) (2026-12-12)
 
 
