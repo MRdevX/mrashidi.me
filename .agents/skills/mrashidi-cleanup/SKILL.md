@@ -10,7 +10,7 @@ disable-model-invocation: false
 
 # mrashidi.me cleanup
 
-Run [cleanup](../cleanup/SKILL.md) first: scope, dead code, the house rules, one
+Run capo's `cleanup` skill (`/capo:cleanup`) first: scope, dead code, the house rules, one
 commit per kind of cleanup, no behaviour change. This skill adds the checks only this site has.
 
 ## Scope
