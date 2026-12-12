@@ -1,4 +1,15 @@
 {
+  "extraKnownMarketplaces": {
+    "capo": {
+      "source": {
+        "source": "github",
+        "repo": "MRdevX/capo"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "capo@capo": true
+  },
   "hooks": {
     "SessionStart": [
       {

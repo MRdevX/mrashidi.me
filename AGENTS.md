@@ -55,10 +55,12 @@ Run from the repo root. Per-package scripts: `pnpm --filter @mrashidi/web <scrip
 
 ## Skills
 
-Skills live in `.agents/skills/`; `.claude/skills` and `.cursor/skills` are symlinks to it.
+Project and third-party skills live in `.agents/skills/`; `.claude/skills` and `.cursor/skills` are symlinks to it.
 `pnpm check:agent-tooling` checks the links, the frontmatter, and the vendored house files.
-capo's skills are vendored from house-rules (never edit here); each `mrashidi-*` project skill
-runs after or around its `mr-*` counterpart. Third-party skills are vendored with their source
+capo's skills and agents come from the capo plugin, which `.claude/settings.json` enables
+for every session, cloud included (`/capo:pr`, `/capo:review`, …); they are not vendored here,
+or each would load twice. Each `mrashidi-*` project skill runs after or around its capo
+counterpart. Third-party skills are vendored with their source
 and hash in `skills-lock.json`; `design-taste-frontend` is long, so it loads only when invoked
 by name.
 
@@ -69,15 +71,16 @@ area you touch before feature work. An `accepted` record is binding.
 
 ## House rules
 
-This project follows the shared house rules, vendored into `.agents/` from
-`github.com/MRdevX/house-rules`.
+This project follows the shared house rules from capo (`github.com/MRdevX/capo`). The rules,
+the project hooks and the cloud session hook are copied into `.agents/`; the skills and
+agents come from the plugin.
 
 @.agents/house-rules.md
 
-Never edit `.agents/house-rules.md` or `.agents/skills/`: change them in the house-rules
-repo, then run `pnpm house-rules:sync` (it clones or pulls `~/.house-rules`; set
-`HOUSE_RULES_DIR=<checkout>` to sync from a local checkout). `pnpm house-rules:install` links
-the rules into your global agent config.
+Never edit `.agents/house-rules.md`, `.agents/hooks/` or `.agents/cloud-session-start.sh`:
+change them in capo, then run `pnpm house-rules:sync` (it clones or pulls `~/.house-rules`;
+set `HOUSE_RULES_DIR=<checkout>` to copy from a local checkout). It copies only those files
+and rewrites `.agents/house-rules.lock.json`; it never vendors skills.
 
 ### Project facts
 
@@ -112,7 +115,7 @@ These add to the house rules; none of them loosen one.
 ## Pull requests
 
 Every PR body follows [`.github/pull_request_template.md`](.github/pull_request_template.md);
-skill **deliver** writes it. Overview, What Changed (`Area | Before | After`), Breaking
+skill `/capo:pr` writes it. Overview, What Changed (`Area | Before | After`), Breaking
 Changes and Affected Endpoints only when they apply, How to Test ending with `pnpm gate`, then
 References.
 

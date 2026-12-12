@@ -46,15 +46,15 @@ Never delete a record.
 3. Add a row to the index below in the same commit.
 4. Link the record from the issue or PR that prompted it.
 
-Skill: `decide`. The house rules have their own records (HR-NNNN) in the house-rules
-repo; this folder covers this site's choices, including how it adopts them
-([DR-0001](0001-adopt-shared-house-rules.md)).
+Skill: `/capo:decide`. The house rules have their own records (HR-NNNN) in the capo repo;
+this folder covers this site's choices, including how it adopts them
+([DR-0018](0018-capo-skills-from-the-plugin.md)).
 
 ## Index
 
 | ID | Decision | Status | Date |
 | -- | -------- | ------ | ---- |
-| [DR-0001](0001-adopt-shared-house-rules.md) | Adopt the shared house rules, vendored from their own repo | `accepted` | 2026-10-13 |
+| [DR-0001](0001-adopt-shared-house-rules.md) | Adopt the shared house rules, vendored from their own repo | `superseded` | 2026-10-13 |
 | [DR-0002](0002-feature-slices.md) | Organise code by feature slice under src/features | `accepted` | 2026-10-13 |
 | [DR-0003](0003-biome-only.md) | Lint and format with Biome only | `accepted` | 2025-08-27 |
 | [DR-0004](0004-ask-mr-grounded-public-knowledge.md) | Ground Ask MR only in public site data and a public knowledge file | `superseded` | 2026-10-13 |
@@ -71,3 +71,4 @@ repo; this folder covers this site's choices, including how it adopts them
 | [DR-0015](0015-email-from-api-via-resend.md) | Send transactional email from the API Worker through Resend | `accepted` | 2026-11-01 |
 | [DR-0016](0016-read-only-content-token-for-previews.md) | Give preview deployments a read-only content API token | `accepted` | 2026-11-04 |
 | [DR-0017](0017-one-ci-check-and-weekly-security-scans.md) | Run one CI check on PRs and the security scans weekly | `accepted` | 2026-12-10 |
+| [DR-0018](0018-capo-skills-from-the-plugin.md) | Take capo's skills and agents from the plugin, vendor only the rules and hooks | `accepted` | 2026-12-12 |

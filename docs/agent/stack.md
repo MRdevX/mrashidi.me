@@ -1,7 +1,7 @@
 # Stack
 
 Before using an API, read the official docs for the version pinned here (house rules §4,
-[DR-0001](../decisions/0001-adopt-shared-house-rules.md)). Versions come from each workspace's `package.json` (the site: `apps/web/package.json`);
+[DR-0018](../decisions/0018-capo-skills-from-the-plugin.md)). Versions come from each workspace's `package.json` (the site: `apps/web/package.json`);
 when you bump a major or minor, update the row in the same PR.
 
 | Library | Version | Official docs | House conventions |

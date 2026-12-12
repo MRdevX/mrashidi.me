@@ -106,7 +106,7 @@ copy into `.agents/` with `house-rules sync`; edit the source repo, never the co
 - Run the project gate before pushing. Never skip hooks or force-push the default branch unless
   asked.
 - Never commit secrets, `.env` files, or generated credentials.
-- Pull requests use the house format. Skill: `deliver`. Review with `vet`.
+- Pull requests use the house format. Skill: `pr`. Review with `review`.
 
 ## 8. Local machine: reuse, then clean up
 
@@ -151,7 +151,7 @@ use:
 | Environments | name, URL, how to tell which version is live; mark the ones agents may only read |
 | Consumers | apps and repos that call this one, and the files that form the contract |
 | Worktrees | command that creates and removes a worktree, or `git worktree` |
-| Review evals | folder with reference reviews and `SCORES.md` for `/vet eval`, or none |
+| Review evals | folder with reference reviews and `SCORES.md` for `/review eval`, or none |
 | Code structure | naming guide and the check that enforces it, e.g. `docs/agent/code-structure.md`, `pnpm check:structure`, or none |
 | Security | the project's known edges: how entry points are guarded, which helpers mask data, where secrets come from, a threat model or security standard to read |
 | Security scan | semgrep rule files for `sec-scan.sh`, e.g. `.semgrep/`, or none |
