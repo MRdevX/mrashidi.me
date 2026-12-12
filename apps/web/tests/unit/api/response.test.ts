@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { describe, expect, it } from "vitest";
-import { createErrorResponse, createSuccessResponse, createValidationErrorResponse } from "@/lib/api/response";
+import { createErrorResponse, createSuccessResponse } from "@/lib/api/response";
 import { AppError, NetworkError, ValidationError } from "@/lib/errors";
 
 describe("API Response Utilities", () => {
@@ -74,25 +74,6 @@ describe("API Response Utilities", () => {
       const error = new Error("Test error");
       const response = createErrorResponse(error);
       expect(response.status).toBe(500);
-    });
-  });
-
-  describe("createValidationErrorResponse", () => {
-    it("should create validation error response", async () => {
-      const fields = { email: "Invalid email", password: "Required" };
-      const response = createValidationErrorResponse(fields);
-      expect(response).toBeInstanceOf(NextResponse);
-      expect(response.status).toBe(400);
-      const body = await response.json();
-      expect(body.success).toBe(false);
-      expect(body.fields).toEqual(fields);
-    });
-
-    it("should handle empty fields object", async () => {
-      const response = createValidationErrorResponse({});
-      expect(response.status).toBe(400);
-      const body = await response.json();
-      expect(body.fields).toEqual({});
     });
   });
 });

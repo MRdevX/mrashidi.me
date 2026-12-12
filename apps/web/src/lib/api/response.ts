@@ -30,8 +30,3 @@ export function createErrorResponse(error: Error, statusCode: number = 500): Nex
     status: safeResponse.error.statusCode,
   });
 }
-
-export function createValidationErrorResponse(fields: Record<string, string>): NextResponse {
-  const validationError = new ValidationError("Validation failed", fields);
-  return createErrorResponse(validationError, 400);
-}
