@@ -2,10 +2,10 @@
 id: 0001
 title: Adopt the shared house rules, vendored from their own repo
 issues: []
-status: accepted
+status: superseded
 date: 2026-10-13
 supersedes: []
-superseded_by: []
+superseded_by: [DR-0018]
 related: []
 areas: [app, api, ask-mr, ci, tooling]
 ---
