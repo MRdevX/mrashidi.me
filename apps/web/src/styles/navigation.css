@@ -16,29 +16,6 @@
     box-shadow: 0 -4px 20px -4px rgb(0 0 0 / 0.3);
   }
 
-  .floating-action {
-    background-color: rgb(255 255 255 / 0.9);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgb(0 0 0 / 0.1);
-    box-shadow: 0 4px 20px -4px rgb(0 0 0 / 0.15);
-    transition: all 0.2s ease;
-  }
-
-  .dark .floating-action {
-    background-color: rgb(31 41 55 / 0.9);
-    border-color: rgb(55 65 81 / 0.3);
-    box-shadow: 0 4px 20px -4px rgb(0 0 0 / 0.3);
-  }
-
-  .floating-action:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 25px -4px rgb(0 0 0 / 0.2);
-  }
-
-  .dark .floating-action:hover {
-    box-shadow: 0 6px 25px -4px rgb(0 0 0 / 0.4);
-  }
-
   @media (max-width: 640px) {
     body {
       overflow-x: hidden;

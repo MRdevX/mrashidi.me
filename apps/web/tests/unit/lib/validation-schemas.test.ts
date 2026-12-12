@@ -1,12 +1,7 @@
 import { ContactMessageSchema } from "@mrashidi/types";
 import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
-import {
-  blogSearchSchema,
-  projectFilterSchema,
-  validateContactFormAPI,
-  validateResumeRequestAPI,
-} from "@/lib/validation/validation.schemas";
+import { validateContactFormAPI, validateResumeRequestAPI } from "@/lib/validation/validation.schemas";
 
 describe("ContactMessageSchema", () => {
   const valid = {
@@ -86,40 +81,5 @@ describe("validateContactFormAPI", () => {
       email: "jane@example.com",
       recaptchaToken: "token",
     });
-  });
-});
-
-describe("blogSearchSchema", () => {
-  it("applies defaults for page and limit", () => {
-    const data = blogSearchSchema.parse({ query: "nextjs" });
-    expect(data.page).toBe(1);
-    expect(data.limit).toBe(10);
-  });
-
-  it("rejects empty query", () => {
-    expect(() => blogSearchSchema.parse({ query: "" })).toThrow(ZodError);
-  });
-});
-
-describe("projectFilterSchema", () => {
-  it("fills defaults for optional fields", () => {
-    const data = projectFilterSchema.parse({});
-    expect(data).toEqual({
-      search: "",
-      stacks: undefined,
-      openSourceOnly: undefined,
-      type: "all",
-    });
-  });
-
-  it("accepts typed filter payload", () => {
-    const data = projectFilterSchema.parse({
-      search: "api",
-      stacks: ["TypeScript"],
-      openSourceOnly: true,
-      type: "client",
-    });
-    expect(data.type).toBe("client");
-    expect(data.stacks).toEqual(["TypeScript"]);
   });
 });
