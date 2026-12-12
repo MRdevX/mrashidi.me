@@ -26,13 +26,15 @@ Personal data moves to D1
 - **Other:** Vercel AI SDK (Ask MR, model on Workers AI), Resend and React Email (in the API), Upstash Redis, Sentry, Vercel (Analytics, Speed Insights, Blob), PWA (Serwist)
 
 Pinned versions, official docs, and house conventions per library: [docs/agent/stack.md](docs/agent/stack.md).
+Naming, public feature entries, and slice import rules: [docs/agent/code-structure.md](docs/agent/code-structure.md).
 
 ## Path aliases
 
-Inside `apps/web`, use these in imports instead of relative paths (from `apps/web/tsconfig.json`).
-Paths in the rest of this file are from the repo root.
+Inside `apps/web`, these aliases (from `apps/web/tsconfig.json`) reach `src/`. Paths in the
+rest of this file are from the repo root. Within a feature, prefer relative imports; another
+feature is imported through its public entry ([code structure](docs/agent/code-structure.md)).
 
-- `@/` → `src/`
+- `@/` → `src/` (`@/features/<feature>` for a slice barrel)
 - `@app/*` → `src/app/*`
 - `@components/*` → `src/components/*`
 - `@lib/*` → `src/lib/*`
@@ -41,9 +43,13 @@ Paths in the rest of this file are from the repo root.
 
 Run from the repo root. Per-package scripts: `pnpm --filter @mrashidi/web <script>`.
 
-- **Gate:** `pnpm gate` (Biome, agent tooling, then `turbo run typecheck test`). Pre-push runs
-  it. `pnpm gate:affected` limits turbo to packages changed against `origin/main`.
+- **Gate:** `pnpm gate` (Biome, agent tooling, structure, migrations, personal-data, then
+  `turbo run typecheck test`). Pre-push runs it. `pnpm gate:affected` limits turbo to packages
+  changed against `origin/main`.
 - **Lint/format:** `pnpm check`; `pnpm check:fix` to fix.
+- **Structure:** `pnpm check:structure` fails on `@/features/<name>/<deep>` imports from outside
+  that feature. Allowed public entries: the barrel, `/server`, and `/terminal`. Tests may import
+  internals. Guide: [docs/agent/code-structure.md](docs/agent/code-structure.md).
 - **Unit tests:** `pnpm test` (all packages); watch with `pnpm --filter @mrashidi/web test:watch`
 - **E2E:** `pnpm test:e2e`; UI/debug modes via `pnpm --filter @mrashidi/web test:e2e:ui|test:e2e:debug`
 - **Build:** `pnpm build:fast` (web, no sitemap/OG generation); `pnpm build` (turbo, full)
@@ -92,6 +98,7 @@ and rewrites `.agents/house-rules.lock.json`; it never vendors skills.
 | Slice layout | API: `apps/api/src/modules/<module>/{domain,application,infrastructure,http}/`, composed in `apps/api/src/app.ts`. Web: `apps/web/src/features/<feature>/`. Layered slices use `domain/`, `application/`, `infrastructure/`, `ui/` (see `apps/web/src/features/projects/`); Ask MR splits `client/`, `server/`, `ui/`. Server-only code in a flat slice sits behind a `server` entry that client code never imports. Ask MR also exposes `apps/web/src/features/ask-mr/terminal.ts`, which re-exports only `AskMrTerminalAnswer` for the home terminal. Shared UI in `apps/web/src/components/`, shared logic in `apps/web/src/lib/`; code with consumers in two apps goes to `packages/<name>/` |
 | Decision records | `docs/decisions/`, files `NNNN-short-slug.md` |
 | Stack doc | [`docs/agent/stack.md`](docs/agent/stack.md) |
+| Code structure | [`docs/agent/code-structure.md`](docs/agent/code-structure.md); `pnpm check:structure` |
 | Devices | none |
 | Cleanup | none |
 | Ticket loop | none |

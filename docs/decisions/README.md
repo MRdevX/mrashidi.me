@@ -6,7 +6,7 @@ Durable engineering decisions for mrashidi.me, versioned with the code they cons
 | -------- | ----- |
 | What are we building, and when? | GitHub issues |
 | **Why** did we build it this way? | **Here**, one file per decision |
-| How does the site work today? | [`AGENTS.md`](../../AGENTS.md), [`docs/agent/`](../agent/stack.md), and the other `docs/` pages, rewritten freely to stay current |
+| How does the site work today? | [`AGENTS.md`](../../AGENTS.md), [`docs/agent/`](../agent/stack.md) (stack and [code structure](../agent/code-structure.md)), and the other `docs/` pages, rewritten freely to stay current |
 
 A record is immutable history. Once `accepted`, edit it only to fix an error or change its
 `status`. When the decision changes, write a new record that supersedes it.
