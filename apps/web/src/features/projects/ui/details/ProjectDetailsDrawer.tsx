@@ -2,12 +2,12 @@
 
 import { ChevronLeft, ChevronRight, ExternalLink, GitCommit, Lock } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import { useProjectCatalog } from "@/features/projects/application/ProjectCatalogContext";
-import type { Project } from "@/features/projects/domain/project";
-import { formatDate, formatRelativeTime } from "@/features/projects/ui/shared/dates";
 import { NewTabSrOnly } from "@/lib/a11y/new-tab-hint";
 import { cn } from "@/lib/classNames";
 import { getTechIcon } from "@/lib/tech";
+import { useProjectCatalog } from "../../application/ProjectCatalogContext";
+import type { Project } from "../../domain/project";
+import { formatDate, formatRelativeTime } from "../shared/dates";
 import { ProjectMonogram } from "../shared/ProjectMonogram";
 import { Sheet, SheetCloseIcon, SheetTitle } from "../shared/Sheet";
 import { styles } from "../shared/styles";
