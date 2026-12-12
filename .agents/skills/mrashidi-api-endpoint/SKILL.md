@@ -28,7 +28,7 @@ Imports inside the API use `#app`, `#bindings`, `#db/*`, `#modules/*`, `#shared/
 
 ## Tests
 
-`apps/api/test/*.test.ts` run in the Workers pool (`@cloudflare/vitest-pool-workers`, Vitest 4) against a D1 seeded from `@mrashidi/types/fixtures` by the same SQL builder as `db:seed`. Call the Worker with `exports.default.fetch(...)` from `cloudflare:workers`.
+`apps/api/test/*.test.ts` run in the Workers pool (`@cloudflare/vitest-plugin`, Vitest 4) against a D1 seeded from `@mrashidi/types/fixtures` by the same SQL builder as `db:seed`. Call the Worker with `exports.default.fetch(...)` from `cloudflare:workers`.
 
 A route whose body differs from the stored content asserts it with `toMatchFileSnapshot` into `packages/types/fixtures/api/`; the web falls back to those files without `CONTENT_API_URL`. Pin time-dependent output with `vi.setSystemTime`, and run `pnpm --filter @mrashidi/api fixtures:update` after an intended change.
 

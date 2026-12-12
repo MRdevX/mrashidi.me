@@ -3,7 +3,7 @@
   "compilerOptions": {
     "lib": ["esnext"],
     "jsx": "react-jsx",
-    "types": ["@cloudflare/workers-types", "@cloudflare/vitest-pool-workers/types", "node"],
+    "types": ["@cloudflare/workers-types", "@cloudflare/vitest-plugin/types", "node"],
     "allowImportingTsExtensions": true
   },
   "include": ["src", "test", "scripts", "vitest.config.ts", "drizzle.config.ts"]

@@ -21,7 +21,7 @@ Personal data moves to D1
 - **Styling:** Tailwind v4, shadcn/ui (new-york, RSC), CVA, clsx/tailwind-merge
 - **Lint & format:** Biome only (no ESLint or Prettier)
 - **Monorepo:** pnpm workspaces, Turborepo (`turbo.json`), shared `tsconfig.base.json`
-- **API:** Hono on Cloudflare Workers, D1 with Drizzle, Workers AI (Ask MR), Wrangler; Worker tests with `@cloudflare/vitest-pool-workers`
+- **API:** Hono on Cloudflare Workers, D1 with Drizzle, Workers AI (Ask MR), Wrangler; Worker tests with `@cloudflare/vitest-plugin`
 - **Tests:** Vitest (unit, `apps/web/tests/unit/`), Playwright (E2E, `apps/web/tests/e2e/`)
 - **Other:** Vercel AI SDK (Ask MR, model on Workers AI), Resend and React Email (in the API), Upstash Redis, Sentry, Vercel (Analytics, Speed Insights, Blob), PWA (Serwist)
 
