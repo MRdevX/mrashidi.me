@@ -1,8 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { detectDeviceCapabilities } from "@/lib/deviceCapabilities";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
-import { detectDeviceCapabilities } from "@/lib/utils/performance";
 import { shouldRender3D } from "./shouldRender3D";
 
 let capableDevice: boolean | undefined;

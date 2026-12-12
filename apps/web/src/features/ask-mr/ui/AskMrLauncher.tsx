@@ -3,8 +3,8 @@
 import { ASK_MR_NAME, firstName } from "@mrashidi/types";
 import { Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
+import { cn } from "@/lib/classNames";
 import { useContent } from "@/lib/content";
-import { cn } from "@/lib/utils";
 import { useAskMr } from "./AskMrProvider";
 
 const PULSE_KEY = "ask-mr:pulsed";

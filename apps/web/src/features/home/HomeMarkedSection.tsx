@@ -3,7 +3,7 @@
 import type { Variants } from "framer-motion";
 import type { ComponentProps, ReactNode } from "react";
 import { MotionSection, SectionHeader } from "@/components/ui";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 
 type SectionIconName = ComponentProps<typeof SectionHeader>["iconName"];
 

@@ -5,7 +5,7 @@ import { BookOpen, FileText, FolderOpen, GitFork, MessageCircle, Share2, User } 
 import type { ReactNode } from "react";
 import { getThemeConfig } from "@/config/theme.config";
 import { fadeInVariants, reducedMotionFadeVariants } from "@/lib/animations";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 
 const iconMap = {
   User,

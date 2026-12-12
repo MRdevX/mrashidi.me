@@ -1,6 +1,6 @@
 import { GitPullRequest, Pause, Play } from "lucide-react";
 import { CyberpunkButton } from "@/components/ui";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 import { CapoAvatar } from "./CapoAvatar";
 import { CapoSection } from "./CapoSection";
 import { type CapoAgentName, capoFlowSteps, capoMoreCommands } from "./capo.content";

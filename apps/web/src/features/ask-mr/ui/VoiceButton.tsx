@@ -2,7 +2,7 @@
 
 import { Mic, MicOff } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 
 interface SpeechRecognitionResultLike {
   readonly isFinal: boolean;

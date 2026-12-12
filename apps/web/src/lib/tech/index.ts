@@ -1,2 +1,2 @@
 export * from "./icons";
-export * from "./types";
+export * from "./tech.types";

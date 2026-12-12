@@ -6,7 +6,7 @@ import {
   projectFilterSchema,
   validateContactFormAPI,
   validateResumeRequestAPI,
-} from "@/lib/validation/types";
+} from "@/lib/validation/validation.schemas";
 
 describe("ContactMessageSchema", () => {
   const valid = {

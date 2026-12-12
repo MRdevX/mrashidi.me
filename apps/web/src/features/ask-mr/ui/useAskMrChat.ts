@@ -4,10 +4,10 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { AskMrUIMessage } from "../askMr.types";
 import { trackAskMr } from "../client/analytics";
 import { parseAskMrError } from "../client/errors";
 import { getConversationId, loadMessages, resetConversation, saveMessages } from "../client/storage";
-import type { AskMrUIMessage } from "../types";
 
 export interface UseAskMrChatOptions {
   /** Separate chats (e.g. the terminal) don't touch the panel's sessionStorage. */

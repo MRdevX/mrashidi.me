@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { getThemeConfig } from "@/config/theme.config";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 
 type SurfaceCardProps = {
   children: ReactNode;

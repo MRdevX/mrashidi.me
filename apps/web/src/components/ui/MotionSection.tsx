@@ -3,7 +3,7 @@
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 import { fadeInVariants, PAGE_TRANSITION_EASE, reducedMotionFadeVariants } from "@/lib/animations";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 
 interface MotionSectionProps {
   children: ReactNode;

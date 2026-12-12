@@ -3,8 +3,8 @@
 import { BlogError } from "./BlogError";
 import { BlogGrid } from "./BlogGrid";
 import { BlogLoading } from "./BlogLoading";
+import type { BlogPost } from "./blog.types";
 import { Pagination } from "./Pagination";
-import type { BlogPost } from "./types";
 
 type BlogPostsSectionProps = {
   posts: BlogPost[];

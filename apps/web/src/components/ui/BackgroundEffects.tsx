@@ -3,8 +3,8 @@
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { detectDeviceCapabilities } from "@/lib/deviceCapabilities";
 import { useRender3D } from "@/lib/three/useRender3D";
-import { detectDeviceCapabilities } from "@/lib/utils/performance";
 
 const GlyphField3D = dynamic(() => import("./background/GlyphField3D"), { ssr: false });
 

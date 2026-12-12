@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getThemeConfig } from "@/config/theme.config";
 import { useContent } from "@/lib/content";
-import { detectDeviceCapabilities } from "@/lib/utils/performance";
+import { detectDeviceCapabilities } from "@/lib/deviceCapabilities";
 import { useHomeHref } from "./useHomeHref";
 
 export const BrandLogo = () => {

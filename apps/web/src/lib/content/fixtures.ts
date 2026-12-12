@@ -1,5 +1,5 @@
 import { fixtureContent, fixtureReadModels } from "@mrashidi/types/fixtures";
-import type { SiteContent } from "./types";
+import type { SiteContent } from "./content.types";
 
 const { knowledge: _knowledge, ...publicContent } = fixtureContent;
 

@@ -2,13 +2,13 @@ import { timingSafeEqual } from "node:crypto";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
+import { extractPaginationParams, type PaginationParams } from "@/lib/api/pagination";
 import { APIError, handleError, logError, ValidationError } from "@/lib/errors";
 import { checkRateLimit, getClientIdentifier, type RateLimiterType } from "@/lib/services/rate-limit";
-import { extractPaginationParams, type PaginationParams } from "@/lib/utils/pagination";
+import type { ApiHandler } from "./api.types";
 import { handleCorsPreflight, isCorsPreflight, withCors } from "./cors";
 import { createErrorResponse } from "./response";
 import { addSecurityHeaders } from "./securityHeaders";
-import type { ApiHandler } from "./types";
 
 type PaginationHandler = (request: NextRequest, pagination: PaginationParams) => Promise<NextResponse>;
 type ValidationHandler<T = unknown> = (request: NextRequest, validatedData: T) => Promise<NextResponse>;

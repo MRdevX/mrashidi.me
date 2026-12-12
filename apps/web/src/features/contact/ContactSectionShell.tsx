@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { PageSection } from "@/components/ui";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 
 type ContactSectionShellProps = {
   children: ReactNode;

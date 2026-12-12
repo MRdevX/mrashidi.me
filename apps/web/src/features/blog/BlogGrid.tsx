@@ -2,7 +2,7 @@
 
 import { BlogPostCard } from "./BlogPostCard";
 import { BlogPostsGridMotion } from "./BlogPostsGridMotion";
-import type { BlogPost } from "./types";
+import type { BlogPost } from "./blog.types";
 
 interface BlogGridProps {
   posts: BlogPost[];

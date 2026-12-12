@@ -5,16 +5,16 @@ import { motion } from "framer-motion";
 import React, { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { isAskMrEnabled } from "@/features/ask-mr";
 import { useContent } from "@/lib/content";
+import { useCommandHistory, useTerminal, useTerminalFocus } from "./hooks";
+import { TerminalHistory } from "./TerminalHistory";
+import { TerminalInput } from "./TerminalInput";
 import {
   aiWelcomeMessage,
   TERMINAL_COMMAND_CLICK_EVENT,
   TERMINAL_CONSTANTS,
   TERMINAL_STARTER_QUESTIONS,
   TERMINAL_STYLES,
-} from "./constants";
-import { useCommandHistory, useTerminal, useTerminalFocus } from "./hooks";
-import { TerminalHistory } from "./TerminalHistory";
-import { TerminalInput } from "./TerminalInput";
+} from "./terminal.constants";
 
 function TerminalWelcome({ aiEnabled }: { aiEnabled: boolean }) {
   const name = firstName(useContent().profile);

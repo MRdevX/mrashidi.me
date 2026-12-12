@@ -1,7 +1,7 @@
 import * as React from "react";
 import type { TextareaVariant } from "@/config/theme.config";
 import { getThemeConfig } from "@/config/theme.config";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 import { Textarea } from "./textarea";
 
 interface CyberpunkTextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {

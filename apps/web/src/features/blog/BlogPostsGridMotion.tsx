@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 import { blogGridContainerVariants, reducedMotionBlogGridContainerVariants } from "@/lib/animations";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 import { blogPostsGridClassName } from "./blogGridLayout";
 
 type BlogPostsGridMotionProps = {

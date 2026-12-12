@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 
 export function CardShell({ title, children, className }: { title?: string; children: ReactNode; className?: string }) {
   return (

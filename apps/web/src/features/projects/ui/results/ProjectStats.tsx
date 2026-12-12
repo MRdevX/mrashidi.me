@@ -1,5 +1,5 @@
 import { useProjectCatalog } from "@/features/projects/application/ProjectCatalogContext";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 import { styles } from "../shared/styles";
 
 export function ProjectStats() {

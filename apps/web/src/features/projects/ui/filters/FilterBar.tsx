@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 import { styles } from "../shared/styles";
 import { MobileFilterSheet } from "./MobileFilterSheet";
 import { OpenSourceSwitch } from "./OpenSourceSwitch";

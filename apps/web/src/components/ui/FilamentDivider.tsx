@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 
 const widthPresetClass = "w-[min(15rem,58%)] min-w-[10rem] sm:w-[min(19rem,50%)]";
 

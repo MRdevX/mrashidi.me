@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import type { SiteContent } from "./types";
+import type { SiteContent } from "./content.types";
 
 const ContentContext = createContext<SiteContent | null>(null);
 

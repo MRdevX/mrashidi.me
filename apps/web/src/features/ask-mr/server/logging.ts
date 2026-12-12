@@ -1,6 +1,6 @@
 import { parseJsonEventStream, readUIMessageStream, type UIMessageChunk, uiMessageChunkSchema } from "ai";
 import { logger } from "@/lib/core";
-import type { AskMrFeedbackRating, AskMrUIMessage } from "../types";
+import type { AskMrFeedbackRating, AskMrUIMessage } from "../askMr.types";
 import { recordDailyTokens } from "./guards";
 import { getAskMrRedis } from "./redis";
 

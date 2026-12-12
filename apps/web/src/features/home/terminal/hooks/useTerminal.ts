@@ -5,8 +5,8 @@ import { logger } from "@/lib/core";
 import { AskCommandOutput } from "../AskCommandOutput";
 import { handleCommand } from "../commandHandlers";
 import { isValidCommand, normalizeCommand, resolveQuestion } from "../commandInput";
-import { TERMINAL_CONSTANTS } from "../constants";
-import type { Command, CommandType } from "../types";
+import { TERMINAL_CONSTANTS } from "../terminal.constants";
+import type { Command, CommandType } from "../terminal.types";
 
 export const useTerminal = () => {
   const content = useContent();

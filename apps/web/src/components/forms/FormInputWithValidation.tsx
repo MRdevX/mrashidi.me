@@ -2,7 +2,7 @@ import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "rea
 import type { FieldError, Path, UseFormReturn } from "react-hook-form";
 import { CyberpunkInput, CyberpunkTextarea } from "@/components/ui";
 import { getThemeConfig } from "@/config/theme.config";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 
 interface FormInputWithValidationProps<T extends Record<string, unknown>> {
   form: UseFormReturn<T>;

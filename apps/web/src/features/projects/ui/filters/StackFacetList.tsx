@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useProjectCatalog } from "@/features/projects/application/ProjectCatalogContext";
 import type { StackFacet } from "@/features/projects/domain/stack";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 import { TechChip } from "../shared/TechChip";
 
 type StackFacetListProps = {

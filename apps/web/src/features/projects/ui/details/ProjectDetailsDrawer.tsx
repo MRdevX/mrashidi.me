@@ -6,8 +6,8 @@ import { useProjectCatalog } from "@/features/projects/application/ProjectCatalo
 import type { Project } from "@/features/projects/domain/project";
 import { formatDate, formatRelativeTime } from "@/features/projects/ui/shared/dates";
 import { NewTabSrOnly } from "@/lib/a11y/new-tab-hint";
+import { cn } from "@/lib/classNames";
 import { getTechIcon } from "@/lib/tech";
-import { cn } from "@/lib/utils";
 import { ProjectMonogram } from "../shared/ProjectMonogram";
 import { Sheet, SheetCloseIcon, SheetTitle } from "../shared/Sheet";
 import { styles } from "../shared/styles";

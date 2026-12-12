@@ -6,8 +6,8 @@ import { BadgeCheck, ExternalLink } from "lucide-react";
 import { SectionHeader, SurfaceCard } from "@/components/ui";
 import { getThemeConfig } from "@/config/theme.config";
 import { pageEnterTransition } from "@/lib/animations";
+import { cn } from "@/lib/classNames";
 import { useContent } from "@/lib/content";
-import { cn } from "@/lib/utils";
 
 const certRowClass = "flex h-full items-start gap-3 rounded-lg border p-3 transition-colors duration-200";
 

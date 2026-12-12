@@ -1,5 +1,5 @@
 import { logger } from "@/lib/core";
-import type { BlogData, BlogResponse } from "./types";
+import type { BlogData, BlogResponse } from "./blog.types";
 
 export const POSTS_PER_PAGE = 6;
 
