@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { CommandOutput } from "./CommandOutput";
+import { generateCommandKey } from "./commandInput";
 import type { Command } from "./types";
-import { generateCommandKey } from "./utils";
 
 interface TerminalHistoryProps {
   commands: Command[];

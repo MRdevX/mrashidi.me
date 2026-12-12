@@ -4,7 +4,7 @@ import { Mail, Send } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { getThemeConfig } from "@/config/theme.config";
 import { useContent } from "@/lib/content";
-import { cn } from "@/lib/utils/common";
+import { cn } from "@/lib/utils/classNames";
 import { SocialButton } from "./SocialButton";
 
 interface SocialButtonsRowProps {
