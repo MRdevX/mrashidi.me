@@ -2,9 +2,9 @@
 
 import { Check, Copy, RotateCcw, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
+import type { AskMrFeedbackRating } from "../askMr.types";
 import { trackAskMr } from "../client/analytics";
-import type { AskMrFeedbackRating } from "../types";
 
 interface MessageActionsProps {
   text: string;

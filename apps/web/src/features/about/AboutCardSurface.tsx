@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { SurfaceCard } from "@/components/ui";
 import { getThemeConfig } from "@/config/theme.config";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 
 export function useAboutCardSurface(extraClassName?: string) {
   const { getCardPattern } = getThemeConfig();

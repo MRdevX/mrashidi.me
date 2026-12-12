@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 import type { IconType } from "react-icons";
 import { NewTabSrOnly } from "@/lib/a11y/new-tab-hint";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 import { CyberpunkButton } from "./CyberpunkButton";
 
 interface SocialButtonProps {

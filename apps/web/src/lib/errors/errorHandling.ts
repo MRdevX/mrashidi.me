@@ -1,6 +1,6 @@
 import { isDevelopment, logger } from "@/lib/core";
 import { AppError } from "./classes";
-import type { SafeErrorResponse } from "./types";
+import type { SafeErrorResponse } from "./errors.types";
 
 export function handleError(error: unknown): AppError {
   if (error instanceof AppError) {

@@ -1,5 +1,5 @@
-import { AVAILABLE_COMMANDS } from "./constants";
-import type { CommandType } from "./types";
+import { AVAILABLE_COMMANDS } from "./terminal.constants";
+import type { CommandType } from "./terminal.types";
 
 export const formatTimestamp = (timestamp: Date): string => {
   return timestamp.toLocaleTimeString("en-US", {

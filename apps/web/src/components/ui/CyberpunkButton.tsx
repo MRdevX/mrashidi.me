@@ -3,7 +3,7 @@
 import * as React from "react";
 import type { ButtonVariant } from "@/config/theme.config";
 import { getThemeConfig } from "@/config/theme.config";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 import { Button, type ButtonProps } from "./Button";
 
 interface CyberpunkButtonProps extends Omit<ButtonProps, "variant"> {

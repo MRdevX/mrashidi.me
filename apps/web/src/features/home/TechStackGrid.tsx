@@ -1,6 +1,6 @@
+import { cn } from "@/lib/classNames";
 import type { TechStackItem } from "@/lib/tech";
 import { getTechIcon } from "@/lib/tech";
-import { cn } from "@/lib/utils";
 
 interface TechStackGridProps {
   techStack: TechStackItem[];

@@ -18,8 +18,8 @@ import { fixtureBlogPosts, fixtureGitHubContributions } from "@mrashidi/types/fi
 import { cache } from "react";
 import { z } from "zod";
 import { getEnv } from "@/lib/core";
+import type { SiteContent } from "./content.types";
 import { fixtureSiteContent } from "./fixtures";
-import type { SiteContent } from "./types";
 
 export const CONTENT_TAG = "content";
 const REVALIDATE_SECONDS = 3600;

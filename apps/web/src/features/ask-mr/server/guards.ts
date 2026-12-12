@@ -9,7 +9,7 @@ import {
 import { checkBotId } from "botid/server";
 import { getEnv, isProduction, logger } from "@/lib/core";
 import { checkRateLimit, getClientIdentifier, type RateLimiterType } from "@/lib/services/rate-limit";
-import { ASK_MR_LIMITS } from "../constants";
+import { ASK_MR_LIMITS } from "../askMr.constants";
 import { messageText } from "../messageText";
 import { getAskMrRedis } from "./redis";
 

@@ -3,8 +3,8 @@
 import { Mail, Send } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { getThemeConfig } from "@/config/theme.config";
+import { cn } from "@/lib/classNames";
 import { useContent } from "@/lib/content";
-import { cn } from "@/lib/utils/classNames";
 import { SocialButton } from "./SocialButton";
 
 interface SocialButtonsRowProps {

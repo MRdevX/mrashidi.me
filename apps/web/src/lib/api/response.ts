@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { AppError, createSafeErrorResponse, ValidationError } from "@/lib/errors";
-import type { ApiResponse } from "./types";
+import type { ApiResponse } from "./api.types";
 
 export function createSuccessResponse<T>(data: T, meta?: ApiResponse["meta"]): NextResponse {
   const response: ApiResponse<T> = {

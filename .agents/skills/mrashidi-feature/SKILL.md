@@ -17,7 +17,7 @@ disable-model-invocation: false
 ## Slice
 
 1. Put the feature in `apps/web/src/features/<feature>/` and export its public surface from `index.ts` ([DR-0002](../../../docs/decisions/0002-feature-slices.md)). Layers (`domain/`, `application/`, `infrastructure/`, `ui/`) only when it has domain logic; see `apps/web/src/features/projects/`.
-2. Reuse `apps/web/src/components/ui/` primitives and `cn` from `@lib/utils`. Move code to `apps/web/src/components/` or `apps/web/src/lib/` only when a second feature uses it.
+2. Reuse `apps/web/src/components/ui/` primitives and `cn` from `@lib/classNames`. Move code to `apps/web/src/components/` or `apps/web/src/lib/` only when a second feature uses it.
 3. Server components by default; `"use client"` on the smallest component that needs it.
 
 ## Page

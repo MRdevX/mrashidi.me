@@ -1,6 +1,6 @@
 import type { SiteContent } from "@/lib/content";
-import { AVAILABLE_COMMANDS, TERMINAL_COMMAND_CLICK_EVENT } from "./constants";
 import { TerminalBadge, TerminalLink, TerminalListItem } from "./TerminalPrimitives";
+import { AVAILABLE_COMMANDS, TERMINAL_COMMAND_CLICK_EVENT } from "./terminal.constants";
 
 const SKILL_CATEGORY_SEPARATOR = "-".repeat(40);
 const ACHIEVEMENTS_PER_ROLE = 3;

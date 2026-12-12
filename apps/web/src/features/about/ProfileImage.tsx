@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { getThemeConfig } from "@/config/theme.config";
 import { slideInRightVariants } from "@/lib/animations";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 
 interface ProfileImageProps {
   src: string;

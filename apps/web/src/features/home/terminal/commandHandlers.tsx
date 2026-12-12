@@ -10,9 +10,9 @@ import {
   renderWorkExperience,
   SkillsByLevel,
 } from "./commandOutputs";
-import { TERMINAL_CONSTANTS } from "./constants";
 import { TerminalLink, TerminalSection } from "./TerminalPrimitives";
-import type { CommandType } from "./types";
+import { TERMINAL_CONSTANTS } from "./terminal.constants";
+import type { CommandType } from "./terminal.types";
 
 const PROJECTS_PREVIEW_COUNT = 3;
 const RECENT_POSTS_COUNT = 5;

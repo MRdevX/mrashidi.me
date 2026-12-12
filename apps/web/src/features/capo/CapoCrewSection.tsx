@@ -1,6 +1,6 @@
 import { Users } from "lucide-react";
 import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 import { CapoAvatar } from "./CapoAvatar";
 import { CapoSection } from "./CapoSection";
 import {

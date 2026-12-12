@@ -1,6 +1,6 @@
 import * as React from "react";
 import { getThemeConfig } from "@/config/theme.config";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 import { Dialog, DialogContent, type DialogFooter, type DialogHeader, DialogTitle } from "./dialog";
 
 export const CyberpunkDialog = Dialog;

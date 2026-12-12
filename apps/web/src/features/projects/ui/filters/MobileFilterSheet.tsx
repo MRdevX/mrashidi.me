@@ -2,7 +2,7 @@
 
 import { SlidersHorizontal } from "lucide-react";
 import { useProjectCatalog } from "@/features/projects/application/ProjectCatalogContext";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 import { pluralizeProjects } from "../shared/labels";
 import { Sheet, SheetClose, SheetCloseIcon, SheetTitle } from "../shared/Sheet";
 import { styles } from "../shared/styles";

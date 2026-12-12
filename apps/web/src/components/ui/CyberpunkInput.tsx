@@ -1,7 +1,7 @@
 import * as React from "react";
 import type { InputVariant } from "@/config/theme.config";
 import { getThemeConfig } from "@/config/theme.config";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 import { Input } from "./input";
 
 interface CyberpunkInputProps extends React.InputHTMLAttributes<HTMLInputElement> {

@@ -4,7 +4,7 @@ import { firstName } from "@mrashidi/types";
 import { ArrowUp, Square } from "lucide-react";
 import { type FormEvent, type KeyboardEvent, type RefObject, useLayoutEffect, useState } from "react";
 import { useContent } from "@/lib/content";
-import { ASK_MR_LIMITS } from "../constants";
+import { ASK_MR_LIMITS } from "../askMr.constants";
 import { VoiceButton } from "./VoiceButton";
 
 interface ComposerProps {

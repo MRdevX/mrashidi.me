@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
-import { extractPaginationParams } from "@/lib/utils/pagination";
+import { extractPaginationParams } from "@/lib/api/pagination";
 
 describe("Pagination Utilities", () => {
   describe("extractPaginationParams", () => {

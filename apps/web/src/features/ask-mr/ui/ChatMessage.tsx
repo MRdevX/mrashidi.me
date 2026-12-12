@@ -1,7 +1,7 @@
 "use client";
 
+import type { AskMrUIMessage } from "../askMr.types";
 import { messageText } from "../messageText";
-import type { AskMrUIMessage } from "../types";
 import { BlogPostsCard } from "./cards/BlogPostsCard";
 import { CardSkeleton } from "./cards/CardShell";
 import { ContactCard } from "./cards/ContactCard";

@@ -17,8 +17,8 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { getThemeConfig } from "@/config/theme.config";
+import { cn } from "@/lib/classNames";
 import { useContent } from "@/lib/content";
-import { cn } from "@/lib/utils";
 import { AboutCardSurface } from "./AboutCardSurface";
 import { AboutSection } from "./AboutSection";
 import {

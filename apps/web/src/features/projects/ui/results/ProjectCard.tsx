@@ -3,7 +3,7 @@ import { FaGithub } from "react-icons/fa";
 import { useProjectCatalog } from "@/features/projects/application/ProjectCatalogContext";
 import type { Project } from "@/features/projects/domain/project";
 import { formatDate, formatRelativeTime } from "@/features/projects/ui/shared/dates";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/classNames";
 import { ProjectMonogram } from "../shared/ProjectMonogram";
 import { styles } from "../shared/styles";
 import { TechChip } from "../shared/TechChip";

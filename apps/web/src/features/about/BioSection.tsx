@@ -2,8 +2,8 @@
 
 import type { AboutBioStyle } from "@mrashidi/types";
 import { getThemeConfig } from "@/config/theme.config";
+import { cn } from "@/lib/classNames";
 import { useContent } from "@/lib/content";
-import { cn } from "@/lib/utils";
 import { AboutSection } from "./AboutSection";
 import { ProfileImage } from "./ProfileImage";
 

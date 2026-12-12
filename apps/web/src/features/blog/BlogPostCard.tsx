@@ -8,7 +8,7 @@ import { getThemeConfig } from "@/config/theme.config";
 import { NewTabSrOnly } from "@/lib/a11y/new-tab-hint";
 import { PAGE_TRANSITION_EASE, pageItemVariants, reducedMotionPageItemVariants } from "@/lib/animations";
 import { BlogPostCardFooter } from "./BlogPostCardFooter";
-import type { BlogPost } from "./types";
+import type { BlogPost } from "./blog.types";
 
 interface BlogPostCardProps {
   post: BlogPost;

@@ -7,9 +7,9 @@ import { useId, useState } from "react";
 import { FilamentDivider, SectionHeader, SurfaceCard } from "@/components/ui";
 import { getThemeConfig } from "@/config/theme.config";
 import { pageEnterTransition } from "@/lib/animations";
+import { cn } from "@/lib/classNames";
 import { useContent } from "@/lib/content";
 import { getTechIcon } from "@/lib/tech";
-import { cn } from "@/lib/utils";
 import { Badge } from "./Badge";
 import { formatDuration, formatIsoMonth } from "./period";
 

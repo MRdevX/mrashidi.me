@@ -1,4 +1,4 @@
-import type { AskMrUIMessage } from "../types";
+import type { AskMrUIMessage } from "../askMr.types";
 
 const MESSAGES_KEY = "ask-mr:messages";
 const CONVERSATION_KEY = "ask-mr:conversation";

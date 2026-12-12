@@ -1,5 +1,5 @@
+import { cn } from "@/lib/classNames";
 import { getTechIcon } from "@/lib/tech";
-import { cn } from "@/lib/utils";
 import { pluralizeProjects } from "./labels";
 import { styles } from "./styles";
 
