@@ -97,7 +97,6 @@ export async function postContentApi(path: string, body: unknown, signal?: Abort
   });
 }
 
-/** Forwards an Ask MR turn to the API, which owns the model. */
 export function postAskMrChat(chat: AskMrChatRequest, signal: AbortSignal): Promise<Response | null> {
   return postContentApi("/v1/ask-mr/chat", chat, signal);
 }
