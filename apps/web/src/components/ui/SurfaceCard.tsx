@@ -1,5 +1,3 @@
-"use client";
-
 import type { ReactNode } from "react";
 import { getThemeConfig } from "@/config/theme.config";
 import { cn } from "@/lib/classNames";
