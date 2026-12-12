@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
+### [0.3.9](https://github.com/MRdevX/mrashidi.me/compare/v0.3.8...v0.3.9) (2026-12-12)
+
+
+### Build System
+
+* **api:** move Worker tests to @cloudflare/vitest-plugin ([#261](https://github.com/MRdevX/mrashidi.me/issues/261)) ([3e3fd65](https://github.com/MRdevX/mrashidi.me/commit/3e3fd6583a33c56077c460b204a769c149fd657b))
+
 ### [0.3.8](https://github.com/MRdevX/mrashidi.me/compare/v0.3.7...v0.3.8) (2026-12-12)
 
 
