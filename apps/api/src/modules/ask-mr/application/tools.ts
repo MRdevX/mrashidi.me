@@ -9,7 +9,7 @@ import {
 import { type Tool, tool } from "ai";
 import { z } from "zod";
 
-export const MAX_BLOG_POSTS = 5;
+const MAX_BLOG_POSTS = 5;
 const FOLLOW_UP_COUNT = 3;
 
 const truncate = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text);

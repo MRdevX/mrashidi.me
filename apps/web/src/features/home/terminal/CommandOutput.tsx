@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { formatTimestamp } from "./commandInput";
 import { TERMINAL_CONSTANTS, TERMINAL_STYLES } from "./constants";
 import type { Command } from "./types";
-import { formatTimestamp } from "./utils";
 
 interface CommandOutputProps {
   command: Command;

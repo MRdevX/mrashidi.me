@@ -4,7 +4,7 @@ import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 import { usePageStaggerVariants } from "./usePageStaggerVariants";
 
-export type PageStaggerRenderProps = {
+type PageStaggerRenderProps = {
   itemVariants: Variants;
   prefersReducedMotion: boolean | null;
 };

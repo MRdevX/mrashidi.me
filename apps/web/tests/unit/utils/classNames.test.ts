@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cn } from "@/lib/utils/common";
+import { cn } from "@/lib/utils/classNames";
 
 describe("cn utility", () => {
   it("should merge class names from strings", () => {

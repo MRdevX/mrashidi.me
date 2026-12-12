@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AppError } from "@/lib/errors";
-import { createSafeErrorResponse, handleError, logError } from "@/lib/errors/utils";
+import { createSafeErrorResponse, handleError, logError } from "@/lib/errors/errorHandling";
 
 vi.mock("@/lib/core", () => ({
   logger: {

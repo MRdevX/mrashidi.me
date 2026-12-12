@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { formatTimestamp, isValidCommand, normalizeCommand, resolveQuestion } from "@/features/home/terminal/utils";
+import {
+  formatTimestamp,
+  isValidCommand,
+  normalizeCommand,
+  resolveQuestion,
+} from "@/features/home/terminal/commandInput";
 import { invalidCommands, validCommands } from "./fixtures";
 
 describe("Terminal Utils", () => {
