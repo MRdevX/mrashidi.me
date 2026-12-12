@@ -1,5 +1,3 @@
-"use client";
-
 import type { ReactNode } from "react";
 import { PageSection } from "@/components/ui";
 import { cn } from "@/lib/classNames";

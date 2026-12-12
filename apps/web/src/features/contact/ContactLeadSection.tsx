@@ -1,5 +1,3 @@
-"use client";
-
 import { PageHeader } from "@/components/ui";
 import { ContactHeader } from "./ContactHeader";
 import { ContactSectionShell } from "./ContactSectionShell";
