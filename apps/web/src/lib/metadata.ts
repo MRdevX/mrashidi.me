@@ -79,7 +79,7 @@ export function generateViewport(): Viewport {
   };
 }
 
-export const pageMetadataConfigs = (profile: Profile) =>
+const pageMetadataConfigs = (profile: Profile) =>
   ({
     home: {
       page: "",

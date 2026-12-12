@@ -108,7 +108,7 @@ export const capoCrew = [
   calledBy: readonly string[];
 }[];
 
-export type CapoAgent = (typeof capoCrew)[number];
+type CapoAgent = (typeof capoCrew)[number];
 export type CapoAgentName = CapoAgent["name"];
 
 export const capoFlowSteps = [
