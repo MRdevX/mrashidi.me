@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { HomeLink } from "@/components/layout/HomeLink";
+import { HomeLink } from "@/app/HomeLink";
 
 describe("HomeLink", () => {
   it("links to the site root on the main host", () => {
