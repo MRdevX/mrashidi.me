@@ -1,5 +1,3 @@
-"use client";
-
 import { BioSection } from "./BioSection";
 import { EducationSection } from "./EducationSection";
 import { LanguagesSection } from "./LanguagesSection";

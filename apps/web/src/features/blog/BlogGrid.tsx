@@ -1,5 +1,3 @@
-"use client";
-
 import { BlogPostCard } from "./BlogPostCard";
 import { BlogPostsGridMotion } from "./BlogPostsGridMotion";
 import type { BlogPost } from "./blog.types";
