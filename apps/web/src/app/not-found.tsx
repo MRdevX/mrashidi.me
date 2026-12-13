@@ -1,6 +1,6 @@
-import { HomeLink } from "@/components/layout/HomeLink";
 import { PageWrapper } from "@/components/ui";
 import { Button } from "@/components/ui/Button";
+import { HomeLink } from "./HomeLink";
 
 export default function NotFound() {
   return (
