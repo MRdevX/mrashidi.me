@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
+### [0.3.14](https://github.com/MRdevX/mrashidi.me/compare/v0.3.13...v0.3.14) (2026-12-13)
+
 ### [0.3.13](https://github.com/MRdevX/mrashidi.me/compare/v0.3.12...v0.3.13) (2026-12-12)
 
 
