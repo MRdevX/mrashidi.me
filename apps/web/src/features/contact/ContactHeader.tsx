@@ -1,5 +1,3 @@
-"use client";
-
 import { getThemeConfig } from "@/config/theme.config";
 import { ContactFormGate } from "./ContactFormGate";
 import { ContactMotionFade } from "./ContactMotionFade";
