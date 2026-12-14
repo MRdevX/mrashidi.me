@@ -26,15 +26,15 @@
   "dependencies": {
     "@ai-sdk/provider": "^4.0.40",
     "@mrashidi/types": "workspace:*",
-    "@react-email/render": "^2.3.1",
-    "agents": "^0.35.1",
+    "@react-email/render": "^2.3.2",
+    "agents": "^0.36.0",
     "ai": "catalog:",
     "drizzle-orm": "^0.45.4",
     "fast-xml-parser": "^5.12.1",
     "hono": "^4.13.24",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-email": "^6.11.19",
+    "react-email": "^6.11.20",
     "zod": "catalog:"
   },
   "devDependencies": {
