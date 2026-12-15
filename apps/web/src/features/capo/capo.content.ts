@@ -16,6 +16,29 @@ export const capoRelease = { version: "v2.1.0", license: "MIT" } as const;
 
 export const capoCounts = { skills: 26, agents: 8, decisionRecords: 23 } as const;
 
+export const capoStartSteps = [
+  {
+    when: "Once per repo",
+    title: "Set up your repo",
+    command: "/capo:onboard",
+    body: "capo looks around your repo and writes down how it works: how to run the checks, where tickets live, how PRs should look. After that, it never has to guess.",
+  },
+  {
+    when: "For every ticket",
+    title: "Hand it a ticket",
+    command: "/capo:handle ABC-123",
+    body: "capo takes the ticket from start to finish: understands it, plans, builds, reviews, opens the PR and checks the deploy. It stops three times for your OK: the plan, the finished build, and anything that leaves your machine.",
+  },
+] as const;
+
+export const capoHandleTips = [
+  {
+    lead: "Stopped halfway?",
+    body: "Run the same command again. It picks up where it left off, even in a new session.",
+  },
+  { lead: "Small ticket?", body: "Add quick at the end for a shorter plan and a faster PR." },
+] as const;
+
 export const capoCrewKinds = [
   { id: "review", label: "Review" },
   { id: "investigate", label: "Investigate" },

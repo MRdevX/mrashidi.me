@@ -17,14 +17,29 @@ describe("CapoPage", () => {
     vi.unstubAllGlobals();
   });
 
-  it("has one h1 and three sections", () => {
+  it("has one h1 and four sections, start here first", () => {
     render(<CapoPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)).toEqual([
+      "Start here",
       "How a ticket flows",
       "Meet the crew",
       "Why trust it",
     ]);
+  });
+
+  it("starts with two steps: onboard once per repo, then handle for every ticket", () => {
+    render(<CapoPage />);
+    const start = screen.getByRole("heading", { level: 2, name: "Start here" }).closest("section") as HTMLElement;
+    const steps = within(start)
+      .getAllByRole("listitem")
+      .filter((item) => item.closest("ol"));
+    expect(steps).toHaveLength(2);
+    expect(within(steps[0]).getByRole("heading", { level: 3, name: "Set up your repo" })).toBeVisible();
+    expect(within(steps[0]).getByText("> /capo:onboard")).toBeVisible();
+    expect(within(steps[1]).getByRole("heading", { level: 3, name: "Hand it a ticket" })).toBeVisible();
+    expect(within(steps[1]).getByText("> /capo:handle ABC-123")).toBeVisible();
+    expect(within(start).getByText("Stopped halfway?")).toBeVisible();
   });
 
   it("shows the picked step with its gate and agents", async () => {
