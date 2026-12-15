@@ -12,9 +12,9 @@ export const CAPO_PITCH =
 export const CAPO_HERO_PITCH =
   "Give it a ticket. It plans, builds, reviews and opens the PR, and stops for your call before anything leaves your machine.";
 
-export const capoRelease = { version: "v2.0.0", license: "MIT" } as const;
+export const capoRelease = { version: "v2.1.0", license: "MIT" } as const;
 
-export const capoCounts = { skills: 20, agents: 8, decisionRecords: 18 } as const;
+export const capoCounts = { skills: 26, agents: 8, decisionRecords: 23 } as const;
 
 export const capoCrewKinds = [
   { id: "review", label: "Review" },
@@ -51,7 +51,7 @@ export const capoCrew = [
     why: "The bodyguard",
     job: "Reads the diff for security defects it introduces or exposes.",
     returns: "Findings that name the attacker, the input, the path and the asset",
-    calledBy: ["/capo:build", "/capo:review"],
+    calledBy: ["/capo:build", "/capo:review", "/capo:infra-review"],
   },
   {
     name: "paulie",
@@ -128,7 +128,8 @@ export const capoFlowSteps = [
   {
     command: "/capo:plan",
     short: "Plan with you",
-    description: "Reads the code, asks you what is still open, and writes the plan before any code is written.",
+    description:
+      "Reads the code, asks you what is still open, and writes the plan before any code is written. One plan can span several repos, producer first.",
     gate: "You approve the plan.",
     agents: ["silvio", "paulie"],
     exampleRun: [
@@ -141,7 +142,8 @@ export const capoFlowSteps = [
   {
     command: "/capo:build",
     short: "Test-first",
-    description: "Builds the approved plan test-first, then runs the project gate until it is green.",
+    description:
+      "Builds the approved plan test-first, runs the project gate until it is green, then sends the reviewers the diff calls for.",
     gate: "You approve the build.",
     agents: ["silvio", "melfi", "furio", "paulie"],
     exampleRun: [
@@ -155,7 +157,7 @@ export const capoFlowSteps = [
     command: "/capo:review",
     short: "Four-axis review",
     description:
-      "Reviews a change or a teammate's PR on standards, spec, security and contracts, then a skeptic tries to refute every finding.",
+      "Reviews a change or a teammate's PR on standards, spec, security and contracts, with the reviewers the diff calls for and /capo:impact for contracts, then a skeptic tries to refute every finding.",
     gate: "Nothing is posted on a teammate's PR without your say.",
     agents: ["silvio", "melfi", "furio", "paulie"],
     exampleRun: [
@@ -201,14 +203,55 @@ export const capoFlowSteps = [
 
 export type CapoFlowStep = (typeof capoFlowSteps)[number];
 
-export const capoMoreCommands = [
-  { command: "/capo:today", description: "Morning digest: your tickets, PRs waiting for you, CI, new errors" },
-  { command: "/capo:debug <symptom>", description: "Finds why something is broken, evidence first" },
-  { command: "/capo:ci <pr>", description: "Finds why CI is red; add fix to apply the fix" },
+export const capoCommandGroups = [
   {
-    command: "/capo:autopilot [epic]",
-    description:
-      "A loop: works an epic or the ready queue unattended, sizing, refining or splitting each ticket, building it, then one PR at the end",
+    job: "Day and queue",
+    commands: [
+      { command: "/capo:today", description: "Morning digest: your tickets, PRs waiting for you, CI, new errors" },
+      {
+        command: "/capo:autopilot [epic]",
+        description:
+          "A loop: works an epic or the ready queue unattended, sizing, refining or splitting each ticket, building it, then one PR at the end",
+      },
+    ],
+  },
+  {
+    job: "Debug",
+    commands: [
+      { command: "/capo:debug <symptom>", description: "Finds why something is broken, evidence first" },
+      { command: "/capo:ci <pr>", description: "Finds why CI is red; add fix to apply the fix" },
+      {
+        command: "/capo:alerts [repo]",
+        description: "Triages open security alerts, grouped by the fix that closes them; add fix for draft PRs",
+      },
+      { command: "/capo:incident ABC-123", description: "Drafts the incident write-up from the investigation" },
+    ],
+  },
+  {
+    job: "Review",
+    commands: [
+      {
+        command: "/capo:impact [base]",
+        description: "Checks whether the diff breaks an app or service that calls this repo",
+      },
+      {
+        command: "/capo:migration-check [base]",
+        description: "Reviews the database migrations in a diff for locks and rollout order",
+      },
+      {
+        command: "/capo:infra-review [base] [plan]",
+        description: "Reviews a Terraform, Helm, manifest or workflow change before it is applied",
+      },
+    ],
+  },
+  {
+    job: "Setup",
+    commands: [
+      {
+        command: "/capo:facts-check",
+        description: "Finds facts and rules that point at paths or commands that no longer exist",
+      },
+    ],
   },
 ] as const;
 
