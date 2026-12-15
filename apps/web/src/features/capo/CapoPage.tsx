@@ -1,7 +1,7 @@
 import { FilamentDivider, PageWrapper } from "@/components/ui";
 import { CapoExplorer } from "./CapoExplorer";
-import { CapoHandleSection } from "./CapoHandleSection";
 import { CapoHero } from "./CapoHero";
+import { CapoStartSection } from "./CapoStartSection";
 import { CapoTrustSection } from "./CapoTrustSection";
 import { CAPO_DECISIONS_URL, CAPO_RELEASES_URL, CAPO_REPO_URL, capoRelease } from "./capo.content";
 
@@ -15,7 +15,7 @@ export function CapoPage() {
   return (
     <PageWrapper>
       <CapoHero />
-      <CapoHandleSection />
+      <CapoStartSection />
       <CapoExplorer />
       <CapoTrustSection />
       <footer className="flex flex-col items-center gap-5 text-center">

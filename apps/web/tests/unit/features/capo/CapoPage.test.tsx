@@ -28,28 +28,18 @@ describe("CapoPage", () => {
     ]);
   });
 
-  it("starts with onboard once per project, then handle for every ticket", () => {
+  it("starts with two steps: onboard once per repo, then handle for every ticket", () => {
     render(<CapoPage />);
     const start = screen.getByRole("heading", { level: 2, name: "Start here" }).closest("section") as HTMLElement;
-    expect(
-      within(start)
-        .getAllByRole("heading", { level: 3 })
-        .map((heading) => heading.textContent)
-    ).toEqual(["Once per project/capo:onboard", "Every ticket/capo:handle"]);
-    expect(within(start).getByText(/^AGENTS\.md with the Project facts/)).toBeVisible();
-  });
-
-  it("explains how to use handle, its phases and its gates", () => {
-    render(<CapoPage />);
-    const start = screen.getByRole("heading", { level: 2, name: "Start here" }).closest("section") as HTMLElement;
-    for (const usage of ["/capo:handle ABC-123", "/capo:handle ABC-123 quick", "/capo:handle ABC-123 review"]) {
-      expect(within(start).getByText(`> ${usage}`)).toBeVisible();
-    }
-    const phases = within(start)
+    const steps = within(start)
       .getAllByRole("listitem")
       .filter((item) => item.closest("ol"));
-    expect(phases).toHaveLength(7);
-    expect(within(start).getAllByText(/^gate:/)).toHaveLength(3);
+    expect(steps).toHaveLength(2);
+    expect(within(steps[0]).getByRole("heading", { level: 3, name: "Set up your repo" })).toBeVisible();
+    expect(within(steps[0]).getByText("> /capo:onboard")).toBeVisible();
+    expect(within(steps[1]).getByRole("heading", { level: 3, name: "Hand it a ticket" })).toBeVisible();
+    expect(within(steps[1]).getByText("> /capo:handle ABC-123")).toBeVisible();
+    expect(within(start).getByText("Stopped halfway?")).toBeVisible();
   });
 
   it("shows the picked step with its gate and agents", async () => {
