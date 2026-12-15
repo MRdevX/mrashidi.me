@@ -79,12 +79,27 @@ describe("CapoPage", () => {
     expect(within(stepPanel()).getByRole("heading", { name: "/capo:plan" })).toBeInTheDocument();
   });
 
-  it("shows the other commands without a click, autopilot as a loop", () => {
+  it("shows the other commands grouped by job without a click, autopilot as a loop", () => {
     render(<CapoPage />);
-    for (const command of ["/capo:today", "/capo:debug <symptom>", "/capo:ci <pr>", "/capo:autopilot [epic]"]) {
-      expect(screen.getByText(command)).toBeVisible();
+    const groups = {
+      "Day and queue": ["/capo:today", "/capo:autopilot [epic]"],
+      Debug: ["/capo:debug <symptom>", "/capo:ci <pr>", "/capo:alerts [repo]", "/capo:incident ABC-123"],
+      Review: ["/capo:impact [base]", "/capo:migration-check [base]", "/capo:infra-review [base] [plan]"],
+      Setup: ["/capo:facts-check"],
+    };
+    for (const [job, commands] of Object.entries(groups)) {
+      const group = screen.getByRole("heading", { level: 3, name: job }).parentElement as HTMLElement;
+      for (const command of commands) {
+        expect(within(group).getByText(command)).toBeVisible();
+      }
     }
     expect(screen.getByText(/^A loop:/)).toBeVisible();
+  });
+
+  it("shows the capo 2.1 release", () => {
+    render(<CapoPage />);
+    expect(screen.getByText(/v2\.1\.0/)).toBeVisible();
+    expect(screen.getByText(/26 skills/)).toBeVisible();
   });
 
   it("copies the install command", async () => {

@@ -3,7 +3,7 @@ import { CyberpunkButton } from "@/components/ui";
 import { cn } from "@/lib/classNames";
 import { CapoAvatar } from "./CapoAvatar";
 import { CapoSection } from "./CapoSection";
-import { type CapoAgentName, capoFlowSteps, capoMoreCommands } from "./capo.content";
+import { type CapoAgentName, capoCommandGroups, capoFlowSteps } from "./capo.content";
 
 export const STEP_PANEL_ID = "capo-step-panel";
 
@@ -113,16 +113,21 @@ export function CapoFlowSection({ stepIndex, playing, onSelectStep, onTogglePlay
         </div>
       </div>
 
-      <div>
+      <div className="flex flex-col gap-4">
         <p className={labelClass}>More commands</p>
-        <ul className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-2.5">
-          {capoMoreCommands.map(({ command, description }) => (
-            <li key={command} className="glass-card flex flex-col gap-1 p-4">
-              <code className="font-mono text-sm text-terminal">{command}</code>
-              <span className="text-sm text-muted-foreground">{description}</span>
-            </li>
-          ))}
-        </ul>
+        {capoCommandGroups.map(({ job, commands }) => (
+          <div key={job}>
+            <h3 className="font-mono text-sm text-foreground/80">{job}</h3>
+            <ul className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-2.5">
+              {commands.map(({ command, description }) => (
+                <li key={command} className="glass-card flex flex-col gap-1 p-4">
+                  <code className="font-mono text-sm text-terminal">{command}</code>
+                  <span className="text-sm text-muted-foreground">{description}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </CapoSection>
   );
