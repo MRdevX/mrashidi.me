@@ -17,14 +17,39 @@ describe("CapoPage", () => {
     vi.unstubAllGlobals();
   });
 
-  it("has one h1 and three sections", () => {
+  it("has one h1 and four sections, start here first", () => {
     render(<CapoPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)).toEqual([
+      "Start here",
       "How a ticket flows",
       "Meet the crew",
       "Why trust it",
     ]);
+  });
+
+  it("starts with onboard once per project, then handle for every ticket", () => {
+    render(<CapoPage />);
+    const start = screen.getByRole("heading", { level: 2, name: "Start here" }).closest("section") as HTMLElement;
+    expect(
+      within(start)
+        .getAllByRole("heading", { level: 3 })
+        .map((heading) => heading.textContent)
+    ).toEqual(["Once per project/capo:onboard", "Every ticket/capo:handle"]);
+    expect(within(start).getByText(/^AGENTS\.md with the Project facts/)).toBeVisible();
+  });
+
+  it("explains how to use handle, its phases and its gates", () => {
+    render(<CapoPage />);
+    const start = screen.getByRole("heading", { level: 2, name: "Start here" }).closest("section") as HTMLElement;
+    for (const usage of ["/capo:handle ABC-123", "/capo:handle ABC-123 quick", "/capo:handle ABC-123 review"]) {
+      expect(within(start).getByText(`> ${usage}`)).toBeVisible();
+    }
+    const phases = within(start)
+      .getAllByRole("listitem")
+      .filter((item) => item.closest("ol"));
+    expect(phases).toHaveLength(7);
+    expect(within(start).getAllByText(/^gate:/)).toHaveLength(3);
   });
 
   it("shows the picked step with its gate and agents", async () => {

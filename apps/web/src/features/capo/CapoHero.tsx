@@ -33,8 +33,9 @@ export function CapoHero() {
       </div>
 
       <div className="terminal-window flex min-h-0! min-w-0 flex-[1_1_26rem] flex-col gap-3 pt-11! font-mono text-sm">
-        <p className="text-muted-foreground">install, then hand it a ticket</p>
+        <p className="text-muted-foreground">install, set up the repo once, then hand it a ticket</p>
         <p className="break-words text-terminal">&gt; {CAPO_INSTALL_COMMAND}</p>
+        <p className="text-terminal">&gt; /capo:onboard</p>
         <p className="text-terminal">&gt; /capo:handle ABC-123</p>
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
           <span className="text-muted-foreground">

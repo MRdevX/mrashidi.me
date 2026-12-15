@@ -16,6 +16,68 @@ export const capoRelease = { version: "v2.1.0", license: "MIT" } as const;
 
 export const capoCounts = { skills: 26, agents: 8, decisionRecords: 23 } as const;
 
+export const capoOnboard = {
+  command: "/capo:onboard",
+  lead: "Run it once in each repo, before the first ticket. It reads the README, manifests, CI and git hooks, then writes down what every later session needs, so nothing is guessed again.",
+  writes: [
+    "AGENTS.md with the Project facts: gate command, tracker, PR and commit conventions, app layout",
+    "CLAUDE.md pointing at AGENTS.md, and a copy of the house rules",
+    "A decision-record folder with its template, a PR template and a stack doc, where the repo has none",
+    "A service map draft if you want one, then a /capo:facts-check run so the facts match the repo",
+  ],
+  note: "A fact it cannot find is written as none, never guessed; the skills skip that step and say so.",
+} as const;
+
+export const capoHandle = {
+  command: "/capo:handle ABC-123",
+  lead: "The one command to learn. Hand it a ticket key and it leads that ticket from first read to verified deploy: it runs every step below for you, writes the code itself, sends the crew out for the independent reads, and stops at each gate for your call.",
+  usages: [
+    {
+      command: "/capo:handle ABC-123",
+      description:
+        "Start a ticket, or pick it up again. It reads the ticket's plan file and resumes at the phase it stands in.",
+    },
+    {
+      command: "/capo:handle ABC-123 quick",
+      description:
+        "The quick lane for a small ticket: up to three criteria, one package, no contract surface. A short plan, then build and PR, with the security checks still on.",
+    },
+    {
+      command: "/capo:handle ABC-123 review",
+      description: "Name a phase to jump straight to it.",
+    },
+  ],
+  phases: [
+    { name: "Understand", runs: "/capo:ticket" },
+    { name: "Investigate", runs: "/capo:debug", note: "bugs and alerts only" },
+    { name: "Plan", runs: "/capo:plan", gate: "you approve the plan" },
+    { name: "Build", runs: "/capo:build", gate: "you approve the green build" },
+    { name: "Review", runs: "/capo:review" },
+    { name: "Ship", runs: "/capo:pr", gate: "you approve what leaves the machine" },
+    { name: "Verify", runs: "/capo:verify" },
+  ],
+  points: [
+    {
+      title: "Picks up where you stopped",
+      body: "State lives in docs/plans/ABC-123.md, not the chat, so a fresh session continues at any gate.",
+    },
+    {
+      title: "Ends every phase the same way",
+      body: "Result, proof beside each claim, and the call that is yours to make. About ten lines.",
+    },
+    {
+      title: "Keeps side quests out",
+      body: "Anything real but outside the ticket is noted, not done, and offered to you as a new ticket at the end.",
+    },
+  ],
+} as const satisfies {
+  command: string;
+  lead: string;
+  usages: readonly { command: string; description: string }[];
+  phases: readonly { name: string; runs: string; gate?: string; note?: string }[];
+  points: readonly { title: string; body: string }[];
+};
+
 export const capoCrewKinds = [
   { id: "review", label: "Review" },
   { id: "investigate", label: "Investigate" },

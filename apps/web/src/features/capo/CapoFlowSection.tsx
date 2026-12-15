@@ -24,7 +24,10 @@ export function CapoFlowSection({ stepIndex, playing, onSelectStep, onTogglePlay
   return (
     <CapoSection icon={GitPullRequest} title="How a ticket flows">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="max-w-2xl text-foreground/90">Six steps. Pick one to see who works it and where you decide.</p>
+        <p className="max-w-2xl text-foreground/90">
+          The six steps /capo:handle runs, each also a command of its own. Pick one to see who works it and where you
+          decide.
+        </p>
         <CyberpunkButton
           type="button"
           onClick={onTogglePlay}
