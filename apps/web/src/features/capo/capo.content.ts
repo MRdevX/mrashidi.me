@@ -12,9 +12,9 @@ export const CAPO_PITCH =
 export const CAPO_HERO_PITCH =
   "Give it a ticket. It plans, builds, reviews and opens the PR, and stops for your call before anything leaves your machine.";
 
-export const capoRelease = { version: "v2.1.0", license: "MIT" } as const;
+export const capoRelease = { version: "v2.2.0", license: "MIT" } as const;
 
-export const capoCounts = { skills: 26, agents: 8, decisionRecords: 23 } as const;
+export const capoCounts = { skills: 26, agents: 8, decisionRecords: 24 } as const;
 
 export const capoStartSteps = [
   {
