@@ -61,7 +61,7 @@ this folder covers this site's choices, including how it adopts them
 | [DR-0005](0005-turborepo-web-on-vercel-api-on-workers.md) | Split the site into a Turborepo with Next.js on Vercel and a Hono API on Workers | `accepted` | 2026-10-26 |
 | [DR-0006](0006-personal-data-in-d1.md) | Keep personal data in D1, seeded from a private repo | `accepted` | 2026-10-26 |
 | [DR-0007](0007-ask-mr-knowledge-from-d1.md) | Load Ask MR knowledge from the content API and guard it at seed time | `superseded` | 2026-10-26 |
-| [DR-0008](0008-apply-on-merge-behind-approval.md) | Apply infra and deploy the API on merge behind an approval gate | `accepted` | 2026-10-26 |
+| [DR-0008](0008-apply-on-merge-behind-approval.md) | Apply infra and deploy the API on merge behind an approval gate | `superseded` | 2026-10-26 |
 | [DR-0009](0009-api-owns-content-derivations.md) | Derive content read models in the API, render them in the web app | `accepted` | 2026-10-26 |
 | [DR-0010](0010-private-content-api-over-workers-dev.md) | Serve the content API privately to Vercel over workers.dev | `accepted` | 2026-10-26 |
 | [DR-0011](0011-api-owns-external-sources-on-cron.md) | Fetch GitHub and Medium in the API on a cron, serve them from D1 | `superseded` | 2026-10-27 |
@@ -72,3 +72,4 @@ this folder covers this site's choices, including how it adopts them
 | [DR-0016](0016-read-only-content-token-for-previews.md) | Give preview deployments a read-only content API token | `accepted` | 2026-11-04 |
 | [DR-0017](0017-one-ci-check-and-weekly-security-scans.md) | Run one CI check on PRs and the security scans weekly | `accepted` | 2026-12-10 |
 | [DR-0018](0018-capo-skills-from-the-plugin.md) | Take capo's skills and agents from the plugin, vendor only the rules and hooks | `accepted` | 2026-12-12 |
+| [DR-0019](0019-publish-the-draft-release-to-ship.md) | Version with cocogitto on merge and ship the API and infra by publishing the draft release | `accepted` | 2026-12-16 |

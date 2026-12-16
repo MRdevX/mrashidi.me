@@ -1,0 +1,18 @@
+tag_prefix = "v"
+ignore_merge_commits = true
+branch_whitelist = ["main"]
+skip_ci = "[skip ci]"
+
+pre_bump_hooks = [
+  "npm pkg set version={{version}}",
+  "npm pkg set version={{version}} --prefix apps/web",
+]
+
+[changelog]
+remote = "github.com"
+owner = "MRdevX"
+repository = "mrashidi.me"
+template = "remote"
+
+[commit_types]
+chore = { changelog_title = "Miscellaneous Chores", omit_from_changelog = true }

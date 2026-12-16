@@ -116,7 +116,7 @@ These add to the house rules; none of them loosen one.
 - No personal data in this repo: real content lives in the private `mrashidi-data` repo. `pnpm check:personal-data` (in the gate) fails on known names from it, stored as hashes; after adding employers, clients or institutions there, run `node scripts/check-no-personal-data.mjs --update ../mrashidi-data`.
 - `TODO` needs a GitHub issue: `TODO(#123)`.
 - Commit scopes: the feature or area, e.g. `ask-mr`, `blog`, `resume`, `projects`, `contact`, `ui`, `api`, `deps`, `ci`, `agents`, `docs`.
-- Releases are automatic: `auto-release.yml` runs standard-version on `main` and writes `CHANGELOG.md`. Don't bump the version or edit the changelog by hand.
+- Releases: a merge to `main` runs `main.yml`, where cocogitto bumps the version, writes `CHANGELOG.md` and rolls one draft release. Publishing the draft ships the API and Terraform (`release.yml`, [DR-0019](docs/decisions/0019-publish-the-draft-release-to-ship.md)). Don't bump the version or edit the changelog by hand.
 
 ## Pull requests
 

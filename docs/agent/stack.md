@@ -36,4 +36,4 @@ when you bump a major or minor, update the row in the same PR.
 | Serwist (`@serwist/turbopack`) | 9.5 | [serwist.pages.dev/docs/next/turbo](https://serwist.pages.dev/docs/next/turbo) | Worker source `apps/web/src/lib/pwa/sw.ts`, served at `/serwist/sw.js` by `app/serwist/[path]/route.ts`; registration is off in `next dev`. |
 | Vitest | 5.0 | [vitest.dev](https://vitest.dev/guide/) | From the pnpm catalog in every package. Unit tests in `apps/web/tests/unit/`, mirroring `apps/web/src/`; Worker tests in `apps/api/test/`. |
 | Playwright | 1.64 | [playwright.dev/docs](https://playwright.dev/docs/intro) | E2E in `apps/web/tests/e2e/`; run locally, not in CI. |
-| standard-version | via `npx` | [github.com/conventional-changelog/standard-version](https://github.com/conventional-changelog/standard-version) | Run only by `auto-release.yml`; config in `.versionrc.json`. |
+| cocogitto | 7.0.0, pinned in the shared workflow | [docs.cocogitto.io](https://docs.cocogitto.io/) | Run only by `main.yml` through `MRdevX/workflows`; config in `cog.toml`. |

@@ -20,7 +20,6 @@
     "house-rules:sync": "node scripts/house-rules.mjs",
     "prepare": "husky",
     "pre-commit": "lint-staged",
-    "release": "npx standard-version",
     "clean": "turbo run clean && rm -rf node_modules .turbo",
     "reinstall": "pnpm clean && pnpm install",
     "check-migrations": "node scripts/check-migrations.mjs",

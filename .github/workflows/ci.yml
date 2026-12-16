@@ -1,12 +1,12 @@
-# One job: commitlint on PRs, then `pnpm gate` (the same command pre-push runs). Vercel builds the web
-# app for every PR preview, so CI does not build it again. Playwright E2E is local-only.
+# One job: commitlint on PRs, then `pnpm gate`. Vercel builds the web app for every PR preview, so
+# CI does not build it again. Playwright E2E is local-only.
 
 name: CI
 
 run-name: CI — ${{ github.ref_name }}
 
 on:
-  # No paths filter on PRs: CI is the required check, and a filtered-out required check never reports.
+  # No paths filter on PRs: a filtered-out check never reports.
   pull_request:
     branches: [main]
   push:
@@ -14,19 +14,11 @@ on:
     paths-ignore:
       - "**.md"
       - "docs/**"
-      - ".versionrc.json"
   workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
-
-defaults:
-  run:
-    shell: bash
-
-env:
-  NEXT_TELEMETRY_DISABLED: 1
 
 permissions:
   contents: read
@@ -34,20 +26,13 @@ permissions:
 jobs:
   ci:
     name: CI
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: ${{ github.event_name != 'pull_request' && 1 || 0 }}
-
-      - name: Setup Node and pnpm
-        uses: ./.github/actions/setup-node
-
-      - name: Commitlint
-        if: github.event_name == 'pull_request'
-        run: pnpm exec commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }}
-
-      - name: Gate
-        run: pnpm gate
+    uses: MRdevX/workflows/.github/workflows/check.yml@78ec790276505a8328acd4af3f7f9cd1b90a6cc1 # v0.1.0
+    with:
+      node-version-file: .node-version
+      fetch-depth: 0
+      command: |
+        export NEXT_TELEMETRY_DISABLED=1
+        if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+          pnpm exec commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }}
+        fi
+        pnpm gate

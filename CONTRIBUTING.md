@@ -51,6 +51,5 @@ PR bodies follow [`.github/pull_request_template.md`](.github/pull_request_templ
 
 ## Releases
 
-- Releases are created **automatically** when changes are merged to `main` (see [README#Releases](README.md#releases)).
-- For a **local dry-run** (see next version and changelog without committing): `pnpm release --dry-run`.
-- To cut a release locally (bump version, update CHANGELOG, commit): `pnpm release` (normally used by CI).
+- Every merge to `main` gets a version commit and rolls the **draft release** (see [README#Releases](README.md#releases)). `feat` bumps the minor, a breaking change the major, anything else the patch.
+- Publishing the draft ships production. Nobody bumps a version or edits `CHANGELOG.md` by hand.

@@ -54,21 +54,3 @@ resource "github_actions_variable" "this" {
   variable_name = each.key
   value         = each.value
 }
-
-data "github_user" "owner" {
-  username = var.github_owner
-}
-
-resource "github_repository_environment" "deploy_gate" {
-  repository  = var.github_repository
-  environment = "deploy-gate"
-
-  reviewers {
-    users = [data.github_user.owner.id]
-  }
-
-  deployment_branch_policy {
-    protected_branches     = true
-    custom_branch_policies = false
-  }
-}

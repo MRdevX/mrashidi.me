@@ -11,16 +11,17 @@ disable-model-invocation: false
 
 Read [docs/infrastructure.md](../../../docs/infrastructure.md) first: accounts, ownership, tokens.
 Binding rules: [DR-0005](../../../docs/decisions/0005-turborepo-web-on-vercel-api-on-workers.md),
-[DR-0008](../../../docs/decisions/0008-apply-on-merge-behind-approval.md).
+[DR-0019](../../../docs/decisions/0019-publish-the-draft-release-to-ship.md).
 
 ## Normal path
 
-- Infra: change `infra/`, open a PR, read the plan comment from `infra.yml`; merging plans again
-  (job summary of each `Plan` job) and applies after the `deploy-gate` approval. Read that plan before
-  approving. A failed weekly run means drift: someone changed a dashboard; plan locally and reconcile.
-- API: merge changes under `apps/api` or `packages/types`; `deploy-api.yml` tests, migrates,
-  deploys and checks the new version serves 100% after approval. It cannot curl the API: Bot Fight
-  Mode challenges runner IPs. Probe from your machine instead.
+- Every merge to `main` bumps the version and rolls one draft release (`main.yml`). Publishing the
+  draft runs `release.yml`: Terraform `global` and `production`, then the API. The owner publishes.
+- Infra: change `infra/`, open a PR, read the plan comment from `infra.yml` before merging; the
+  release run plans again (job summary of each `Plan` job) and applies. A failed weekly run means
+  drift: someone changed a dashboard; plan locally and reconcile.
+- API: `deploy-api.yml` migrates, deploys and checks the new version serves 100%. It cannot curl
+  the API: Bot Fight Mode challenges runner IPs. Probe from your machine instead.
 - Web: Vercel deploys `main` on its own.
 
 ## Local Terraform
