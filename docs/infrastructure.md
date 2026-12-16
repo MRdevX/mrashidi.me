@@ -2,9 +2,9 @@
 
 The site runs on two platforms ([DR-0005](decisions/0005-turborepo-web-on-vercel-api-on-workers.md)):
 `apps/web` on Vercel, `apps/api` on Cloudflare Workers with D1. Terraform under [`infra/`](../infra/README.md)
-owns the standing resources; Wrangler deploys Worker code. Changes plan on PRs and apply on merge
-behind the `deploy-gate` environment's approval ([DR-0008](decisions/0008-apply-on-merge-behind-approval.md)).
-The merge run plans first in ungated jobs, so the plan is in the run's job summaries before you approve.
+owns the standing resources; Wrangler deploys Worker code. Changes plan on PRs and apply
+when a release is published ([DR-0019](decisions/0019-publish-the-draft-release-to-ship.md)): the release run
+plans both roots again, then applies them, then deploys the API.
 A weekly scheduled run plans `main` and fails if a live resource drifted from it.
 
 ## Accounts
@@ -23,7 +23,7 @@ A weekly scheduled run plans `main` and fails if a live resource drifted from it
 | ----- | ---- |
 | Terraform `live/global` | Every DNS record in the zone except custom-domain records |
 | Terraform `live/production` | D1 `mrashidi-db`, Worker custom domain `api.mrashidi.me`, Vercel project settings and domains, the env vars `CONTENT_API_URL`, `CONTENT_API_TOKEN` (the read-only token on previews), `REVALIDATE_SECRET` |
-| Terraform `live/github` | GitHub Actions secrets and variables, the `deploy-gate` environment |
+| Terraform `live/github` | GitHub Actions secrets and variables |
 | Wrangler | Worker code and bindings (`apps/api/wrangler.toml`, including the Workers AI `AI` binding for Ask MR, which needs no Terraform resource), Worker secrets `CONTENT_API_TOKEN`, `CONTENT_API_READ_TOKEN`, `GH_API_TOKEN` and `RESEND_API_TOKEN`, the `MAIL_FROM` and `MAIL_TO` vars, D1 migrations. No Cron Triggers: snapshots refresh on request ([DR-0012](decisions/0012-refresh-external-sources-on-request.md)) |
 | By hand | API tokens, R2 S3 keys, 1Password items; R2 bucket `mrashidi-me-bucket` and its `s3.mrashidi.me` domain (outside Terraform) |
 | Vercel dashboard | Every other web env var (Ask MR limits, Upstash, Sentry, reCAPTCHA, Blob, `CV_LINK_SECRET`) |
@@ -76,7 +76,7 @@ on this repo with Secrets, Variables, Environments and Administration write, sto
    `REVALIDATE_URL=https://www.mrashidi.me/api/revalidate` and `REVALIDATE_SECRET` set, it also refreshes the
    site's content cache; otherwise pages pick up changes within an hour.
 
-After that, merges to `main` apply Terraform and deploy the API through `infra.yml` and `deploy-api.yml`.
+After that, publishing a release applies Terraform and deploys the API through `release.yml`.
 
 ## Bot Fight Mode
 

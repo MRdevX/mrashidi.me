@@ -1,22 +1,33 @@
 # Terraform for the Cloudflare zone, D1, the API custom domain and the Vercel project (infra/).
-# PRs lint all roots; every run plans global and production into the job summary, and PRs also get
-# the plan as a comment. A push to main applies both behind the deploy-gate environment's approval
-# (DR-0008), after the ungated plan jobs, so the approver reads the plan before approving. A weekly
-# run fails when main has drifted from the live resources. live/github is applied only from a
-# workstation: it writes the secrets this workflow runs with.
+# PRs lint all roots and get the plan for global and production as a comment. release.yml calls
+# this with `apply` when a release is published, which plans and then applies both roots at the
+# release commit (DR-0019); a dispatch with `apply` is break-glass. A weekly run fails when main
+# has drifted from the live resources. live/github is applied only from a workstation: it writes
+# the secrets this workflow runs with.
 
 name: Infra
 
 on:
   pull_request:
     branches: [main]
-    paths: ["infra/**", ".github/workflows/infra.yml", ".github/actions/terraform/**"]
-  push:
-    branches: [main]
-    paths: ["infra/**", ".github/workflows/infra.yml", ".github/actions/terraform/**"]
+    paths: ["infra/**", ".github/workflows/infra.yml"]
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
+    inputs:
+      apply:
+        description: Apply global and production after planning
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to plan and apply
+        type: string
+        required: true
+      apply:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -46,8 +57,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
 
-      - uses: ./.github/actions/terraform
+      - uses: MRdevX/workflows/actions/setup-terraform@78ec790276505a8328acd4af3f7f9cd1b90a6cc1 # v0.1.0
 
       - uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6.3.2
         with:
@@ -85,8 +98,10 @@ jobs:
         root: [global, production]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
 
-      - uses: ./.github/actions/terraform
+      - uses: MRdevX/workflows/actions/setup-terraform@78ec790276505a8328acd4af3f7f9cd1b90a6cc1 # v0.1.0
 
       - name: Init
         run: terraform -chdir=infra/live/${{ matrix.root }} init -lockfile=readonly -backend-config=../../backend.r2.hcl
@@ -162,19 +177,20 @@ jobs:
 
   apply:
     name: Apply (${{ matrix.root }})
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: inputs.apply
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    environment: deploy-gate
     strategy:
       max-parallel: 1
       matrix:
         root: [global, production]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
 
-      - uses: ./.github/actions/terraform
+      - uses: MRdevX/workflows/actions/setup-terraform@78ec790276505a8328acd4af3f7f9cd1b90a6cc1 # v0.1.0
 
       - name: Init
         run: terraform -chdir=infra/live/${{ matrix.root }} init -lockfile=readonly -backend-config=../../backend.r2.hcl

@@ -1,0 +1,18 @@
+# Every merge to main gets one version commit and rolls the draft release. Publishing the draft
+# ships production through release.yml (DR-0019).
+
+name: Main
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Version
+    uses: MRdevX/workflows/.github/workflows/version.yml@78ec790276505a8328acd4af3f7f9cd1b90a6cc1 # v0.1.0
+    permissions:
+      contents: write

@@ -5,7 +5,7 @@ variable "github_token" {
 }
 
 variable "github_owner" {
-  description = "Owner of the repository and required reviewer of the deploy-gate environment."
+  description = "Owner of the repository."
   type        = string
   default     = "MRdevX"
 }

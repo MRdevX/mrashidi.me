@@ -37,7 +37,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Node and pnpm
-        uses: ./.github/actions/setup-node
+        uses: MRdevX/workflows/actions/setup-node@78ec790276505a8328acd4af3f7f9cd1b90a6cc1 # v0.1.0
+        with:
+          node-version-file: .node-version
 
       - name: pnpm audit --audit-level=high
         run: pnpm audit --audit-level=high

@@ -2,10 +2,10 @@
 id: 0008
 title: Apply infra and deploy the API on merge behind an approval gate
 issues: []
-status: accepted
+status: superseded
 date: 2026-10-26
 supersedes: []
-superseded_by: []
+superseded_by: ["DR-0019"]
 related: [DR-0005, DR-0006]
 areas: [infra, ci, api]
 ---

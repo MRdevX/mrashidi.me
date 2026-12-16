@@ -1,0 +1,63 @@
+# Publishing the draft release ships production: Terraform global and production at the release
+# commit, then the API (DR-0019). Vercel deploys the web from main on its own. Dispatch with a tag
+# to run a release again; both steps are idempotent.
+
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to ship again
+        type: string
+        required: true
+
+run-name: production ${{ inputs.tag || github.event.release.tag_name }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-production
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sha: ${{ steps.tag.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - uses: MRdevX/workflows/actions/release-tag@78ec790276505a8328acd4af3f7f9cd1b90a6cc1 # v0.1.0
+        id: tag
+        with:
+          tag: ${{ inputs.tag || github.event.release.tag_name }}
+
+  infra:
+    name: Infra
+    needs: [prepare]
+    uses: ./.github/workflows/infra.yml
+    permissions:
+      contents: read
+      pull-requests: write
+    secrets: inherit
+    with:
+      ref: ${{ needs.prepare.outputs.sha }}
+      apply: true
+
+  api:
+    name: API
+    needs: [prepare, infra]
+    uses: ./.github/workflows/deploy-api.yml
+    secrets: inherit
+    with:
+      ref: ${{ needs.prepare.outputs.sha }}
