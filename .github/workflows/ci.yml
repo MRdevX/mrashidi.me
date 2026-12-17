@@ -26,7 +26,7 @@ permissions:
 jobs:
   ci:
     name: CI
-    uses: MRdevX/workflows/.github/workflows/check.yml@78ec790276505a8328acd4af3f7f9cd1b90a6cc1 # v0.1.0
+    uses: MRdevX/workflows/.github/workflows/check.yml@8153b1117d79ca2c23fd039bd4dda640e76c4d26 # v0.1.1
     with:
       node-version-file: .node-version
       fetch-depth: 0

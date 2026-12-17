@@ -37,7 +37,7 @@ jobs:
           filter: blob:none
           persist-credentials: false
 
-      - uses: MRdevX/workflows/actions/release-tag@78ec790276505a8328acd4af3f7f9cd1b90a6cc1 # v0.1.0
+      - uses: MRdevX/workflows/actions/release-tag@8153b1117d79ca2c23fd039bd4dda640e76c4d26 # v0.1.1
         id: tag
         with:
           tag: ${{ inputs.tag || github.event.release.tag_name }}
