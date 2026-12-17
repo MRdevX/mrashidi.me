@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
 - - -
+## [v0.4.0](https://github.com/MRdevX/mrashidi.me/compare/a8e170d24253430b45a5b6aabcf0ecf636d79e2e..v0.4.0) - 2026-12-17
+#### Features
+- (**capo**) add what's new changelog section (#282) - ([1f0b102](https://github.com/MRdevX/mrashidi.me/commit/1f0b1025f77edb07663aa754a3f4f87b4129a05a)) - Mahdi Rashidi, Cursor Agent
+
+- - -
+
 ## [v0.3.18](https://github.com/MRdevX/mrashidi.me/compare/8eb9bb5fc1a8d3f31c8f853f2844a86751307503..v0.3.18) - 2026-12-17
 #### Continuous Integration
 - pin the shared workflows to v0.1.1 and let Main be dispatched (#280) - ([cab008f](https://github.com/MRdevX/mrashidi.me/commit/cab008f81fe92ddd1814e246c06f1049882dc647)) - Mahdi Rashidi
