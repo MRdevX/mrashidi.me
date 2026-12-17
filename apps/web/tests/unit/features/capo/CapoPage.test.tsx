@@ -17,7 +17,7 @@ describe("CapoPage", () => {
     vi.unstubAllGlobals();
   });
 
-  it("has one h1 and four sections, start here first", () => {
+  it("has one h1 and five sections, start here first", () => {
     render(<CapoPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)).toEqual([
@@ -25,6 +25,7 @@ describe("CapoPage", () => {
       "How a ticket flows",
       "Meet the crew",
       "Why trust it",
+      "What's new",
     ]);
   });
 
@@ -113,9 +114,28 @@ describe("CapoPage", () => {
 
   it("shows the capo 2.2 release", () => {
     render(<CapoPage />);
-    expect(screen.getByText(/v2\.2\.0/)).toBeVisible();
+    expect(screen.getAllByText(/v2\.2\.0/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/26 skills/)).toBeVisible();
     expect(screen.getByText(/24 decision records/)).toBeVisible();
+  });
+
+  it("shows what's new for the latest release and opens an earlier version", async () => {
+    const user = userEvent.setup();
+    render(<CapoPage />);
+    const changelog = screen.getByRole("heading", { level: 2, name: "What's new" }).closest("section") as HTMLElement;
+
+    expect(within(changelog).getByRole("heading", { level: 3, name: "v2.2.0" })).toBeVisible();
+    expect(within(changelog).getByText("Latest")).toBeVisible();
+    expect(within(changelog).getByText("Safer agent loops and cleaner contract checks.")).toBeVisible();
+    expect(
+      within(changelog).getByText("Agent-merge can wait for the checks a project requires before it merges.")
+    ).toBeVisible();
+
+    await user.click(within(changelog).getByRole("button", { name: "v2.0.0" }));
+    expect(within(changelog).getByRole("heading", { level: 3, name: "v2.0.0" })).toBeVisible();
+    expect(within(changelog).queryByText("Latest")).not.toBeInTheDocument();
+    expect(within(changelog).getByText("Plain skill names and job labels everywhere.")).toBeVisible();
+    expect(within(changelog).getByText(/Seven skills renamed/)).toBeVisible();
   });
 
   it("copies the install command", async () => {

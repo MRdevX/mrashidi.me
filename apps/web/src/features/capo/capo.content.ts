@@ -12,7 +12,60 @@ export const CAPO_PITCH =
 export const CAPO_HERO_PITCH =
   "Give it a ticket. It plans, builds, reviews and opens the PR, and stops for your call before anything leaves your machine.";
 
-export const capoRelease = { version: "v2.2.0", license: "MIT" } as const;
+export const CAPO_CHANGELOG_URL = `${CAPO_REPO_URL}/blob/main/CHANGELOG.md`;
+
+export const capoChangelog = [
+  {
+    version: "v2.2.0",
+    date: "2026-12-16",
+    summary: "Safer agent loops and cleaner contract checks.",
+    notes: [
+      "Agent-merge can wait for the checks a project requires before it merges.",
+      "Closed GitHub issues stay closed when the loop moves a ticket to an open state.",
+      "Impact searches only tracked files in a consumer checkout, never env files.",
+      "facts-check descriptions say when to use the skill.",
+      "Every merge versions and drafts a release through the shared workflows.",
+    ],
+  },
+  {
+    version: "v2.1.0",
+    date: "2026-12-15",
+    summary: "Service maps, six new skills, and one plan across repos.",
+    notes: [
+      "Service map fact: tools resolve a service to its row first and report what they could not see.",
+      "Six skills: facts-check, impact, alerts, migration-check, infra-review, and incident.",
+      "harris, melfi, and silvio run on the mid-tier model; reviewers are picked from the diff.",
+      "One plan per ticket across repos, producer first.",
+      "errors drafts first and files only with an explicit go.",
+    ],
+  },
+  {
+    version: "v2.0.0",
+    date: "2026-12-11",
+    summary: "Plain skill names and job labels everywhere.",
+    notes: [
+      "Seven skills renamed to the plain word for their job: ticket, plan, debug, review, pr, ci, today.",
+      "Every skill and agent description starts with a job label.",
+      "Result tables show each agent with its role, and the README groups commands by job.",
+    ],
+  },
+  {
+    version: "v1.0.0",
+    date: "2026-12-10",
+    summary: "First public release.",
+    notes: [
+      "Installable as a Claude Code plugin from this marketplace.",
+      "Ticket-to-PR workflow with house rules, decision records, and an eight-agent crew.",
+    ],
+  },
+] as const;
+
+export type CapoChangelogEntry = (typeof capoChangelog)[number];
+
+export const capoRelease = {
+  version: capoChangelog[0].version,
+  license: "MIT",
+} as const;
 
 export const capoCounts = { skills: 26, agents: 8, decisionRecords: 24 } as const;
 
