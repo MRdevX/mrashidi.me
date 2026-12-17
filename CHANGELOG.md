@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
 - - -
+## [v0.5.0](https://github.com/MRdevX/mrashidi.me/compare/64b0c6d1a85710f830d86e36a6cdd4e0867ab785..v0.5.0) - 2026-12-17
+#### Features
+- (**capo**) update the capo page to v2.3.0 and add meadow to the crew (#284) - ([64b0c6d](https://github.com/MRdevX/mrashidi.me/commit/64b0c6d1a85710f830d86e36a6cdd4e0867ab785)) - Mahdi Rashidi
+
+- - -
+
 ## [v0.4.1](https://github.com/MRdevX/mrashidi.me/compare/f81c025a444a88919f25f80008c0ae32a7bdcd93..v0.4.1) - 2026-12-17
 #### Bug Fixes
 - (**capo**) Capo GitHub badge under plugin version, hide site badge on Capo (#283) - ([f81c025](https://github.com/MRdevX/mrashidi.me/commit/f81c025a444a88919f25f80008c0ae32a7bdcd93)) - Mahdi Rashidi, Cursor Agent
