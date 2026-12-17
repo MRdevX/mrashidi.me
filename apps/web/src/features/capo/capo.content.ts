@@ -16,6 +16,23 @@ export const CAPO_CHANGELOG_URL = `${CAPO_REPO_URL}/blob/main/CHANGELOG.md`;
 
 export const capoChangelog = [
   {
+    version: "v2.3.0",
+    date: "2026-12-17",
+    summary: "meadow joins the crew to research open decisions.",
+    notes: [
+      "meadow, the investigator, lays out the real options for an open decision with pros, cons, risk, effort and a link per claim.",
+      "/capo:plan and /capo:handle send meadow the decisions that turn on facts outside the repo; you still decide.",
+      "The ticket loop researches a question before it parks a ticket, so the park comment carries the comparison.",
+      "/capo:autopilot --decide lets the loop take a reversible, high-confidence recommendation inside the ticket's scope.",
+    ],
+  },
+  {
+    version: "v2.2.1",
+    date: "2026-12-17",
+    summary: "Steadier diff facts across machines.",
+    notes: ["Diff facts sort the same way on every machine, so reviewers are picked the same everywhere."],
+  },
+  {
     version: "v2.2.0",
     date: "2026-12-16",
     summary: "Safer agent loops and cleaner contract checks.",
@@ -67,7 +84,7 @@ export const capoRelease = {
   license: "MIT",
 } as const;
 
-export const capoCounts = { skills: 26, agents: 8, decisionRecords: 24 } as const;
+export const capoCounts = { skills: 26, agents: 9, decisionRecords: 25 } as const;
 
 export const capoStartSteps = [
   {
@@ -148,6 +165,15 @@ export const capoCrew = [
     calledBy: ["/capo:review", "/capo:debug", "/capo:verify"],
   },
   {
+    name: "meadow",
+    kind: "investigate",
+    role: "Investigator",
+    why: "Reads up, argues both sides",
+    job: "Researches one open decision in the code, the decision records and the official docs, then recommends without deciding.",
+    returns: "Options with pros, cons, risk and effort, a recommendation, and a link per claim",
+    calledBy: ["/capo:plan", "/capo:handle", "/capo:refine", "/capo:autopilot"],
+  },
+  {
     name: "hesh",
     kind: "tickets",
     role: "Ticket sizer",
@@ -207,8 +233,9 @@ export const capoFlowSteps = [
     description:
       "Reads the code, asks you what is still open, and writes the plan before any code is written. One plan can span several repos, producer first.",
     gate: "You approve the plan.",
-    agents: ["silvio", "paulie"],
+    agents: ["meadow", "silvio", "paulie"],
     exampleRun: [
+      "meadow: 3 options for the export format, recommends streaming CSV",
       "plan written to docs/plans/ABC-123.md",
       "silvio: the plan follows the house rules",
       "paulie: 2 risky decisions hold up",
@@ -287,7 +314,7 @@ export const capoCommandGroups = [
       {
         command: "/capo:autopilot [epic]",
         description:
-          "A loop: works an epic or the ready queue unattended, sizing, refining or splitting each ticket, building it, then one PR at the end",
+          "A loop: works an epic or the ready queue unattended, sizing, refining or splitting each ticket, building it, then one PR at the end; add --decide to let it take meadow's safe recommendations",
       },
     ],
   },

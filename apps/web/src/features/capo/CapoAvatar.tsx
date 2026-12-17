@@ -174,6 +174,31 @@ function Harris() {
   );
 }
 
+function Meadow() {
+  const hair = "#2A1C16";
+  return (
+    <>
+      <path
+        d="M18 30 C16 15 24 10.5 32 10.5 C41 10.5 48 15 46 30 C46.5 38 47.5 45 49.5 52 L14.5 52 C16.5 45 17.5 38 18 30 Z"
+        fill={hair}
+      />
+      <Shoulders fill="#8FA7C4" />
+      <path d="M25 45 L32 55 L39 45 Z" fill={CREAM} />
+      <Head skin="#F0C4A0" shade="#D9A27C" />
+      <path
+        d="M19.5 28 C19 15 27 11 32 11 C38 11 45 15 44.5 28 C43 21 39 17.5 32 15.5 C27 17.5 21.5 21 19.5 28 Z"
+        fill={hair}
+      />
+      <Eyes left={1.5} right={1.5} />
+      <Line d="M24 24 q3 -1.4 6 0" color={hair} width={1.4} />
+      <Line d="M34 24 q3 -1.4 6 0" color={hair} width={1.4} />
+      <Line d="M28.5 36 q3.5 2.4 7 0" color="#9C3D3D" width={1.5} />
+      <rect x="21" y="52" width="22" height="10" rx="1.5" fill={CREAM} />
+      <Line d="M32 52 v10" color="#B9A88C" width={1} />
+    </>
+  );
+}
+
 function Hesh() {
   const grey = "#D8D4CF";
   const shade = "#CF9F7E";
@@ -280,6 +305,7 @@ const avatars: Record<CapoAvatarName, { background: string; art: () => ReactNode
   furio: { background: "#5A1E1E", art: Furio },
   paulie: { background: "#3B2D52", art: Paulie },
   harris: { background: "#33424F", art: Harris },
+  meadow: { background: "#3F3557", art: Meadow },
   hesh: { background: "#4D3B22", art: Hesh },
   artie: { background: "#6B3A1F", art: Artie },
   christopher: { background: "#1F3B3B", art: Christopher },
