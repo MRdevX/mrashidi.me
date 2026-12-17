@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
 - - -
+## [v0.3.18](https://github.com/MRdevX/mrashidi.me/compare/8eb9bb5fc1a8d3f31c8f853f2844a86751307503..v0.3.18) - 2026-12-17
+#### Continuous Integration
+- pin the shared workflows to v0.1.1 and let Main be dispatched (#280) - ([cab008f](https://github.com/MRdevX/mrashidi.me/commit/cab008f81fe92ddd1814e246c06f1049882dc647)) - Mahdi Rashidi
+- version with cog and ship the api and infra when a release is published (#279) - ([8eb9bb5](https://github.com/MRdevX/mrashidi.me/commit/8eb9bb5fc1a8d3f31c8f853f2844a86751307503)) - Mahdi Rashidi
+
+- - -
+
 
 ### [0.3.17](https://github.com/MRdevX/mrashidi.me/compare/v0.3.16...v0.3.17) (2026-12-15)
 
