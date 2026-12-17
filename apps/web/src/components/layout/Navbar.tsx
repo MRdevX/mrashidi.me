@@ -5,7 +5,7 @@ import { ThemeToggle } from "@/components/ui";
 import { desktopNavigationItems } from "@/data/navigation";
 import { BrandLogo } from "./BrandLogo";
 import { NavigationItem } from "./NavigationItem";
-import { useHomeHref } from "./useHomeHref";
+import { useHomeHref, useIsCapoSurface } from "./useHomeHref";
 import { useScrollPosition } from "./useScrollPosition";
 import { VersionBadge } from "./VersionBadge";
 
@@ -13,6 +13,7 @@ export default function Navbar() {
   const isScrolled = useScrollPosition();
   const pathname = usePathname();
   const homeHref = useHomeHref();
+  const isCapoSurface = useIsCapoSurface();
   const items = desktopNavigationItems.map((item) => (item.href === "/" ? { ...item, href: homeHref } : item));
 
   const getNavbarClasses = () => {
@@ -26,7 +27,7 @@ export default function Navbar() {
           <div className="flex justify-between w-full">
             <div className="flex items-center space-x-4">
               <BrandLogo />
-              <VersionBadge variant="desktop" />
+              {isCapoSurface ? null : <VersionBadge variant="desktop" />}
             </div>
 
             <div className="hidden sm:ml-6 sm:flex sm:items-center sm:space-x-8">
