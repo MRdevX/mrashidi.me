@@ -1,4 +1,5 @@
 import { FilamentDivider, PageWrapper } from "@/components/ui";
+import { CapoChangelogSection } from "./CapoChangelogSection";
 import { CapoExplorer } from "./CapoExplorer";
 import { CapoHero } from "./CapoHero";
 import { CapoStartSection } from "./CapoStartSection";
@@ -18,6 +19,7 @@ export function CapoPage() {
       <CapoStartSection />
       <CapoExplorer />
       <CapoTrustSection />
+      <CapoChangelogSection />
       <footer className="flex flex-col items-center gap-5 text-center">
         <FilamentDivider align="center" symmetric />
         <p className="font-mono text-sm text-muted-foreground">
