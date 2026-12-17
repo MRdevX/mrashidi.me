@@ -119,6 +119,16 @@ describe("CapoPage", () => {
     expect(screen.getByText(/24 decision records/)).toBeVisible();
   });
 
+  it("puts the Capo version badge under the plugin label and keeps in-page CTAs", () => {
+    render(<CapoPage />);
+    const badge = screen.getByRole("link", { name: /Capo v2\.2\.0 on GitHub/ });
+    expect(badge).toHaveAttribute("href", "https://github.com/MRdevX/capo");
+    expect(badge.closest("div")).toHaveTextContent(/claude code plugin/i);
+    expect(screen.getByRole("link", { name: "Start here" })).toHaveAttribute("href", "#start");
+    expect(screen.getByRole("link", { name: "Meet the crew" })).toHaveAttribute("href", "#crew");
+    expect(screen.queryByRole("link", { name: /View on GitHub/i })).not.toBeInTheDocument();
+  });
+
   it("shows what's new for the latest release and opens an earlier version", async () => {
     const user = userEvent.setup();
     render(<CapoPage />);

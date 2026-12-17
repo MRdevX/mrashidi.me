@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { CyberpunkButton } from "@/components/ui";
+import { CapoGithubBadge } from "./CapoGithubBadge";
 import { CapoIcon } from "./CapoIcon";
 import { CopyInstallCommandButton } from "./CopyInstallCommandButton";
-import { CAPO_HERO_PITCH, CAPO_INSTALL_COMMAND, CAPO_REPO_URL, capoCounts, capoRelease } from "./capo.content";
+import { CAPO_HERO_PITCH, CAPO_INSTALL_COMMAND, capoCounts, capoRelease } from "./capo.content";
 
 export function CapoHero() {
   return (
@@ -12,19 +12,20 @@ export function CapoHero() {
       <div className="flex min-w-0 flex-[1_1_30rem] flex-col items-start gap-5">
         <div className="flex items-center gap-4">
           <CapoIcon className="size-14 shrink-0 rounded-xl" />
-          <p className="font-mono text-sm text-muted-foreground">
-            claude code plugin
-            <br />
-            {capoRelease.version} • {capoRelease.license}
-          </p>
+          <div className="font-mono text-sm text-muted-foreground">
+            <p>claude code plugin</p>
+            <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <CapoGithubBadge />
+              <span aria-hidden>•</span>
+              <span>{capoRelease.license}</span>
+            </p>
+          </div>
         </div>
         <h1 className="font-albert text-6xl font-semibold tracking-tight text-foreground">capo</h1>
         <p className="max-w-xl text-xl leading-[1.6] text-foreground/90">{CAPO_HERO_PITCH}</p>
-        <div className="flex flex-wrap gap-3 pt-1">
+        <div className="flex flex-wrap items-center gap-3 pt-1">
           <CyberpunkButton asChild className="min-h-11 bg-primary text-black hover:bg-primary/90">
-            <Link href={CAPO_REPO_URL} target="_blank" rel="noopener noreferrer">
-              View on GitHub
-            </Link>
+            <a href="#start">Start here</a>
           </CyberpunkButton>
           <CyberpunkButton asChild className="min-h-11">
             <a href="#crew">Meet the crew</a>
