@@ -111,10 +111,11 @@ describe("CapoPage", () => {
     expect(screen.getByText(/^A loop:/)).toBeVisible();
   });
 
-  it("shows the capo 2.1 release", () => {
+  it("shows the capo 2.2 release", () => {
     render(<CapoPage />);
-    expect(screen.getByText(/v2\.1\.0/)).toBeVisible();
+    expect(screen.getByText(/v2\.2\.0/)).toBeVisible();
     expect(screen.getByText(/26 skills/)).toBeVisible();
+    expect(screen.getByText(/24 decision records/)).toBeVisible();
   });
 
   it("copies the install command", async () => {
