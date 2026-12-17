@@ -68,6 +68,15 @@ describe("CapoPage", () => {
     expect(within(agentPanel()).getByText("/capo:debug").tagName).toBe("SPAN");
   });
 
+  it("sends the plan's open decisions to meadow", async () => {
+    const user = userEvent.setup();
+    render(<CapoPage />);
+    await user.click(screen.getByRole("button", { name: /^02/ }));
+    await user.click(within(stepPanel()).getByRole("button", { name: "meadow →" }));
+    expect(within(agentPanel()).getByRole("heading", { name: "meadow" })).toBeInTheDocument();
+    expect(within(agentPanel()).getByText(/Researches one open decision/)).toBeInTheDocument();
+  });
+
   it("filters the crew and keeps the gabagool seat to the full roster", async () => {
     const user = userEvent.setup();
     render(<CapoPage />);
@@ -112,16 +121,16 @@ describe("CapoPage", () => {
     expect(screen.getByText(/^A loop:/)).toBeVisible();
   });
 
-  it("shows the capo 2.2 release", () => {
+  it("shows the capo 2.3 release", () => {
     render(<CapoPage />);
-    expect(screen.getAllByText(/v2\.2\.0/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/v2\.3\.0/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/26 skills/)).toBeVisible();
-    expect(screen.getByText(/24 decision records/)).toBeVisible();
+    expect(screen.getByText(/25 decision records/)).toBeVisible();
   });
 
   it("puts the Capo version badge under the plugin label and keeps in-page CTAs", () => {
     render(<CapoPage />);
-    const badge = screen.getByRole("link", { name: /Capo v2\.2\.0 on GitHub/ });
+    const badge = screen.getByRole("link", { name: /Capo v2\.3\.0 on GitHub/ });
     expect(badge).toHaveAttribute("href", "https://github.com/MRdevX/capo");
     expect(badge.closest("div")).toHaveTextContent(/claude code plugin/i);
     expect(screen.getByRole("link", { name: "Start here" })).toHaveAttribute("href", "#start");
@@ -134,11 +143,11 @@ describe("CapoPage", () => {
     render(<CapoPage />);
     const changelog = screen.getByRole("heading", { level: 2, name: "What's new" }).closest("section") as HTMLElement;
 
-    expect(within(changelog).getByRole("heading", { level: 3, name: "v2.2.0" })).toBeVisible();
+    expect(within(changelog).getByRole("heading", { level: 3, name: "v2.3.0" })).toBeVisible();
     expect(within(changelog).getByText("Latest")).toBeVisible();
-    expect(within(changelog).getByText("Safer agent loops and cleaner contract checks.")).toBeVisible();
+    expect(within(changelog).getByText("meadow joins the crew to research open decisions.")).toBeVisible();
     expect(
-      within(changelog).getByText("Agent-merge can wait for the checks a project requires before it merges.")
+      within(changelog).getByText(/meadow, the investigator, lays out the real options for an open decision/)
     ).toBeVisible();
 
     await user.click(within(changelog).getByRole("button", { name: "v2.0.0" }));
