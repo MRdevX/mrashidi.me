@@ -121,16 +121,22 @@ describe("CapoPage", () => {
     expect(screen.getByText(/^A loop:/)).toBeVisible();
   });
 
-  it("shows the capo 2.3 release", () => {
+  it("shows the capo 3.4 release", () => {
     render(<CapoPage />);
-    expect(screen.getAllByText(/v2\.3\.0/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/v3\.4\.1/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/26 skills/)).toBeVisible();
-    expect(screen.getByText(/25 decision records/)).toBeVisible();
+    expect(screen.getByText(/32 decision records/)).toBeVisible();
+  });
+
+  it("says the plugin does nothing until a skill is called", () => {
+    render(<CapoPage />);
+    expect(screen.getByRole("heading", { level: 3, name: "Quiet until you call it" })).toBeVisible();
+    expect(screen.getByText(/turns on no hooks and puts nothing on your PATH/)).toBeVisible();
   });
 
   it("puts the Capo version badge under the plugin label and keeps in-page CTAs", () => {
     render(<CapoPage />);
-    const badge = screen.getByRole("link", { name: /Capo v2\.3\.0 on GitHub/ });
+    const badge = screen.getByRole("link", { name: /Capo v3\.4\.1 on GitHub/ });
     expect(badge).toHaveAttribute("href", "https://github.com/MRdevX/capo");
     expect(badge.closest("div")).toHaveTextContent(/claude code plugin/i);
     expect(screen.getByRole("link", { name: "Start here" })).toHaveAttribute("href", "#start");
@@ -143,12 +149,10 @@ describe("CapoPage", () => {
     render(<CapoPage />);
     const changelog = screen.getByRole("heading", { level: 2, name: "What's new" }).closest("section") as HTMLElement;
 
-    expect(within(changelog).getByRole("heading", { level: 3, name: "v2.3.0" })).toBeVisible();
+    expect(within(changelog).getByRole("heading", { level: 3, name: "v3.4.1" })).toBeVisible();
     expect(within(changelog).getByText("Latest")).toBeVisible();
-    expect(within(changelog).getByText("meadow joins the crew to research open decisions.")).toBeVisible();
-    expect(
-      within(changelog).getByText(/meadow, the investigator, lays out the real options for an open decision/)
-    ).toBeVisible();
+    expect(within(changelog).getByText("Fixes from the plugin directory's validator.")).toBeVisible();
+    expect(within(changelog).getByText(/Cleared the credential and icon findings/)).toBeVisible();
 
     await user.click(within(changelog).getByRole("button", { name: "v2.0.0" }));
     expect(within(changelog).getByRole("heading", { level: 3, name: "v2.0.0" })).toBeVisible();
