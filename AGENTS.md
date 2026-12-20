@@ -98,10 +98,16 @@ and rewrites `.agents/house-rules.lock.json`; it never vendors skills.
 | Slice layout | API: `apps/api/src/modules/<module>/{domain,application,infrastructure,http}/`, composed in `apps/api/src/app.ts`. Web: `apps/web/src/features/<feature>/`. Layered slices use `domain/`, `application/`, `infrastructure/`, `ui/` (see `apps/web/src/features/projects/`); Ask MR splits `client/`, `server/`, `ui/`. Server-only code in a flat slice sits behind a `server` entry that client code never imports. Ask MR also exposes `apps/web/src/features/ask-mr/terminal.ts`, which re-exports only `AskMrTerminalAnswer` for the home terminal. Shared UI in `apps/web/src/components/`, shared logic in `apps/web/src/lib/`; code with consumers in two apps goes to `packages/<name>/` |
 | Decision records | `docs/decisions/`, files `NNNN-short-slug.md` |
 | Stack doc | [`docs/agent/stack.md`](docs/agent/stack.md) |
-| Code structure | [`docs/agent/code-structure.md`](docs/agent/code-structure.md); `pnpm check:structure` |
 | Devices | none |
 | Cleanup | none |
 | Ticket loop | none |
+| Tracker | `github` issues |
+| Error tracker | `sentry` org `notable-nomads`, project `mrashidi-me` (web only; the API has none) |
+| Logs | API: `pnpm --filter @mrashidi/api exec wrangler tail`, stored in Workers Logs for `mrashidi-api`. Web: Vercel runtime logs, project `mrashidi-me`, team `notablenomads` |
+| Environments | Production, read-only for agents. Web: `https://www.mrashidi.me`, from `main`; version at `/api/version`. API: `https://api.mrashidi.me`, from a published release; live version from `wrangler deployments status` in `apps/api`. Probe the API on its workers.dev host ([why](docs/infrastructure.md#bot-fight-mode)). Web PRs get a Vercel preview |
+| Consumers | `apps/web` calls `apps/api`; the contract is `packages/types/src/`. Content is seeded from the private `mrashidi-data` repo |
+| Code structure | [`docs/agent/code-structure.md`](docs/agent/code-structure.md); `pnpm check:structure` |
+| Security | API: every `/v1` route needs a bearer token (`apps/api/src/shared/http/require-content-token.ts`); `/health` is public. Web: `createMiddleware` in `apps/web/src/lib/api/middleware.ts` (rate limit, `auth()`, validation); Ask MR guards in `apps/web/src/features/ask-mr/server/`. Secrets: [docs/infrastructure.md](docs/infrastructure.md#tokens-and-secrets) |
 
 ### mrashidi.me specifics
 
@@ -124,13 +130,3 @@ Every PR body follows [`.github/pull_request_template.md`](.github/pull_request_
 skill `/capo:pr` writes it. Overview, What Changed (`Area | Before | After`), Breaking
 Changes and Affected Endpoints only when they apply, How to Test ending with `pnpm gate`, then
 References.
-
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->

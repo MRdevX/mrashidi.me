@@ -103,8 +103,10 @@ copy into `.agents/` with `house-rules sync`; edit the source repo, never the co
   `fix(api): update reminder service logic`. Context that needs more than a line goes in the
   PR body or a decision record.
 - Tests prove behaviour through public interfaces. Name the test after the guarantee.
-- Run the project gate before pushing. Never skip hooks or force-push the default branch unless
-  asked.
+- The project gate passes before a PR merges. Where the **Gate** fact says it runs on the PR,
+  that run is the proof: check what you touched, open the PR as a draft, and wait for it.
+  Otherwise run the gate before pushing. Never skip hooks or force-push the default branch
+  unless asked.
 - Never commit secrets, `.env` files, or generated credentials.
 - Pull requests use the house format. Skill: `pr`. Review with `review`.
 
@@ -129,7 +131,7 @@ Each project's `AGENTS.md` has a **Project facts** section with:
 
 | Fact | Example |
 | ---- | ------- |
-| Gate | `pnpm ci:affected` |
+| Gate | `pnpm ci:affected`, or the PR check that runs it (`gate` on the PR, `pnpm ci:affected` locally) |
 | Issue reference | `Fixes #123`, one per line, at the end of the Overview |
 | Extra PR sections | `References` after How to Test, or none |
 | Endpoint sources | `apps/api/src/interfaces/http/routes/` |
@@ -149,6 +151,7 @@ use:
 | Error tracker | `sentry` org `<slug>`, or none |
 | Logs | provider and query, e.g. `gcloud logging read --project=<id>` or `wrangler tail`, or none |
 | Environments | name, URL, how to tell which version is live; mark the ones agents may only read |
+| Service map | file with one row per service, for a project whose services do not all share one log source, error tracker or cluster, e.g. `docs/agent/services.md`, or none |
 | Consumers | apps and repos that call this one, and the files that form the contract |
 | Worktrees | command that creates and removes a worktree, or `git worktree` |
 | Review evals | folder with reference reviews and `SCORES.md` for `/review eval`, or none |
@@ -162,6 +165,14 @@ inferred from the repo (package scripts, CI workflows, the remote, recent PRs) a
 what it inferred. A missing optional fact for an outside source (Tracker, Error tracker, Logs)
 means that step is skipped and the skill says so. `onboard` writes the table once so
 nothing has to be inferred again.
+
+A **Service map** is a Markdown file with one table whose first column is `Service` (then, as the
+project needs them: source path, where it runs per environment, logs, errors, how to read the live
+version) and, when rows share values, tables whose first column is `Key` that the rows name (log
+sources, error-tracker instances). With one, a skill looks a service up before it queries anything:
+`facts-route.sh <service or path>` prints the row and the keys it names. The row beats the general
+**Logs** and **Error tracker** facts; a service with no row is reported, never guessed
+([HR-0020](https://github.com/MRdevX/capo/blob/main/docs/decisions/0020-service-map.md)).
 
 A repo you cannot commit agent files to (an employer's or a client's) keeps the same table in an
 untracked `CLAUDE.local.md`, and facts shared by every repo of one owner go in a `CLAUDE.md` in
