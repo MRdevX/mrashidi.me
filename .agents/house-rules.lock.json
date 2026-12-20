@@ -1,11 +1,11 @@
 {
   "source": "github.com/MRdevX/capo",
-  "commit": "8eff0cd31e2f8256bf08e08197d93b5f8892a431",
+  "commit": "9dac8bd4ef01e34d49b3522178ddfbca03b566e9",
   "files": {
-    ".agents/house-rules.md": "b0b7728fb2e535742df75cad6335c577dfb6f7494ce21176c9cd8f79635f064d",
-    ".agents/cloud-session-start.sh": "f4940b09d3b7a6364df4735dc05639a087c457e531830086c02d742a4ca2c888",
-    ".agents/hooks/format-on-edit.sh": "43a7158bf2b56bda85798aefd4c78db4e8dcdaa437a2eabb34a7503268778fe2",
-    ".agents/hooks/guard-bash.sh": "b4e8a6d61dc893c6e0db64734c7d0f541f123273794288a196a177d76bd8b56d",
-    ".agents/hooks/post-compact.sh": "f2a758dbaf958cecca3103e00370947209d0c5112251d836ffbf4276b6890531"
+    ".agents/house-rules.md": "1125e63e5fd32ebe98c5640a5451577725872abf525003c1b0e853196e06a22d",
+    ".agents/cloud-session-start.sh": "9b6f298cba546cfb0d977b5440c9deafe650ecf0c7845d1b0755260bc96fbbd3",
+    ".agents/hooks/format-on-edit.sh": "9b8e3b1ae3dc228482641993b08b75cff6d2f381b4afdf700c64b4d06cf8a464",
+    ".agents/hooks/guard-bash.sh": "58a99d779e556d64c7018b3aa19cc5ed2fe8657f54aee1d099d1bb3951f4c91e",
+    ".agents/hooks/post-compact.sh": "4d8256868cde6e54c33aabdc422f60448d30eb4a71cdb75386b32ec383dc1f64"
   }
 }

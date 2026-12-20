@@ -9,8 +9,9 @@ cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
 # The image puts its own Node 22 first; the environment's setup script installs the
 # project's Node and pnpm into /usr/local.
 export PATH="/usr/local/bin:$PATH"
-if [ -n "${CLAUDE_ENV_FILE:-}" ]; then
-  echo 'export PATH="/usr/local/bin:$PATH"' >>"$CLAUDE_ENV_FILE"
+path_line='export PATH="/usr/local/bin:$PATH"'
+if [ -n "${CLAUDE_ENV_FILE:-}" ] && ! grep -qxF "$path_line" "$CLAUDE_ENV_FILE" 2>/dev/null; then
+  echo "$path_line" >>"$CLAUDE_ENV_FILE"
 fi
 
 status=()
