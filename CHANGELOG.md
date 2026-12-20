@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
 - - -
+## [v0.5.1](https://github.com/MRdevX/mrashidi.me/compare/36328013faa95e73d912cc40bbc4614d6f8e503e..v0.5.1) - 2026-12-20
+
+- - -
+
 ## [v0.5.0](https://github.com/MRdevX/mrashidi.me/compare/64b0c6d1a85710f830d86e36a6cdd4e0867ab785..v0.5.0) - 2026-12-17
 #### Features
 - (**capo**) update the capo page to v2.3.0 and add meadow to the crew (#284) - ([64b0c6d](https://github.com/MRdevX/mrashidi.me/commit/64b0c6d1a85710f830d86e36a6cdd4e0867ab785)) - Mahdi Rashidi
