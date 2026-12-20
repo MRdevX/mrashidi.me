@@ -16,6 +16,77 @@ export const CAPO_CHANGELOG_URL = `${CAPO_REPO_URL}/blob/main/CHANGELOG.md`;
 
 export const capoChangelog = [
   {
+    version: "v3.4.1",
+    date: "2026-12-20",
+    summary: "Fixes from the plugin directory's validator.",
+    notes: ["Cleared the credential and icon findings that could be fixed without changing what capo does."],
+  },
+  {
+    version: "v3.4.0",
+    date: "2026-12-20",
+    summary: "One plugin, ready for the plugin directory.",
+    notes: [
+      "The directory will get the same plugin as the marketplace, with no lite copy.",
+      "The plugin turns on no hooks and acts only when you run a skill.",
+      "Lint and CI check the directory's limits on every change.",
+    ],
+  },
+  {
+    version: "v3.3.0",
+    date: "2026-12-20",
+    summary: "A tighter Bash guard and a safer ticket loop.",
+    notes: [
+      "The Bash guard closes bypasses, such as git options placed before push.",
+      "The ticket loop keeps uncommitted work and aborts a merge that fails.",
+      "Sync removes only the files it added, so a project's own skills stay.",
+      "retro, capo's own upkeep skill, is no longer copied into projects.",
+    ],
+  },
+  {
+    version: "v3.2.0",
+    date: "2026-12-20",
+    summary: "Asks before data leaves over HTTP.",
+    notes: [
+      "The opt-in outbound gate asks before curl, wget or HTTPie sends data off your machine.",
+      "The security scan reports an osv-scanner error as skipped, not as a finding.",
+    ],
+  },
+  {
+    version: "v3.1.0",
+    date: "2026-12-20",
+    summary: "Deny rules for destructive commands.",
+    notes: [
+      "Sync writes deny rules into a project's Claude settings: force pushes, pushes to main, deploys and live infrastructure changes.",
+      "They sit in front of the Bash guard, and each catches forms the other misses.",
+    ],
+  },
+  {
+    version: "v3.0.0",
+    date: "2026-12-20",
+    summary: "No more top-level bin folder.",
+    notes: [
+      "Breaking for projects that vendor capo: the CLI moved to tools/cli, so an older sync script needs a one-line edit.",
+      "The plugin no longer puts a command on your PATH.",
+      "Removes the folder that kept claude.ai and Cowork from installing the plugin.",
+    ],
+  },
+  {
+    version: "v2.3.2",
+    date: "2026-12-20",
+    summary: "Faster hooks and a more careful loop.",
+    notes: [
+      "Project hooks run faster.",
+      "The ticket loop leaves branches on forks alone and merges in the repo the PR link names.",
+      "The contract check tells apart proto messages with the same name in different packages.",
+    ],
+  },
+  {
+    version: "v2.3.1",
+    date: "2026-12-18",
+    summary: "Merges the way your repo allows.",
+    notes: ["The ticket loop uses a merge method the repository allows."],
+  },
+  {
     version: "v2.3.0",
     date: "2026-12-17",
     summary: "meadow joins the crew to research open decisions.",
@@ -84,7 +155,7 @@ export const capoRelease = {
   license: "MIT",
 } as const;
 
-export const capoCounts = { skills: 26, agents: 9, decisionRecords: 25 } as const;
+export const capoCounts = { skills: 26, agents: 9, decisionRecords: 32 } as const;
 
 export const capoStartSteps = [
   {
@@ -370,5 +441,9 @@ export const capoTrustPoints = [
   {
     title: "Rules with reasons",
     body: `${capoCounts.decisionRecords} decision records explain why each house rule exists.`,
+  },
+  {
+    title: "Quiet until you call it",
+    body: "The plugin turns on no hooks and puts nothing on your PATH. Vendor capo into a project to add deny rules and a Bash guard against force pushes and deploys.",
   },
 ] as const;
