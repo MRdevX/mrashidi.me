@@ -24,17 +24,17 @@
     "eval:ask-mr": "NODE_NO_WARNINGS=1 tsx scripts/ask-mr-eval.ts"
   },
   "dependencies": {
-    "@ai-sdk/provider": "^4.0.40",
+    "@ai-sdk/provider": "^4.0.43",
     "@mrashidi/types": "workspace:*",
     "@react-email/render": "^2.3.2",
-    "agents": "^0.36.0",
+    "agents": "^0.37.1",
     "ai": "catalog:",
     "drizzle-orm": "^0.45.4",
     "fast-xml-parser": "^5.12.1",
-    "hono": "^4.13.24",
+    "hono": "^4.13.27",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-email": "^6.11.20",
+    "react-email": "^6.11.21",
     "zod": "catalog:"
   },
   "devDependencies": {
