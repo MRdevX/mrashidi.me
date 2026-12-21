@@ -27,7 +27,7 @@ export default function Navbar() {
           <div className="flex justify-between w-full">
             <div className="flex items-center space-x-4">
               <BrandLogo />
-              {isCapoSurface ? null : <VersionBadge variant="desktop" />}
+              {isCapoSurface ? null : <VersionBadge />}
             </div>
 
             <div className="hidden sm:ml-6 sm:flex sm:items-center sm:space-x-8">

@@ -148,8 +148,6 @@ export const capoChangelog = [
   },
 ] as const;
 
-export type CapoChangelogEntry = (typeof capoChangelog)[number];
-
 export const capoRelease = {
   version: capoChangelog[0].version,
   license: "MIT",

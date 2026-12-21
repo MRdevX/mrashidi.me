@@ -1,21 +1,15 @@
 "use client";
 
-import { Disclosure } from "@headlessui/react";
 import { motion, useReducedMotion } from "framer-motion";
 import { GitBranch } from "lucide-react";
 import { useEffect, useState } from "react";
 import { githubLink } from "@/data";
 import { useContent } from "@/lib/content";
 
-interface VersionBadgeProps {
-  variant?: "desktop" | "mobile";
-}
-
-export const VersionBadge = ({ variant = "desktop" }: VersionBadgeProps) => {
+export const VersionBadge = () => {
   const { profile } = useContent();
   const [version, setVersion] = useState<string>("");
   const [isHovered, setIsHovered] = useState(false);
-  const isMobile = variant === "mobile";
   const prefersReducedMotion = useReducedMotion();
   const motionOk = !prefersReducedMotion;
 
@@ -42,31 +36,18 @@ export const VersionBadge = ({ variant = "desktop" }: VersionBadgeProps) => {
     return null;
   }
 
-  const mobileProps = isMobile
-    ? {
-        as: "a" as const,
-        className:
-          "flex items-center py-2 pl-3 pr-4 text-base font-medium border-l-4 border-transparent text-gray-600 dark:text-gray-400 hover:text-brand-text hover:border-primary hover:bg-gray-100/50 dark:hover:bg-gray-800/30 focus-visible:outline-offset-4 focus-visible:outline-primary",
-      }
-    : {};
-
-  const desktopProps = !isMobile
-    ? {
-        className:
-          "hidden sm:flex items-center gap-2 px-3 py-1.5 bg-gray-100/80 dark:bg-gray-800/80 border border-gray-300/50 dark:border-gray-600/50 rounded-lg backdrop-blur-sm hover:bg-gray-200/80 dark:hover:bg-gray-700/80 hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-200 focus-visible:outline-offset-4 focus-visible:outline-primary",
-        whileHover: motionOk ? { scale: 1.05 } : undefined,
-        whileTap: motionOk ? { scale: 0.95 } : undefined,
-        onHoverStart: () => setIsHovered(true),
-        onHoverEnd: () => setIsHovered(false),
-      }
-    : {};
-
-  const linkContent = isMobile ? (
-    <>
-      <GitBranch className="h-5 w-5 mr-3" aria-hidden="true" />v{version}
-    </>
-  ) : (
-    <>
+  return (
+    <motion.a
+      href={profile.social.githubRepo}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`v${version}: ${githubLink.ariaLabel} (opens in new tab)`}
+      className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-gray-100/80 dark:bg-gray-800/80 border border-gray-300/50 dark:border-gray-600/50 rounded-lg backdrop-blur-sm hover:bg-gray-200/80 dark:hover:bg-gray-700/80 hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-200 focus-visible:outline-offset-4 focus-visible:outline-primary"
+      whileHover={motionOk ? { scale: 1.05 } : undefined}
+      whileTap={motionOk ? { scale: 0.95 } : undefined}
+      onHoverStart={() => setIsHovered(true)}
+      onHoverEnd={() => setIsHovered(false)}
+    >
       <motion.div
         animate={{ rotate: motionOk && isHovered ? 360 : 0 }}
         transition={{ duration: motionOk ? 0.55 : 0, ease: "easeInOut" }}
@@ -96,33 +77,6 @@ export const VersionBadge = ({ variant = "desktop" }: VersionBadgeProps) => {
           ease: "easeInOut",
         }}
       />
-    </>
-  );
-
-  if (isMobile) {
-    return (
-      <Disclosure.Button
-        as="a"
-        href={profile.social.githubRepo}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`v${version}: ${githubLink.ariaLabel} (opens in new tab)`}
-        {...mobileProps}
-      >
-        {linkContent}
-      </Disclosure.Button>
-    );
-  }
-
-  return (
-    <motion.a
-      href={profile.social.githubRepo}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`v${version}: ${githubLink.ariaLabel} (opens in new tab)`}
-      {...desktopProps}
-    >
-      {linkContent}
     </motion.a>
   );
 };
