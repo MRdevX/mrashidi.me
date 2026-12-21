@@ -2,6 +2,7 @@ import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CapoPage } from "@/features/capo";
+import { capoCounts, capoCrew } from "@/features/capo/capo.content";
 
 const stepPanel = () => document.getElementById("capo-step-panel") as HTMLElement;
 const agentPanel = () => document.getElementById("capo-agent-panel") as HTMLElement;
@@ -126,6 +127,12 @@ describe("CapoPage", () => {
     expect(screen.getAllByText(/v3\.4\.1/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/26 skills/)).toBeVisible();
     expect(screen.getByText(/32 decision records/)).toBeVisible();
+  });
+
+  it("names the same crew size in the roster intro as the hero count", () => {
+    render(<CapoPage />);
+    expect(capoCrew).toHaveLength(capoCounts.agents);
+    expect(screen.getByText(new RegExp(`${capoCounts.agents} agents, one job each`))).toBeVisible();
   });
 
   it("says the plugin does nothing until a skill is called", () => {

@@ -13,6 +13,13 @@ describe("metadata helpers", () => {
     expect(meta.alternates?.canonical).toBeDefined();
   });
 
+  it("gives the Capo page its own title and canonical path", () => {
+    const meta = generatePageMetadata(profile, "capo");
+    expect(meta.title).toBe(`capo - ${profile.person.name}`);
+    expect(meta.alternates?.canonical).toBe("https://mrashidi.me/projects/capo");
+    expect(meta.openGraph?.url).toBe("https://mrashidi.me/projects/capo");
+  });
+
   it("generateRootMetadata extends home config with icons and robots", () => {
     const meta = generateRootMetadata(profile);
     expect(meta.robots).toBe("index, follow");

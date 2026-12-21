@@ -5,6 +5,7 @@ import type { AskMrUIMessage } from "@/features/ask-mr/askMr.types";
 import { ChatMessage } from "@/features/ask-mr/ui/ChatMessage";
 import { Composer } from "@/features/ask-mr/ui/Composer";
 import { ErrorBanner } from "@/features/ask-mr/ui/ErrorBanner";
+import { MessageActions } from "@/features/ask-mr/ui/MessageActions";
 
 vi.mock("@vercel/analytics", () => ({ track: vi.fn() }));
 vi.mock("@/features/ask-mr/ui/AskMrProvider", () => ({ useAskMr: () => ({ openCvRequest: vi.fn() }) }));
@@ -155,6 +156,34 @@ describe("Composer", () => {
     setup();
     expect(screen.getByRole("button", { name: "Dictate a question" })).toBeInTheDocument();
     delete (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition;
+  });
+});
+
+describe("MessageActions", () => {
+  it("posts a rating once and thanks the visitor", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));
+    vi.stubGlobal("fetch", fetchMock);
+    render(
+      <MessageActions text="He led a migration." messageId="a1" conversationId="6f1c1f9e-8f39-4d61-9a6e-3b8f0f6c2d11" />
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Helpful answer" }));
+    fireEvent.click(screen.getByRole("button", { name: "Helpful answer" }));
+
+    expect(screen.getByRole("status")).toHaveTextContent("Thanks for the feedback");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/chat/feedback",
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({
+          conversationId: "6f1c1f9e-8f39-4d61-9a6e-3b8f0f6c2d11",
+          messageId: "a1",
+          rating: "up",
+        }),
+      })
+    );
+    vi.unstubAllGlobals();
   });
 });
 
