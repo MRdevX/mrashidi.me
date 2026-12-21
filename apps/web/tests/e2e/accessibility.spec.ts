@@ -10,6 +10,7 @@ const routes = [
   { path: "/blog", name: "blog" },
   { path: "/about", name: "about" },
   { path: "/resume", name: "resume" },
+  { path: "/privacy", name: "privacy" },
 ] as const;
 
 const themes = ["dark", "light"] as const;

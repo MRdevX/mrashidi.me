@@ -4,10 +4,6 @@ import { useEffect, useState } from "react";
 import useSWR, { preload } from "swr";
 import { fetchBlogPage, POSTS_PER_PAGE } from "./fetchBlogPage";
 
-if (typeof window !== "undefined") {
-  preload(["blogPosts", 1, POSTS_PER_PAGE], () => fetchBlogPage(1, POSTS_PER_PAGE));
-}
-
 export function useBlogData(postsPerPage: number = POSTS_PER_PAGE) {
   const [page, setPage] = useState(1);
 

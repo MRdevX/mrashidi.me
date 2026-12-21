@@ -3,8 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 
-export const CAPO_HOST = "capo.mrashidi.me";
-export const CAPO_PAGE_PATH = "/projects/capo";
+const CAPO_HOST = "capo.mrashidi.me";
+const CAPO_PAGE_PATH = "/projects/capo";
 const MAIN_SITE_HOME = "https://www.mrashidi.me/";
 
 export function homeHrefForHost(hostname: string): string {
