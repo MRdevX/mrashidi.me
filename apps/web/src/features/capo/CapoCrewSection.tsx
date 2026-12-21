@@ -36,7 +36,8 @@ export function CapoCrewSection({ agentName, activeStep, onSelectAgent, onShowSt
       <CapoSection icon={Users} title="Meet the crew">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <p className="max-w-2xl text-foreground/90">
-            A capo runs a crew and answers to the boss. Eight agents, one job each, and you are the boss they report to.
+            A capo runs a crew and answers to the boss. {capoCrew.length} agents, one job each, and you are the boss
+            they report to.
           </p>
           <fieldset className="flex flex-wrap gap-2">
             <legend className="sr-only">Filter the crew</legend>
