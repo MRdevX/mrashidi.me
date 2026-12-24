@@ -33,6 +33,8 @@ Removed code counts as much as added code: a deleted guard, check or validation 
 | osv-scanner, or the package manager's audit | a lockfile changed | known advisories |
 | actionlint, zizmor | a CI workflow changed | script injection, unpinned actions, dangerous triggers, wide permissions |
 
+`sec-scan.sh --all [repo]` runs the same tools on every tracked file and on the git history, for a maintenance pass: [`maintenance.md`](maintenance.md).
+
 A tool that is not installed, or that fails or finds nothing to scan, is skipped and named. Say which were skipped in the report: a skipped scan is not a clean scan.
 
 Reading the result:
