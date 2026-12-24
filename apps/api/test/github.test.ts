@@ -135,6 +135,54 @@ describe("GraphQL GitHub gateway", () => {
     const gateway = createGraphQLGitHubGateway("token", async () => new Response("nope", { status: 502 }));
     await expect(gateway.contributions("janedoe", contributionWindow(NOW))).rejects.toThrow("502");
   });
+
+  it("skips the network when there are no repositories to look up", async () => {
+    const fetcher = vi.fn<typeof fetch>();
+    expect(await createGraphQLGitHubGateway("token", fetcher).latestCommits([])).toEqual({});
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+
+  it("fails when GitHub returns no data", async () => {
+    const gateway = createGraphQLGitHubGateway("token", async () => Response.json({ errors: [{ message: "boom" }] }));
+    await expect(gateway.contributions("janedoe", contributionWindow(NOW))).rejects.toThrow("boom");
+    await expect(
+      createGraphQLGitHubGateway("token", async () => Response.json({})).contributions(
+        "janedoe",
+        contributionWindow(NOW)
+      )
+    ).rejects.toThrow("no data");
+  });
+
+  it("fails when the GitHub user is missing and maps an unknown contribution level to zero", async () => {
+    await expect(
+      createGraphQLGitHubGateway("token", async () => Response.json({ data: { user: null } })).contributions(
+        "nobody",
+        contributionWindow(NOW)
+      )
+    ).rejects.toThrow('GitHub user "nobody" not found');
+
+    const result = await createGraphQLGitHubGateway("token", async () =>
+      Response.json({
+        data: {
+          user: {
+            contributionsCollection: {
+              restrictedContributionsCount: 0,
+              contributionCalendar: {
+                totalContributions: 1,
+                weeks: [
+                  {
+                    contributionDays: [{ date: "2026-01-05", contributionCount: 1, contributionLevel: "UNKNOWN" }],
+                  },
+                ],
+              },
+            },
+          },
+        },
+      })
+    ).contributions("janedoe", contributionWindow(NOW));
+
+    expect(result.contributions).toEqual([{ date: "2026-01-05", count: 1, level: 0 }]);
+  });
 });
 
 describe("GitHub refresh and routes", () => {
