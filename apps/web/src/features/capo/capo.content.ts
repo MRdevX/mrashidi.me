@@ -16,6 +16,40 @@ export const CAPO_CHANGELOG_URL = `${CAPO_REPO_URL}/blob/main/CHANGELOG.md`;
 
 export const capoChangelog = [
   {
+    version: "v3.10.0",
+    date: "2026-12-24",
+    summary: "Vendor capo once, and Cursor and Codex get it too.",
+    notes: [
+      "A project that vendors capo shares its skills with Cursor, Codex, colleagues and cloud sessions.",
+      "Cursor gets its own copies of the crew, and the read-only reviewers stay read-only there.",
+      "Sync turns the plugin off in a vendored project, so no skill loads twice.",
+      "sync --vendor takes a project back out of plugin mode.",
+    ],
+  },
+  {
+    version: "v3.9.1",
+    date: "2026-12-24",
+    summary: "Fixes for projects that take their skills from the plugin.",
+    notes: ["Shared files link to skills on GitHub, so the links work in a project without its own copy."],
+  },
+  {
+    version: "v3.9.0",
+    date: "2026-12-24",
+    summary: "Keep the plugin's skills and vendor only the rules.",
+    notes: [
+      "sync --plugin adds the house rules, hooks and ticket loop to a project and leaves the skills and crew to the plugin.",
+      "Those skills update with each release, with no sync. It suits a project only you work in.",
+    ],
+  },
+  {
+    version: "v3.8.1",
+    date: "2026-12-24",
+    summary: "The ticket loop accepts any GitHub login that works.",
+    notes: [
+      "autopilot checks your login with a real API call, so a token that works in a cloud session is no longer rejected.",
+    ],
+  },
+  {
     version: "v3.8.0",
     date: "2026-12-23",
     summary: "Epic tickets run quick checks when the PR runs the full gate.",
@@ -210,7 +244,7 @@ export const capoRelease = {
   license: "MIT",
 } as const;
 
-export const capoCounts = { skills: 26, agents: 9, decisionRecords: 36 } as const;
+export const capoCounts = { skills: 26, agents: 9, decisionRecords: 42 } as const;
 
 export const capoStartSteps = [
   {
@@ -227,12 +261,16 @@ export const capoStartSteps = [
   },
 ] as const;
 
-export const capoHandleTips = [
+export const capoStartTips = [
   {
     lead: "Stopped halfway?",
     body: "Run the same command again. It picks up where it left off, even in a new session.",
   },
   { lead: "Small ticket?", body: "Add quick at the end for a shorter plan and a faster PR." },
+  {
+    lead: "Team on Cursor or Codex?",
+    body: "Let /capo:onboard vendor capo into the repo, and they get the same skills.",
+  },
 ] as const;
 
 export const capoCrewKinds = [

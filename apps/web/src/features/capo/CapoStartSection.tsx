@@ -1,6 +1,6 @@
 import { Crown } from "lucide-react";
 import { CapoSection } from "./CapoSection";
-import { capoHandleTips, capoStartSteps } from "./capo.content";
+import { capoStartSteps, capoStartTips } from "./capo.content";
 
 export function CapoStartSection() {
   return (
@@ -27,7 +27,7 @@ export function CapoStartSection() {
         </ol>
 
         <ul className="flex flex-col gap-1.5 text-center text-muted-foreground">
-          {capoHandleTips.map(({ lead, body }) => (
+          {capoStartTips.map(({ lead, body }) => (
             <li key={lead}>
               <span className="font-semibold text-foreground">{lead}</span> {body}
             </li>
