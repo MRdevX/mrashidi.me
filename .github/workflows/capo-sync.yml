@@ -1,0 +1,17 @@
+name: Capo sync
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capo:
+    uses: MRdevX/workflows/.github/workflows/capo-sync.yml@0bffb3692a50fbb15f54722395c1167cc4180214 # v0.4.0
+    with:
+      app-client-id: ${{ vars.CAPO_SYNC_APP_CLIENT_ID }}
+    secrets:
+      app-private-key: ${{ secrets.CAPO_SYNC_APP_PRIVATE_KEY }}
