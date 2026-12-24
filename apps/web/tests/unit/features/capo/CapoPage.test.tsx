@@ -111,6 +111,7 @@ describe("CapoPage", () => {
     const groups = {
       "Day and queue": ["/capo:today", "/capo:autopilot [epic]"],
       Debug: ["/capo:debug <symptom>", "/capo:ci <pr>", "/capo:alerts [repo]", "/capo:incident ABC-123"],
+      Upkeep: ["/capo:maintain [scope]"],
       Review: ["/capo:impact [base]", "/capo:migration-check [base]", "/capo:infra-review [base] [plan]"],
       Setup: ["/capo:facts-check"],
     };
@@ -124,11 +125,11 @@ describe("CapoPage", () => {
     expect(screen.getByText(/one draft PR that grows with each ticket/)).toBeVisible();
   });
 
-  it("shows the capo 3.10 release", () => {
+  it("shows the capo 3.12 release", () => {
     render(<CapoPage />);
-    expect(screen.getAllByText(/v3\.10\.0/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/26 skills/)).toBeVisible();
-    expect(screen.getByText(/42 decision records/)).toBeVisible();
+    expect(screen.getAllByText(/v3\.12\.0/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/27 skills/)).toBeVisible();
+    expect(screen.getByText(/44 decision records/)).toBeVisible();
   });
 
   it("names the same crew size in the roster intro as the hero count", () => {
@@ -145,7 +146,7 @@ describe("CapoPage", () => {
 
   it("puts the Capo version badge under the plugin label and keeps in-page CTAs", () => {
     render(<CapoPage />);
-    const badge = screen.getByRole("link", { name: /Capo v3\.10\.0 on GitHub/ });
+    const badge = screen.getByRole("link", { name: /Capo v3\.12\.0 on GitHub/ });
     expect(badge).toHaveAttribute("href", "https://github.com/MRdevX/capo");
     expect(badge.closest("div")).toHaveTextContent(/claude code plugin/i);
     expect(screen.getByRole("link", { name: "Start here" })).toHaveAttribute("href", "#start");
@@ -158,10 +159,10 @@ describe("CapoPage", () => {
     render(<CapoPage />);
     const changelog = screen.getByRole("heading", { level: 2, name: "What's new" }).closest("section") as HTMLElement;
 
-    expect(within(changelog).getByRole("heading", { level: 3, name: "v3.10.0" })).toBeVisible();
+    expect(within(changelog).getByRole("heading", { level: 3, name: "v3.12.0" })).toBeVisible();
     expect(within(changelog).getByText("Latest")).toBeVisible();
-    expect(within(changelog).getByText("Vendor capo once, and Cursor and Codex get it too.")).toBeVisible();
-    expect(within(changelog).getByText(/the read-only reviewers stay read-only there/)).toBeVisible();
+    expect(within(changelog).getByText("bobby joins the crew to keep a repo up to date.")).toBeVisible();
+    expect(within(changelog).getByText(/hands its fixes to bobby too/)).toBeVisible();
 
     await user.click(within(changelog).getByRole("button", { name: "v3.7.0" }));
     expect(within(changelog).getByRole("heading", { level: 3, name: "v3.7.0" })).toBeVisible();
