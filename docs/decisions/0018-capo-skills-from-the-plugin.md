@@ -2,10 +2,10 @@
 id: 0018
 title: Take capo's skills and agents from the plugin, vendor only the rules and hooks
 issues: []
-status: accepted
+status: superseded
 date: 2026-12-12
 supersedes: [DR-0001]
-superseded_by: []
+superseded_by: [DR-0021]
 related: []
 areas: [tooling]
 ---
