@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
 - - -
+## [v0.9.1](https://github.com/MRdevX/mrashidi.me/compare/e1ed9f717ac158fa90eb1182de696d0e6b3b3252..v0.9.1) - 2026-12-24
+
+- - -
+
 ## [v0.9.0](https://github.com/MRdevX/mrashidi.me/compare/faa243d36f6e270e09dc7a2ebca19d32cffad075..v0.9.0) - 2026-12-24
 #### Features
 - (**capo**) update the capo page to v3.12.0 with the bobby agent (#305) - ([faa243d](https://github.com/MRdevX/mrashidi.me/commit/faa243d36f6e270e09dc7a2ebca19d32cffad075)) - Mahdi Rashidi
