@@ -5,7 +5,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const args = process.argv.slice(2);
+const root = args[0] && args[0] !== "--update" ? args.shift() : dirname(dirname(fileURLToPath(import.meta.url)));
 const HASHES_FILE = join(root, "scripts", "personal-data-hashes.json");
 // Names that are public on purpose: the owner's own company, sibling projects named in the docs, and clients who agreed to be named.
 const PUBLIC_NAMES = new Set(["notable nomads", "targela", "r4zzle", "klt mühendislik"]);
@@ -88,7 +89,7 @@ function check() {
   console.log(`✓ No personal data phrases in ${files.length} tracked files.`);
 }
 
-const [command, dataDir] = process.argv.slice(2);
+const [command, dataDir] = args;
 if (command === "--update") {
   update(dataDir ?? join(root, "..", "mrashidi-data"));
 } else {

@@ -10,7 +10,7 @@ import {
   readFloors,
   sourceFiles,
 } from "./coverage-base.mjs";
-import { node } from "./coverage-platforms.mjs";
+import { node, platforms } from "./coverage-platforms.mjs";
 import { bold, dim, green, red, yellow } from "./ui.mjs";
 
 const SCOPE_PATH = "scripts/coverage-scope.json";
@@ -50,13 +50,26 @@ function describeBase(root, base, commit) {
     : compared;
 }
 
-export function checkCoverage({ root, base, names, present = false, raise = false, print = console.log }) {
-  const scope = readJson(root, SCOPE_PATH).node;
+function workspaceScope(scope, platform, name) {
+  return platform.key === "node" ? scope[name] : scope;
+}
+
+export function checkCoverage({
+  root,
+  base,
+  names,
+  present = false,
+  raise = false,
+  print = console.log,
+  platform = node,
+}) {
+  const { key } = platform;
+  const scope = readJson(root, SCOPE_PATH)[key];
   const files = sourceFiles(root);
-  const modules = node.modules(root, files);
+  const modules = platform.modules(root, files);
   const commit = mergeBase(root, base);
   const floors = readFloors(root);
-  floors.node ??= {};
+  floors[key] ??= {};
   const { added, changed } = changesSince(root, commit);
   const notChecked = [];
   const raisable = [];
@@ -82,21 +95,21 @@ export function checkCoverage({ root, base, names, present = false, raise = fals
     const prefix = dir === "." ? "" : `${dir}/`;
     const inModule = (paths) =>
       paths.filter((path) => path.startsWith(prefix)).map((path) => path.slice(prefix.length));
-    const workspaceScope = scope[name];
-    if (!workspaceScope) {
+    const currentScope = workspaceScope(scope, platform, name);
+    if (!currentScope) {
       ok = false;
       print(`${red("✗")} ${bold(name)} has tests but no coverage scope`);
       continue;
     }
-    const sources = inModule(files).filter((path) => inScope(path, workspaceScope));
-    const report = node.read(root, module, sources);
+    const sources = inModule(files).filter((path) => inScope(path, currentScope));
+    const report = platform.read(root, module, sources);
     if (raise) {
       const reachable = reachableFloor(percent([...report.values()].map((file) => file.lines)));
-      floors.node[name] = Math.max(floors.node[name] ?? 0, reachable);
+      floors[key][name] = Math.max(floors[key][name] ?? 0, reachable);
     }
     const result = judge({
       report,
-      floor: floors.node[name],
+      floor: floors[key][name],
       sources,
       added: inModule(added),
       changed: inModule(changed),
@@ -105,7 +118,7 @@ export function checkCoverage({ root, base, names, present = false, raise = fals
     if (result.canRaiseTo) {
       raisable.push({ name, to: result.canRaiseTo });
     }
-    for (const row of describeModule(module, floors.node[name], result)) {
+    for (const row of describeModule(module, floors[key][name], result)) {
       print(row);
     }
   }
@@ -115,11 +128,13 @@ export function checkCoverage({ root, base, names, present = false, raise = fals
   }
 
   const baseFloors = floorsAt(root, commit);
-  const problems = floorProblems(
-    floors.node ?? {},
-    baseFloors.node ?? {},
-    modules.map(({ name }) => name)
-  ).map((problem) => `node ${problem}`);
+  const problems = platforms.flatMap((each) =>
+    floorProblems(
+      floors[each.key] ?? {},
+      baseFloors[each.key] ?? {},
+      each.modules(root, files).map(({ name }) => name)
+    ).map((problem) => `${each.key} ${problem}`)
+  );
   for (const problem of problems) {
     print(`${red("✗")} ${FLOORS_PATH}: ${problem}`);
   }
@@ -128,7 +143,7 @@ export function checkCoverage({ root, base, names, present = false, raise = fals
   }
   if (raisable.length > 0) {
     const list = raisable.map(({ name, to }) => `${name} to ${to}`).join(", ");
-    const command = node.raiseCommand(raisable.map(({ name }) => name));
+    const command = platform.raiseCommand(raisable.map(({ name }) => name));
     print(`${yellow("!")} floors that can go up: ${list}. Run ${bold(command)}`);
   }
   return ok && problems.length === 0;
