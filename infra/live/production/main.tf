@@ -30,7 +30,7 @@ resource "vercel_project" "web" {
   name           = "mrashidi-me"
   framework      = "nextjs"
   root_directory = "apps/web"
-  node_version   = "24.x"
+  node_version   = "26.x"
 
   git_repository = {
     type = "github"

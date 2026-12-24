@@ -46,7 +46,7 @@ describe("POST /api/cv/upload", () => {
 
   it("replaces the stored CV when the upload token matches", async () => {
     const file = new File(["%PDF-1.4"], "cv.pdf", { type: "application/pdf" });
-    // jsdom's File fails Node 24's multipart parser, so the route reads this file directly.
+    // jsdom's File fails Node's multipart parser, so the route reads this file directly.
     vi.spyOn(NextRequest.prototype, "formData").mockResolvedValue({
       get: (name: string) => (name === "file" ? file : null),
     } as FormData);
