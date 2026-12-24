@@ -40,6 +40,16 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
 
+      - name: Require Worker secrets
+        uses: MRdevX/workflows/actions/require-secrets@12bcee99320ec3723081d3a09730d214f973694c # v0.2.0
+        env:
+          CONTENT_API_TOKEN: ${{ secrets.CONTENT_API_TOKEN }}
+          CONTENT_API_READ_TOKEN: ${{ secrets.CONTENT_API_READ_TOKEN }}
+          GH_API_TOKEN: ${{ secrets.GH_API_TOKEN }}
+          RESEND_API_TOKEN: ${{ secrets.RESEND_API_TOKEN }}
+        with:
+          required: CONTENT_API_TOKEN CONTENT_API_READ_TOKEN GH_API_TOKEN RESEND_API_TOKEN
+
       - name: Setup Node and pnpm
         uses: MRdevX/workflows/actions/setup-node@12bcee99320ec3723081d3a09730d214f973694c # v0.2.0
         with:
@@ -57,9 +67,9 @@ jobs:
           RESEND_API_TOKEN: ${{ secrets.RESEND_API_TOKEN }}
         run: |
           set -o pipefail
-          # Actions passes an unset secret as "", and a null in the JSON would delete the secret.
+          # A null in the JSON would delete the Worker secret.
           jq -n '{CONTENT_API_TOKEN, CONTENT_API_READ_TOKEN, GH_API_TOKEN, RESEND_API_TOKEN}
-            | with_entries(.value = (env[.key] // "") | if .value == "" then error("missing secret " + .key) else . end)' \
+            | with_entries(.value = (env[.key] // ""))' \
             | pnpm exec wrangler secret bulk
 
       - name: Deploy Worker
