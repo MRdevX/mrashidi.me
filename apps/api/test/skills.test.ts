@@ -40,4 +40,15 @@ describe("skills overview", () => {
     expect(skillTier("experienced")).toBe("experienced");
     expect(skillTier(undefined)).toBe("familiar");
   });
+
+  it("keeps the first listing when the same skill appears in two categories", () => {
+    const overview = describeSkills([
+      { category: "Frameworks", skills: [{ name: "Hono", level: "proficient" }] },
+      { category: "Tools", skills: [{ name: "Hono", level: "familiar" }] },
+    ]);
+
+    expect(overview.groups.flatMap((group) => group.skills)).toEqual([
+      { name: "Hono", tier: "core", category: "Frameworks" },
+    ]);
+  });
 });

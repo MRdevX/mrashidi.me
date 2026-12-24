@@ -43,6 +43,7 @@ describe("blog domain", () => {
     expect(mediumFeedUrl("https://medium.com/@janedoe")).toBe("https://medium.com/feed/@janedoe");
     expect(mediumFeedUrl("https://janedoe.medium.com")).toBe("https://janedoe.medium.com/feed");
     expect(mediumFeedUrl("https://example.com/@janedoe")).toBeNull();
+    expect(mediumFeedUrl("not a url")).toBeNull();
   });
 
   it("cuts excerpts at a word boundary", () => {
@@ -71,6 +72,7 @@ describe("Medium feed gateway", () => {
       imageUrl: "https://cdn.example.com/a.png",
     });
     expect(await readHtml("")).toEqual({ text: "", imageUrl: undefined });
+    expect(await readHtml("<p>&#x41;</p>")).toEqual({ text: "A", imageUrl: undefined });
   });
 
   it("parses RSS items, a single item included", async () => {
