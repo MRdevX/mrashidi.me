@@ -19,7 +19,7 @@
     "check:structure": "node scripts/check-structure.mjs",
     "gate": "pnpm check && pnpm check:agent-tooling && pnpm check:structure && pnpm check-migrations && pnpm check:personal-data && pnpm test:scripts && node scripts/test-coverage.mjs --gate",
     "gate:affected": "pnpm check && pnpm check:agent-tooling && pnpm check:structure && pnpm check-migrations && pnpm check:personal-data && pnpm test:scripts && node scripts/test-coverage.mjs --gate --affected",
-    "house-rules:sync": "node scripts/house-rules.mjs",
+    "house-rules:sync": "node scripts/house-rules.mjs sync",
     "prepare": "husky",
     "pre-commit": "lint-staged",
     "clean": "turbo run clean && rm -rf node_modules .turbo",

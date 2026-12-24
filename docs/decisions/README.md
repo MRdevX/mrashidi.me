@@ -48,7 +48,7 @@ Never delete a record.
 
 Skill: `/capo:decide`. The house rules have their own records (HR-NNNN) in the capo repo;
 this folder covers this site's choices, including how it adopts them
-([DR-0018](0018-capo-skills-from-the-plugin.md)).
+([DR-0021](0021-vendor-capo-for-every-agent-tool.md)).
 
 ## Index
 
@@ -71,6 +71,7 @@ this folder covers this site's choices, including how it adopts them
 | [DR-0015](0015-email-from-api-via-resend.md) | Send transactional email from the API Worker through Resend | `accepted` | 2026-11-01 |
 | [DR-0016](0016-read-only-content-token-for-previews.md) | Give preview deployments a read-only content API token | `accepted` | 2026-11-04 |
 | [DR-0017](0017-one-ci-check-and-weekly-security-scans.md) | Run one CI check on PRs and the security scans weekly | `accepted` | 2026-12-10 |
-| [DR-0018](0018-capo-skills-from-the-plugin.md) | Take capo's skills and agents from the plugin, vendor only the rules and hooks | `accepted` | 2026-12-12 |
+| [DR-0018](0018-capo-skills-from-the-plugin.md) | Take capo's skills and agents from the plugin, vendor only the rules and hooks | `superseded` | 2026-12-12 |
 | [DR-0019](0019-publish-the-draft-release-to-ship.md) | Version with cocogitto on merge and ship the API and infra by publishing the draft release | `accepted` | 2026-12-16 |
 | [DR-0020](0020-cover-95-percent-of-lines-with-floors-that-only-go-up.md) | Cover 95% of lines, and let a floor per workspace only go up until then | `accepted` | 2026-12-24 |
+| [DR-0021](0021-vendor-capo-for-every-agent-tool.md) | Vendor capo's skills and agents again, so Cursor and cloud agents get them | `accepted` | 2026-12-24 |
