@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { stripVTControlCharacters } from "node:util";
 import { checkCoverage } from "./coverage-check.mjs";
+import { scripts } from "./coverage-platforms.mjs";
 
 const API = "@mrashidi/api";
 const floorsPath = "scripts/coverage-floors.json";
@@ -214,4 +215,84 @@ it("says so when this commit is the base, because then no committed change can s
 
 it("stops when the base is not in the clone", () => {
   assert.throws(() => check({ base: "origin/main" }), /no common commit with origin\/main/);
+});
+
+describe("the repo scripts", () => {
+  const checkScripts = (options) => check({ platform: scripts, names: undefined, base: "HEAD", ...options });
+
+  function lcov(files) {
+    const records = Object.entries(files).map(([path, { covered, total }]) =>
+      [
+        `SF:${path}`,
+        "BRDA:1,0,0,1",
+        ...Array.from({ length: total }, (_, line) => `DA:${line + 1},${line < covered ? 1 : 0}`),
+        "end_of_record",
+      ].join("\n")
+    );
+    write("coverage/scripts/lcov.info", records.join("\n"));
+  }
+
+  beforeEach(() => {
+    write("scripts/coverage-scope.json", {
+      node: {
+        [API]: { include: ["src/**/*.ts"], leftOut: { "**/*.test.ts": "tests" } },
+      },
+      scripts: {
+        include: ["scripts/**/*.mjs", "infra/**/*.mjs"],
+        leftOut: { "**/*.test.mjs": "tests" },
+      },
+    });
+    write(floorsPath, { node: { [API]: 80 }, scripts: { scripts: 40 } });
+    write("scripts/deploy.mjs", "deploy();\n");
+    write("scripts/lib/plan.mjs", "export const plan = 1;\n");
+    write("scripts/lib/plan.test.mjs", "test plan");
+    write("infra/seed.mjs", "seed();\n");
+    git("add", ".");
+    git("commit", "--quiet", "--message=scripts");
+    lcov({
+      "scripts/deploy.mjs": { covered: 0, total: 5 },
+      "scripts/lib/plan.mjs": { covered: 10, total: 10 },
+      "infra/seed.mjs": { covered: 0, total: 10 },
+    });
+  });
+
+  it("share one floor with infra, count at 0% without a test and give no branch number", () => {
+    const { ok, output } = checkScripts();
+    assert.ok(ok, output);
+    assert.match(output, /✓ scripts +lines 40\.0%, floor 40$/);
+  });
+
+  it("fail below the floor and list the scripts without a test", () => {
+    write(floorsPath, { node: { [API]: 80 }, scripts: { scripts: 41 } });
+    const { ok, output } = checkScripts();
+    assert.ok(!ok);
+    assert.match(output, /\n {4}infra\/seed\.mjs 0\.0% lines 1-10\n {4}scripts\/deploy\.mjs 0\.0%/);
+  });
+
+  it("fail on a new script without a test", () => {
+    write("scripts/release.mjs", "release();\n");
+    lcov({
+      "scripts/deploy.mjs": { covered: 0, total: 5 },
+      "scripts/lib/plan.mjs": { covered: 90, total: 90 },
+      "infra/seed.mjs": { covered: 0, total: 10 },
+      "scripts/release.mjs": { covered: 0, total: 1 },
+    });
+    const { ok, output } = checkScripts();
+    assert.ok(!ok);
+    assert.match(output, /new files need 95%.*\n {4}scripts\/release\.mjs 0\.0% lines 1/);
+  });
+
+  it("fail when the run did not measure one of them", () => {
+    lcov({ "scripts/lib/plan.mjs": { covered: 10, total: 10 } });
+    const { ok, output } = checkScripts();
+    assert.ok(!ok);
+    assert.match(output, /missing from the coverage result:\n {4}infra\/seed\.mjs/);
+  });
+
+  it("keep a scripts floor from being lowered in a Node run too", () => {
+    write(floorsPath, { node: { [API]: 80 }, scripts: { scripts: 39 } });
+    const { ok, output } = check({ base: "HEAD" });
+    assert.ok(!ok);
+    assert.match(output, /scripts scripts: lowered from 40 to 39/);
+  });
 });

@@ -3,5 +3,8 @@
     "@mrashidi/api": 95,
     "@mrashidi/types": 95,
     "@mrashidi/web": 51
+  },
+  "scripts": {
+    "scripts": 95
   }
 }

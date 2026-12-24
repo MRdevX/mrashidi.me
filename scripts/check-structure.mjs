@@ -3,7 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { dirname, extname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const root = process.argv[2] ? process.argv[2] : dirname(dirname(fileURLToPath(import.meta.url)));
 const webSrc = join(root, "apps/web/src");
 const featuresRoot = join(webSrc, "features");
 const SOURCE_EXT = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs"]);

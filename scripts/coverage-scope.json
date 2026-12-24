@@ -24,5 +24,12 @@
         "**/node_modules/**": "dependencies"
       }
     }
+  },
+  "scripts": {
+    "include": ["scripts/**/*.{js,mjs,ts,mts}", "infra/**/*.{js,mjs,ts,mts}"],
+    "leftOut": {
+      "**/*.test.mjs": "tests",
+      "**/*.d.mts": "types only"
+    }
   }
 }

@@ -4,7 +4,7 @@ import { access, lstat, readdir, readFile, readlink } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = join(fileURLToPath(new URL(".", import.meta.url)), "..");
+const root = process.argv[2] ? resolve(process.argv[2]) : join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const PROJECT_SKILL_PREFIX = "mrashidi-";
 const MIN_SKILL_DESCRIPTION_LENGTH = 40;
 const SKILL_HOSTS = [".cursor", ".claude"];
