@@ -16,6 +16,27 @@ export const CAPO_CHANGELOG_URL = `${CAPO_REPO_URL}/blob/main/CHANGELOG.md`;
 
 export const capoChangelog = [
   {
+    version: "v3.12.0",
+    date: "2026-12-24",
+    summary: "bobby joins the crew to keep a repo up to date.",
+    notes: [
+      "/capo:maintain looks for outdated dependencies, known advisories, secrets in the git history and stale runtime, action and image pins.",
+      "It groups what it finds into fixes and waits for your go. Each fix then gets its own draft PR.",
+      "bobby, the maintainer, makes one fix at a time and proves it with the changelog, the lockfile diff and the gate. furio reads each diff.",
+      "/capo:alerts hands its fixes to bobby too.",
+      "Merging, dismissing an alert and rotating a secret stay yours.",
+    ],
+  },
+  {
+    version: "v3.11.0",
+    date: "2026-12-24",
+    summary: "A house rule for where CI runs.",
+    notes: [
+      "Private repos run their Linux CI jobs on your own machine first, and on GitHub's runners while it is off.",
+      "Public repos never use a self-hosted runner, where a pull request from a fork could run its own code.",
+    ],
+  },
+  {
     version: "v3.10.0",
     date: "2026-12-24",
     summary: "Vendor capo once, and Cursor and Codex get it too.",
@@ -244,7 +265,7 @@ export const capoRelease = {
   license: "MIT",
 } as const;
 
-export const capoCounts = { skills: 26, agents: 9, decisionRecords: 42 } as const;
+export const capoCounts = { skills: 27, agents: 10, decisionRecords: 44 } as const;
 
 export const capoStartSteps = [
   {
@@ -308,7 +329,7 @@ export const capoCrew = [
     why: "The bodyguard",
     job: "Reads the diff for security defects it introduces or exposes.",
     returns: "Findings that name the attacker, the input, the path and the asset",
-    calledBy: ["/capo:build", "/capo:review", "/capo:infra-review"],
+    calledBy: ["/capo:build", "/capo:review", "/capo:infra-review", "/capo:maintain", "/capo:alerts"],
   },
   {
     name: "paulie",
@@ -363,6 +384,15 @@ export const capoCrew = [
     job: "Implements one ticket in the unattended queue and gets the gate green.",
     returns: "A commit or PR, plus a JSON report",
     calledBy: ["/capo:autopilot"],
+  },
+  {
+    name: "bobby",
+    kind: "build",
+    role: "Maintainer",
+    why: "Looks after things, day in, day out",
+    job: "Makes one upgrade or security fix in its own worktree and commits it. It never pushes or merges.",
+    returns: "A commit, with the changelog it read, the lockfile diff and the gate result",
+    calledBy: ["/capo:maintain", "/capo:alerts"],
   },
 ] as const satisfies readonly {
   name: string;
@@ -492,6 +522,16 @@ export const capoCommandGroups = [
         description: "Triages open security alerts, grouped by the fix that closes them; add fix for draft PRs",
       },
       { command: "/capo:incident ABC-123", description: "Drafts the incident write-up from the investigation" },
+    ],
+  },
+  {
+    job: "Upkeep",
+    commands: [
+      {
+        command: "/capo:maintain [scope]",
+        description:
+          "A maintenance pass: outdated dependencies, advisories, secrets in the history and stale pins, each fix proven by the gate; add fix for draft PRs",
+      },
     ],
   },
   {

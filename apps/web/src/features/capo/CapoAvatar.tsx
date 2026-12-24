@@ -279,6 +279,37 @@ function Christopher() {
   );
 }
 
+function Bobby() {
+  const hair = "#2B211B";
+  const skin = "#EBC0A0";
+  const shade = "#CF9F7E";
+  const blush = "#E3A48C";
+  return (
+    <>
+      <path d="M3 66 C3 51 15 45 32 45 C49 45 61 51 61 66 Z" fill="#6B3A2A" />
+      <path d="M25 45 L32 56 L39 45 Z" fill="#E9DFC9" />
+      <path d="M23 45.5 L30.5 59 L27 66 L18 66 Z" fill="#7C4632" />
+      <path d="M41 45.5 L33.5 59 L37 66 L46 66 Z" fill="#7C4632" />
+      <rect x="26" y="36" width="12" height="10" rx="3" fill={shade} />
+      <circle cx="18.5" cy="30" r="3.2" fill={shade} />
+      <circle cx="45.5" cy="30" r="3.2" fill={shade} />
+      <ellipse cx="32" cy="28.5" rx="13.5" ry="14.5" fill={skin} />
+      <path d="M32 29 q2.6 4.2 -0.8 5.2" fill="none" stroke={shade} strokeWidth="1.4" strokeLinecap="round" />
+      <path
+        d="M18.5 26 C17.5 15 25 11 32 11 C39 11 46.5 15 45.5 26 C43.5 20 39 17 32 17 C25 17 20.5 20 18.5 26 Z"
+        fill={hair}
+      />
+      <Eyes left={1.5} right={1.5} />
+      <Line d="M23.5 24.2 q3.2 -1.3 6.4 0" color={hair} />
+      <Line d="M34.1 24.2 q3.2 -1.3 6.4 0" color={hair} />
+      <circle cx="23" cy="33" r="2.2" fill={blush} opacity="0.6" />
+      <circle cx="41" cy="33" r="2.2" fill={blush} opacity="0.6" />
+      <Line d="M28 36.5 q4 2.6 8 0" width={1.5} />
+      <Line d="M27.5 41.5 q4.5 2 9 0" color={shade} width={1.2} />
+    </>
+  );
+}
+
 function Gabagool() {
   const fat = "#F2D6CF";
   return (
@@ -309,6 +340,7 @@ const avatars: Record<CapoAvatarName, { background: string; art: () => ReactNode
   hesh: { background: "#4D3B22", art: Hesh },
   artie: { background: "#6B3A1F", art: Artie },
   christopher: { background: "#1F3B3B", art: Christopher },
+  bobby: { background: "#2F4A36", art: Bobby },
   gabagool: { background: "#2A2A2C", art: Gabagool },
 };
 
