@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
 - - -
+## [v0.6.1](https://github.com/MRdevX/mrashidi.me/compare/fc4639f1ef78ca64cfcc413dbcd68de8b91d34e3..v0.6.1) - 2026-12-24
+
+- - -
+
 ## [v0.6.0](https://github.com/MRdevX/mrashidi.me/compare/62788d1134cb9a4422bb9b72e141202855c97be0..v0.6.0) - 2026-12-20
 #### Features
 - (**capo**) update the capo page to v3.4.1 (#288) - ([62788d1](https://github.com/MRdevX/mrashidi.me/commit/62788d1134cb9a4422bb9b72e141202855c97be0)) - Mahdi Rashidi
