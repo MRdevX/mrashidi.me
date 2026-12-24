@@ -60,3 +60,43 @@ One slice imports another only through that slice's public entry.
 `pnpm check:structure` scans `apps/web/src` (not `apps/web/tests`) and fails on
 `@/features/<name>/<deep>` imports from outside that feature. Allowed from
 outside: the barrel, `/server`, and `/terminal`. `pnpm gate` runs it.
+
+## Coverage
+
+`@mrashidi/web`, `@mrashidi/api` and `@mrashidi/types` each cover at least 95% of
+their lines with their own Vitest suite
+([DR-0020](../decisions/0020-cover-95-percent-of-lines-with-floors-that-only-go-up.md)).
+One that is not there yet has a floor in
+[`scripts/coverage-floors.json`](../../scripts/coverage-floors.json). The gate
+fails when:
+
+- a workspace covers less than its floor;
+- a floor is lower than on the base branch, or missing;
+- a new source file covers less than 95% of its lines (a file git sees as a
+  rename is not new);
+- a source file is missing from the results, for example because Vitest could
+  not compile it;
+- a workspace that ran left no result.
+
+```bash
+pnpm test:coverage                         # every Node workspace, then the floors
+pnpm test:coverage @mrashidi/web           # one workspace
+pnpm test:coverage @mrashidi/web --raise   # and lift its floor to what it covers now
+pnpm --filter @mrashidi/web test:coverage  # browse the web suite in coverage/index.html
+```
+
+The check prints lines and branches per workspace; only lines count. Below a
+floor it lists the files with the most uncovered lines, files this branch
+changed first. When a workspace covers a full point more than its floor, it
+prints the `--raise` command; run it and commit the floor with the tests.
+
+Write tests for behaviour, not for the number: a test that runs lines and
+asserts nothing useful is rejected in review. Ignore comments (`v8 ignore`) are
+not used. What counts and what is left out is listed only in
+[`scripts/coverage-scope.json`](../../scripts/coverage-scope.json). A new
+workspace needs `coverage` in its Vitest config and the
+`--coverage.reportsDirectory` flag in its test script.
+
+`pnpm --filter <pkg> test` and watch runs do not collect coverage. Playwright
+does not count. Root `scripts/` and infra JavaScript are not in these floors
+yet.

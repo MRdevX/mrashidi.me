@@ -43,14 +43,16 @@ feature is imported through its public entry ([code structure](docs/agent/code-s
 
 Run from the repo root. Per-package scripts: `pnpm --filter @mrashidi/web <script>`.
 
-- **Gate:** `pnpm gate` (Biome, agent tooling, structure, migrations, personal-data, then
-  `turbo run typecheck test`). Pre-push runs it. `pnpm gate:affected` limits turbo to packages
-  changed against `origin/main`.
+- **Gate:** `pnpm gate` (Biome, agent tooling, structure, migrations, personal-data, checker
+  tests, then `turbo run typecheck test` with coverage, then the coverage floors). Pre-push
+  runs it. `pnpm gate:affected` limits turbo to packages changed against `origin/main`.
 - **Lint/format:** `pnpm check`; `pnpm check:fix` to fix.
 - **Structure:** `pnpm check:structure` fails on `@/features/<name>/<deep>` imports from outside
   that feature. Allowed public entries: the barrel, `/server`, and `/terminal`. Tests may import
   internals. Guide: [docs/agent/code-structure.md](docs/agent/code-structure.md).
-- **Unit tests:** `pnpm test` (all packages); watch with `pnpm --filter @mrashidi/web test:watch`
+- **Unit tests:** `pnpm test` (all packages, no coverage); watch with `pnpm --filter @mrashidi/web test:watch`
+- **Coverage:** `pnpm test:coverage` (the three Vitest suites with coverage, then the floors);
+  `pnpm test:coverage --raise` lifts a floor. Guide: [docs/agent/code-structure.md](docs/agent/code-structure.md#coverage).
 - **E2E:** `pnpm test:e2e`; UI/debug modes via `pnpm --filter @mrashidi/web test:e2e:ui|test:e2e:debug`
 - **Build:** `pnpm build:fast` (web, no sitemap/OG generation); `pnpm build` (turbo, full)
 - **Ask MR eval:** `pnpm eval:ask-mr` (against `pnpm dev:api`; spends Workers AI neurons)
@@ -91,7 +93,7 @@ and rewrites `.agents/house-rules.lock.json`; it never vendors skills.
 
 | Fact | Value |
 | ---- | ----- |
-| Gate | `pnpm gate` (pre-push runs it) |
+| Gate | `pnpm gate` (pre-push runs it; collects coverage and judges the floors) |
 | Issue reference | `- Fixes #123`, one line per issue, in the `References` section |
 | Extra PR sections | `References`, last |
 | Endpoint sources | `apps/web/src/app/api/**/route.ts`, `apps/api/src/modules/*/http/*.ts` |

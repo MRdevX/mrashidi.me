@@ -1,0 +1,8 @@
+import { defineConfig } from "vitest/config";
+import { coverage } from "../../scripts/lib/vitest-coverage.mjs";
+
+export default defineConfig({
+  test: {
+    coverage,
+  },
+});
