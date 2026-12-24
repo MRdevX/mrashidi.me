@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
 - - -
+## [v0.7.2](https://github.com/MRdevX/mrashidi.me/compare/c50dd92dbae006064cff7fd0695ab90807a06cee..v0.7.2) - 2026-12-24
+
+- - -
+
 ## [v0.7.1](https://github.com/MRdevX/mrashidi.me/compare/563cf9318ffec99464bda5fa67c76e518e08f5d1..v0.7.1) - 2026-12-24
 #### Continuous Integration
 - pin shared workflows to v0.2.0 and check Deploy API secrets (#301) - ([2b47100](https://github.com/MRdevX/mrashidi.me/commit/2b47100cad77f52732287a965746e2f00cf29889)) - Mahdi Rashidi, Cursor Agent
