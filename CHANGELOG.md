@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
 - - -
+## [v0.7.1](https://github.com/MRdevX/mrashidi.me/compare/563cf9318ffec99464bda5fa67c76e518e08f5d1..v0.7.1) - 2026-12-24
+#### Continuous Integration
+- pin shared workflows to v0.2.0 and check Deploy API secrets (#301) - ([2b47100](https://github.com/MRdevX/mrashidi.me/commit/2b47100cad77f52732287a965746e2f00cf29889)) - Mahdi Rashidi, Cursor Agent
+
+- - -
+
 ## [v0.7.0](https://github.com/MRdevX/mrashidi.me/compare/39abb4cab664cde295a51cc1703baf06d91b84d4..v0.7.0) - 2026-12-24
 #### Features
 - (**capo**) update the capo page to v3.8.0 (#294) - ([39abb4c](https://github.com/MRdevX/mrashidi.me/commit/39abb4cab664cde295a51cc1703baf06d91b84d4)) - Mahdi Rashidi, Cursor Agent
