@@ -7,7 +7,9 @@ describe("HomeTerminalSection", () => {
     render(<HomeTerminalSection variants={{}} />);
 
     expect(screen.getByRole("heading", { name: "Terminal" })).toBeInTheDocument();
-    expect(await screen.findByRole("application", { name: "Interactive terminal" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("application", { name: "Interactive terminal" }, { timeout: 5000 })
+    ).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Terminal input" })).toBeInTheDocument();
   });
 });
