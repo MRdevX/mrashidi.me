@@ -63,7 +63,8 @@ for (const record of await listRecords()) {
   imports.push(`import {\n  to = cloudflare_dns_record.this["${key}"]\n  id = "${ZONE_ID}/${record.id}"\n}\n`);
 }
 
-const globalRoot = join(import.meta.dirname, "..", "live", "global");
+const repo = process.argv[2] ? process.argv[2] : join(import.meta.dirname, "..", "..");
+const globalRoot = join(repo, "infra", "live", "global");
 await writeFile(
   join(globalRoot, "dns_records.auto.tfvars.json"),
   `${JSON.stringify({ dns_records: dnsRecords }, null, 2)}\n`

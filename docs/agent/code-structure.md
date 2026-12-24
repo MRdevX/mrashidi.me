@@ -66,7 +66,8 @@ outside: the barrel, `/server`, and `/terminal`. `pnpm gate` runs it.
 `@mrashidi/web`, `@mrashidi/api` and `@mrashidi/types` each cover at least 95% of
 their lines with their own Vitest suite
 ([DR-0020](../decisions/0020-cover-95-percent-of-lines-with-floors-that-only-go-up.md)).
-One that is not there yet has a floor in
+Root `scripts/` and infra JavaScript share one `scripts` floor, measured with
+Node's test coverage. A workspace or the scripts, while under 95, has a floor in
 [`scripts/coverage-floors.json`](../../scripts/coverage-floors.json). The gate
 fails when:
 
@@ -98,5 +99,26 @@ workspace needs `coverage` in its Vitest config and the
 `--coverage.reportsDirectory` flag in its test script.
 
 `pnpm --filter <pkg> test` and watch runs do not collect coverage. Playwright
-does not count. Root `scripts/` and infra JavaScript are not in these floors
-yet.
+does not count.
+
+### Repo scripts
+
+`scripts/` and the JavaScript in `infra/` share one floor, the `scripts` part of
+the same file, judged by the same rules.
+
+```bash
+pnpm test:scripts                         # every script test, then the floor
+pnpm test:scripts --raise                 # and lift the floor to what the tests cover now
+node --test scripts/lib/coverage.test.mjs # one test file, no coverage and no floor
+```
+
+- The gate runs `pnpm test:scripts` on every pull request. When a test fails, the
+  floor is not judged.
+- A script no test loads counts at 0%. Node reads such a file and never runs it
+  (`--test-coverage-include-all`).
+- A script that a test starts as a child process counts too, unless a signal
+  kills it before it exits.
+- Node counts every line of a file, comments and blank lines too, where Vitest
+  counts only lines with a statement. Compare the number with earlier script
+  runs, not with a workspace.
+- Shell scripts and the vendored files in `.agents/` do not count.

@@ -43,16 +43,17 @@ feature is imported through its public entry ([code structure](docs/agent/code-s
 
 Run from the repo root. Per-package scripts: `pnpm --filter @mrashidi/web <script>`.
 
-- **Gate:** `pnpm gate` (Biome, agent tooling, structure, migrations, personal-data, checker
-  tests, then `turbo run typecheck test` with coverage, then the coverage floors). Pre-push
-  runs it. `pnpm gate:affected` limits turbo to packages changed against `origin/main`.
+- **Gate:** `pnpm gate` (Biome, agent tooling, structure, migrations, personal-data, script
+  tests with coverage, then `turbo run typecheck test` with coverage, then the coverage floors).
+  Pre-push runs it. `pnpm gate:affected` limits turbo to packages changed against `origin/main`.
 - **Lint/format:** `pnpm check`; `pnpm check:fix` to fix.
 - **Structure:** `pnpm check:structure` fails on `@/features/<name>/<deep>` imports from outside
   that feature. Allowed public entries: the barrel, `/server`, and `/terminal`. Tests may import
   internals. Guide: [docs/agent/code-structure.md](docs/agent/code-structure.md).
 - **Unit tests:** `pnpm test` (all packages, no coverage); watch with `pnpm --filter @mrashidi/web test:watch`
 - **Coverage:** `pnpm test:coverage` (the three Vitest suites with coverage, then the floors);
-  `pnpm test:coverage --raise` lifts a floor. Guide: [docs/agent/code-structure.md](docs/agent/code-structure.md#coverage).
+  `pnpm test:coverage --raise` lifts a floor. `pnpm test:scripts` runs the root and infra
+  JavaScript tests with Node coverage, then the `scripts` floor. Guide: [docs/agent/code-structure.md](docs/agent/code-structure.md#coverage).
 - **E2E:** `pnpm test:e2e`; UI/debug modes via `pnpm --filter @mrashidi/web test:e2e:ui|test:e2e:debug`
 - **Build:** `pnpm build:fast` (web, no sitemap/OG generation); `pnpm build` (turbo, full)
 - **Ask MR eval:** `pnpm eval:ask-mr` (against `pnpm dev:api`; spends Workers AI neurons)

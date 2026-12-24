@@ -6,7 +6,7 @@ import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const root = process.argv[2] ? process.argv[2] : dirname(dirname(fileURLToPath(import.meta.url)));
 const repo = process.env.HOUSE_RULES_REPO ?? "git@github.com:MRdevX/capo.git";
 const checkout = process.env.HOUSE_RULES_DIR ?? join(homedir(), ".house-rules");
 const lockPath = ".agents/house-rules.lock.json";

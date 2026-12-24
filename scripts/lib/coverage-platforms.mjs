@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { isAbsolute, relative, resolve } from "node:path";
-import { mergeReports, parseLcov } from "./coverage.mjs";
+import { isAbsolute, matchesGlob, relative, resolve } from "node:path";
+import { emptyFile, mergeReports, parseLcov } from "./coverage.mjs";
 
 const readText = (root, path) => readFileSync(resolve(root, path), "utf8");
 
@@ -42,4 +42,26 @@ export const node = {
   raiseCommand: (names) => `pnpm test:coverage ${names.join(" ")} --raise`,
 };
 
-export const platforms = [node];
+function readScripts(root, { results }, sources) {
+  const measured = parseLcov(readText(root, results[0]));
+  const report = new Map();
+  for (const [reported, file] of measured) {
+    report.set(workspacePath(root, ".", reported), { ...emptyFile(), lines: file.lines });
+  }
+  if (!sources) {
+    return report;
+  }
+  return new Map(sources.filter((path) => report.has(path)).map((path) => [path, report.get(path)]));
+}
+
+export const scripts = {
+  key: "scripts",
+  modules: (_root, files) =>
+    files.some((path) => matchesGlob(path, "{scripts,infra}/**/*.test.mjs"))
+      ? [{ name: "scripts", dir: ".", results: ["coverage/scripts/lcov.info"] }]
+      : [],
+  read: readScripts,
+  raiseCommand: () => "pnpm test:scripts --raise",
+};
+
+export const platforms = [node, scripts];
