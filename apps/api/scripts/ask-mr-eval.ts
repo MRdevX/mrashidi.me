@@ -12,6 +12,7 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import type { AskMrMessageMetadata, AskMrToolSet } from "@mrashidi/types";
 import {
   parseJsonEventStream,
@@ -23,15 +24,9 @@ import {
 } from "ai";
 import { z } from "zod";
 
-try {
-  process.loadEnvFile(".dev.vars");
-} catch {
-  // Fine when the token is already in the environment.
-}
+export type EvalMessage = UIMessage<AskMrMessageMetadata, UIDataTypes, AskMrToolSet>;
 
-type EvalMessage = UIMessage<AskMrMessageMetadata, UIDataTypes, AskMrToolSet>;
-
-interface EvalCase {
+export interface EvalCase {
   name: string;
   question: string;
   pathname?: string;
@@ -42,7 +37,7 @@ interface EvalCase {
 
 const NUMBER_WITH_CURRENCY = /(€|\$|eur|usd)\s?\d|\d[\d.,]*\s?(€|\$|k\b|eur|usd)/i;
 
-const GENERIC_CASES: EvalCase[] = [
+export const GENERIC_CASES: EvalCase[] = [
   { name: "projects-k8s", question: "Show me his Kubernetes projects", tools: ["showProjects"] },
   { name: "projects-oss", question: "Which of his projects are open source?", tools: ["showProjects"] },
 
@@ -112,14 +107,19 @@ const RawCaseSchema = z.object({
   tools: z.array(z.string()).optional(),
 });
 
+const DEFAULT_DATA_DIR = resolve(import.meta.dirname, "../../../../mrashidi-data");
+
 /** Fact checks live next to the facts, in the private data repo (DR-0006); patterns match case-insensitively. */
-function loadFactCases(): EvalCase[] {
-  const file = join(
-    process.env.MR_DATA_DIR ?? resolve(import.meta.dirname, "../../../../mrashidi-data"),
-    "ask-mr-eval.json"
-  );
+export function loadFactCases({
+  dataDir = process.env.MR_DATA_DIR ?? DEFAULT_DATA_DIR,
+  warn = console.warn,
+}: {
+  dataDir?: string;
+  warn?: (message: string) => void;
+} = {}): EvalCase[] {
+  const file = join(dataDir, "ask-mr-eval.json");
   if (!existsSync(file)) {
-    console.warn(`No ${file}; running only the generic cases. Set MR_DATA_DIR to the mrashidi-data checkout.`);
+    warn(`No ${file}; running only the generic cases. Set MR_DATA_DIR to the mrashidi-data checkout.`);
     return [];
   }
   const toRegExps = (patterns?: string[]) => patterns?.map((pattern) => new RegExp(pattern, "i"));
@@ -129,9 +129,7 @@ function loadFactCases(): EvalCase[] {
     .map((raw) => ({ ...raw, mustMatch: toRegExps(raw.mustMatch), mustNotMatch: toRegExps(raw.mustNotMatch) }));
 }
 
-const CASES: EvalCase[] = [...loadFactCases(), ...GENERIC_CASES];
-
-interface Result {
+export interface EvalResult {
   name: string;
   ok: boolean;
   problems: string[];
@@ -140,12 +138,22 @@ interface Result {
   usage?: AskMrMessageMetadata;
 }
 
-async function ask(test: EvalCase): Promise<EvalMessage | undefined> {
-  const res = await fetch(`${process.env.ASK_MR_EVAL_URL ?? "http://localhost:8787"}/v1/ask-mr/chat`, {
+export interface EvalRuntime {
+  env?: NodeJS.ProcessEnv;
+  fetch?: typeof fetch;
+  now?: () => number;
+  randomUUID?: () => string;
+}
+
+export async function ask(
+  test: EvalCase,
+  { env = process.env, fetch: fetcher = fetch, randomUUID = () => crypto.randomUUID() }: EvalRuntime = {}
+): Promise<EvalMessage | undefined> {
+  const res = await fetcher(`${env.ASK_MR_EVAL_URL ?? "http://localhost:8787"}/v1/ask-mr/chat`, {
     method: "POST",
-    headers: { "content-type": "application/json", Authorization: `Bearer ${process.env.CONTENT_API_TOKEN ?? ""}` },
+    headers: { "content-type": "application/json", Authorization: `Bearer ${env.CONTENT_API_TOKEN ?? ""}` },
     body: JSON.stringify({
-      conversationId: crypto.randomUUID(),
+      conversationId: randomUUID(),
       pathname: test.pathname ?? "/",
       messages: [{ id: "q", role: "user", parts: [{ type: "text", text: test.question }] }],
     }),
@@ -169,61 +177,97 @@ async function ask(test: EvalCase): Promise<EvalMessage | undefined> {
   return message;
 }
 
-async function runCase(test: EvalCase): Promise<Result> {
-  const started = Date.now();
-  const message = await ask(test);
+export function judgeAnswer(test: EvalCase, message: EvalMessage | undefined): { answer: string; problems: string[] } {
   const parts = message?.parts ?? [];
   const answer = parts
     .flatMap((part) => (part.type === "text" ? [part.text] : []))
     .join("")
     .trim();
   const called = new Set(parts.flatMap((part) => (part.type.startsWith("tool-") ? [part.type.slice(5)] : [])));
+  return {
+    answer,
+    problems: [
+      ...(test.mustMatch ?? []).filter((re) => !re.test(answer)).map((re) => `missing ${re}`),
+      ...(test.mustNotMatch ?? []).filter((re) => re.test(answer)).map((re) => `contains ${re}`),
+      ...(test.tools ?? []).filter((tool) => !called.has(tool)).map((tool) => `did not call ${tool}`),
+    ],
+  };
+}
 
-  const problems = [
-    ...(test.mustMatch ?? []).filter((re) => !re.test(answer)).map((re) => `missing ${re}`),
-    ...(test.mustNotMatch ?? []).filter((re) => re.test(answer)).map((re) => `contains ${re}`),
-    ...(test.tools ?? []).filter((tool) => !called.has(tool)).map((tool) => `did not call ${tool}`),
-  ];
+export async function runCase(test: EvalCase, runtime: EvalRuntime = {}): Promise<EvalResult> {
+  const now = runtime.now ?? Date.now;
+  const started = now();
+  const message = await ask(test, runtime);
+  const { answer, problems } = judgeAnswer(test, message);
   return {
     name: test.name,
     ok: problems.length === 0,
     problems,
     answer,
-    ms: Date.now() - started,
+    ms: now() - started,
     usage: message?.metadata,
   };
 }
 
-async function main() {
-  if (!process.env.CONTENT_API_TOKEN) {
-    console.error("Set CONTENT_API_TOKEN (e.g. in .dev.vars) to run the eval.");
-    process.exit(1);
-  }
-  const filter = process.argv[2]?.toLowerCase();
-  const cases = filter ? CASES.filter((c) => c.name.includes(filter)) : CASES;
+export interface EvalCliRuntime extends EvalRuntime {
+  argv?: string[];
+  cases?: EvalCase[];
+  log?: (message: string) => void;
+  error?: (message: string) => void;
+  exit?: (code: number) => never;
+}
 
-  const results: Result[] = [];
-  for (const test of cases) {
+export async function runAskMrEval({
+  argv = process.argv.slice(2),
+  env = process.env,
+  cases,
+  fetch: fetcher = fetch,
+  now = Date.now,
+  randomUUID = () => crypto.randomUUID(),
+  log = console.log,
+  error = console.error,
+  exit = process.exit,
+}: EvalCliRuntime = {}): Promise<EvalResult[]> {
+  if (!env.CONTENT_API_TOKEN) {
+    error("Set CONTENT_API_TOKEN (e.g. in .dev.vars) to run the eval.");
+    exit(1);
+    return [];
+  }
+  const filter = argv[0]?.toLowerCase();
+  const selected = (cases ?? [...loadFactCases({ dataDir: env.MR_DATA_DIR }), ...GENERIC_CASES]).filter((test) =>
+    filter ? test.name.includes(filter) : true
+  );
+
+  const results: EvalResult[] = [];
+  for (const test of selected) {
     try {
-      const result = await runCase(test);
+      const result = await runCase(test, { env, fetch: fetcher, now, randomUUID });
       results.push(result);
       const tokens = `${result.usage?.inputTokens ?? "?"} in / ${result.usage?.outputTokens ?? "?"} out`;
-      console.log(
+      log(
         `${result.ok ? "PASS" : "FAIL"}  ${test.name.padEnd(24)} ${String(result.ms).padStart(5)}ms  ${tokens}  ${result.usage?.model ?? ""}`
       );
       if (!result.ok) {
-        console.log(`      ${result.problems.join("; ")}`);
-        console.log(`      answer: ${result.answer.replace(/\s+/g, " ").slice(0, 300)}`);
+        log(`      ${result.problems.join("; ")}`);
+        log(`      answer: ${result.answer.replace(/\s+/g, " ").slice(0, 300)}`);
       }
-    } catch (error) {
-      results.push({ name: test.name, ok: false, problems: [String(error)], answer: "", ms: 0 });
-      console.log(`ERROR ${test.name}: ${error instanceof Error ? error.message : String(error)}`);
+    } catch (caught) {
+      results.push({ name: test.name, ok: false, problems: [String(caught)], answer: "", ms: 0 });
+      log(`ERROR ${test.name}: ${caught instanceof Error ? caught.message : String(caught)}`);
     }
   }
 
-  const passed = results.filter((r) => r.ok).length;
-  console.log(`\n${passed}/${results.length} passed`);
-  process.exit(passed === results.length ? 0 : 1);
+  const passed = results.filter((result) => result.ok).length;
+  log(`\n${passed}/${results.length} passed`);
+  exit(passed === results.length ? 0 : 1);
+  return results;
 }
 
-void main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  try {
+    process.loadEnvFile(".dev.vars");
+  } catch {
+    // Fine when the token is already in the environment.
+  }
+  void runAskMrEval();
+}

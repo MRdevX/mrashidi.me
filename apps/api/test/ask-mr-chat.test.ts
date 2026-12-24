@@ -3,8 +3,11 @@ import { env } from "cloudflare:workers";
 import { CloudflareAIError } from "agents/models/ai-sdk";
 import { type LanguageModel, simulateReadableStream } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp } from "#app";
+import { createDb } from "#db/index.ts";
+import { snapshots } from "#db/schema.ts";
+import { writeSnapshot } from "#db/snapshots.ts";
 
 const usage = {
   inputTokens: { total: 120, noCache: 20, cacheRead: 100, cacheWrite: undefined },
@@ -129,4 +132,65 @@ describe("POST /v1/ask-mr/chat", () => {
     expect(text).toContain("budget_exhausted");
     expect(text).toContain("Ask MR is resting for today");
   });
+
+  it("hands the visitor the site contact options", async () => {
+    const { text } = await chat(
+      streamingModel([toolCall("c1", "contactHandoff", { reason: "hire" }), finish], [followUps, finish])
+    );
+
+    expect(text).toContain('"reason":"hire"');
+    expect(text).toContain('"contactPath":"/contact"');
+    expect(text).toContain("hello@example.com");
+  });
+
+  it("offers the resume page when the visitor asks for a CV", async () => {
+    const { text } = await chat(streamingModel([toolCall("cv1", "requestCv", {}), finish], [followUps, finish]));
+
+    expect(text).toContain('"resumePath":"/resume"');
+  });
+
+  it("returns the latest blog posts from the snapshot", async () => {
+    await writeSnapshot(
+      createDb(env.DB),
+      "blog.posts",
+      [
+        {
+          title: "Queues",
+          url: "https://medium.com/@janedoe/queues",
+          publishedAt: "2026-03-02T10:00:00.000Z",
+          excerpt: "Notes on queues.",
+        },
+      ],
+      new Date()
+    );
+
+    const { text } = await chat(
+      streamingModel([toolCall("b1", "getLatestPosts", { limit: 1 }), finish], [followUps, finish])
+    );
+
+    expect(text).toContain("Queues");
+    expect(text).toContain("https://medium.com/@janedoe/queues");
+    expect(text).toContain('"available":true');
+  });
+
+  it("reports the blog as unavailable when the feed cannot be loaded", async () => {
+    await createDb(env.DB).delete(snapshots);
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("nope", { status: 503 }))
+    );
+
+    const { text } = await chat(
+      streamingModel([toolCall("b1", "getLatestPosts", { limit: 1 }), finish], [followUps, finish])
+    );
+
+    expect(text).toContain('"available":false');
+    expect(text).toContain('"posts":[]');
+  });
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
