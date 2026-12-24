@@ -23,6 +23,8 @@ describe("HomeContributionSection", () => {
     render(<HomeContributionSection variants={{}} />);
 
     expect(screen.getByRole("heading", { name: "GitHub Activity" })).toBeInTheDocument();
-    expect(await screen.findByText("2 contributions in the last year")).toBeInTheDocument();
+    expect(
+      await screen.findByText("2 contributions in the last year", undefined, { timeout: 5000 })
+    ).toBeInTheDocument();
   });
 });

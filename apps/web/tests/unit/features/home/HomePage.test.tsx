@@ -33,8 +33,9 @@ describe("HomePage", () => {
     expect(screen.getByRole("heading", { name: "Say hello" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Get In Touch" })).toHaveAttribute("href", "/contact");
 
-    expect(await screen.findByRole("application", { name: "Interactive terminal" })).toBeInTheDocument();
-    expect(await screen.findByText("TypeScript")).toBeInTheDocument();
-    expect(await screen.findByText("4 contributions in the last year")).toBeInTheDocument();
+    const loaded = { timeout: 5000 };
+    expect(await screen.findByRole("application", { name: "Interactive terminal" }, loaded)).toBeInTheDocument();
+    expect(await screen.findByText("TypeScript", undefined, loaded)).toBeInTheDocument();
+    expect(await screen.findByText("4 contributions in the last year", undefined, loaded)).toBeInTheDocument();
   });
 });

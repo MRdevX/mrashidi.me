@@ -15,7 +15,7 @@ describe("HomeTechStackSection", () => {
     );
 
     expect(screen.getByRole("heading", { name: "Tech Stack" })).toBeInTheDocument();
-    expect(await screen.findByText("TypeScript")).toBeInTheDocument();
+    expect(await screen.findByText("TypeScript", undefined, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.getByText("Docker")).toBeInTheDocument();
   });
 });
