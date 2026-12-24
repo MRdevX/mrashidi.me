@@ -3,7 +3,7 @@ packages:
   - "packages/*"
 
 catalog:
-  ai: ^7.1.15
+  ai: ^7.1.18
   typescript: 7.1.2
   vitest: ^5.1.2
   zod: ^4.6.7
@@ -14,9 +14,9 @@ overrides:
   fast-uri: ">=3.1.2"
   "@babel/plugin-transform-modules-systemjs": ">=7.29.4"
   postcss: ">=8.5.10"
-  # @vercel/og 0.11 auto-installs sharp 0.34 (libvips/libheif CVEs); 1.0.x ships without hb.wasm.
+  # Keep sharp on the patched 0.35 line (@vercel/og, next, wrangler).
   sharp: ">=0.35.4"
-  # GHSA-wx4j-mvgx-mqwp: @vercel/og 0.11 pins a satori with improper SVG escaping.
+  # Keep satori on a release that escapes SVG (GHSA-wx4j-mvgx-mqwp).
   satori: ">=0.33.5"
   "satori>fflate": "^0.7.5"
   zod: ">=4.6.6"
