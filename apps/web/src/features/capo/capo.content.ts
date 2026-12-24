@@ -16,6 +16,63 @@ export const CAPO_CHANGELOG_URL = `${CAPO_REPO_URL}/blob/main/CHANGELOG.md`;
 
 export const capoChangelog = [
   {
+    version: "v3.8.0",
+    date: "2026-12-23",
+    summary: "Epic tickets run quick checks when the PR runs the full gate.",
+    notes: [
+      "When the ticket loop lists required checks, each ticket runs lint, typecheck and the tests of the workspaces it changes.",
+      "The epic PR still runs the full gate on every push, and a red check is fixed before the next ticket starts.",
+      "Projects without required checks keep the full gate on every ticket.",
+    ],
+  },
+  {
+    version: "v3.7.0",
+    date: "2026-12-23",
+    summary: "An epic gets one draft PR that grows with each ticket.",
+    notes: [
+      "The first ticket opens the draft PR. Later tickets update a Progress table and add a comment with that ticket's changes.",
+      "Review comments are answered between tickets. You still merge the finished PR.",
+    ],
+  },
+  {
+    version: "v3.6.1",
+    date: "2026-12-23",
+    summary: "Reviews list correctness findings and handle force-pushed re-reviews.",
+    notes: [
+      "The findings table has a Correctness group for plain bugs.",
+      "A re-review after a force-push compares only the author's new work.",
+      "An earlier Blocker or Should fix that is still open stays in the verdict, with a link to its thread.",
+    ],
+  },
+  {
+    version: "v3.6.0",
+    date: "2026-12-23",
+    summary: "Ticket lessons, reproduce-first debugging, and slimmer self reviews.",
+    notes: [
+      "When a belief about the project proves wrong, build or debug proposes one test, lint rule, project rule or decision record.",
+      "debug starts from one check that fails on the reported symptom, and lists every place with the same mistake.",
+      "A review of your own branch no longer loads the steps meant for a teammate's PR.",
+    ],
+  },
+  {
+    version: "v3.5.1",
+    date: "2026-12-23",
+    summary: "verify no longer ships leftover merge-conflict text.",
+    notes: [
+      "The verify skill's release-health step appears once.",
+      "The structure lint fails on leftover conflict markers.",
+    ],
+  },
+  {
+    version: "v3.5.0",
+    date: "2026-12-23",
+    summary: "autopilot proves it can sign and push before it claims a ticket.",
+    notes: [
+      "The loop makes a throwaway signed commit and a dry-run push before any ticket is claimed.",
+      "If signing or pushing breaks mid-run, it waits and retries, and never commits unsigned.",
+    ],
+  },
+  {
     version: "v3.4.1",
     date: "2026-12-20",
     summary: "Fixes from the plugin directory's validator.",
@@ -153,7 +210,7 @@ export const capoRelease = {
   license: "MIT",
 } as const;
 
-export const capoCounts = { skills: 26, agents: 9, decisionRecords: 32 } as const;
+export const capoCounts = { skills: 26, agents: 9, decisionRecords: 36 } as const;
 
 export const capoStartSteps = [
   {
@@ -383,7 +440,7 @@ export const capoCommandGroups = [
       {
         command: "/capo:autopilot [epic]",
         description:
-          "A loop: works an epic or the ready queue unattended, sizing, refining or splitting each ticket, building it, then one PR at the end; add --decide to let it take meadow's safe recommendations",
+          "A loop: works an epic or the ready queue unattended. An epic gets one draft PR that grows with each ticket, and review comments on it are answered between tickets; add --decide to let it take meadow's safe recommendations",
       },
     ],
   },

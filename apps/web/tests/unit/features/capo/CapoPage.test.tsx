@@ -120,13 +120,14 @@ describe("CapoPage", () => {
       }
     }
     expect(screen.getByText(/^A loop:/)).toBeVisible();
+    expect(screen.getByText(/one draft PR that grows with each ticket/)).toBeVisible();
   });
 
-  it("shows the capo 3.4 release", () => {
+  it("shows the capo 3.8 release", () => {
     render(<CapoPage />);
-    expect(screen.getAllByText(/v3\.4\.1/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/v3\.8\.0/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/26 skills/)).toBeVisible();
-    expect(screen.getByText(/32 decision records/)).toBeVisible();
+    expect(screen.getByText(/36 decision records/)).toBeVisible();
   });
 
   it("names the same crew size in the roster intro as the hero count", () => {
@@ -143,7 +144,7 @@ describe("CapoPage", () => {
 
   it("puts the Capo version badge under the plugin label and keeps in-page CTAs", () => {
     render(<CapoPage />);
-    const badge = screen.getByRole("link", { name: /Capo v3\.4\.1 on GitHub/ });
+    const badge = screen.getByRole("link", { name: /Capo v3\.8\.0 on GitHub/ });
     expect(badge).toHaveAttribute("href", "https://github.com/MRdevX/capo");
     expect(badge.closest("div")).toHaveTextContent(/claude code plugin/i);
     expect(screen.getByRole("link", { name: "Start here" })).toHaveAttribute("href", "#start");
@@ -156,10 +157,15 @@ describe("CapoPage", () => {
     render(<CapoPage />);
     const changelog = screen.getByRole("heading", { level: 2, name: "What's new" }).closest("section") as HTMLElement;
 
-    expect(within(changelog).getByRole("heading", { level: 3, name: "v3.4.1" })).toBeVisible();
+    expect(within(changelog).getByRole("heading", { level: 3, name: "v3.8.0" })).toBeVisible();
     expect(within(changelog).getByText("Latest")).toBeVisible();
-    expect(within(changelog).getByText("Fixes from the plugin directory's validator.")).toBeVisible();
-    expect(within(changelog).getByText(/Cleared the credential and icon findings/)).toBeVisible();
+    expect(within(changelog).getByText("Epic tickets run quick checks when the PR runs the full gate.")).toBeVisible();
+    expect(within(changelog).getByText(/each ticket runs lint, typecheck and the tests/)).toBeVisible();
+
+    await user.click(within(changelog).getByRole("button", { name: "v3.7.0" }));
+    expect(within(changelog).getByRole("heading", { level: 3, name: "v3.7.0" })).toBeVisible();
+    expect(within(changelog).queryByText("Latest")).not.toBeInTheDocument();
+    expect(within(changelog).getByText("An epic gets one draft PR that grows with each ticket.")).toBeVisible();
 
     await user.click(within(changelog).getByRole("button", { name: "v2.0.0" }));
     expect(within(changelog).getByRole("heading", { level: 3, name: "v2.0.0" })).toBeVisible();
