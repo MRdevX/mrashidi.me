@@ -60,7 +60,7 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
 
-      - uses: MRdevX/workflows/actions/setup-terraform@8153b1117d79ca2c23fd039bd4dda640e76c4d26 # v0.1.1
+      - uses: MRdevX/workflows/actions/setup-terraform@12bcee99320ec3723081d3a09730d214f973694c # v0.2.0
 
       - uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6.3.2
         with:
@@ -101,7 +101,7 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
 
-      - uses: MRdevX/workflows/actions/setup-terraform@8153b1117d79ca2c23fd039bd4dda640e76c4d26 # v0.1.1
+      - uses: MRdevX/workflows/actions/setup-terraform@12bcee99320ec3723081d3a09730d214f973694c # v0.2.0
 
       - name: Init
         run: terraform -chdir=infra/live/${{ matrix.root }} init -lockfile=readonly -backend-config=../../backend.r2.hcl
@@ -190,7 +190,7 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
 
-      - uses: MRdevX/workflows/actions/setup-terraform@8153b1117d79ca2c23fd039bd4dda640e76c4d26 # v0.1.1
+      - uses: MRdevX/workflows/actions/setup-terraform@12bcee99320ec3723081d3a09730d214f973694c # v0.2.0
 
       - name: Init
         run: terraform -chdir=infra/live/${{ matrix.root }} init -lockfile=readonly -backend-config=../../backend.r2.hcl
