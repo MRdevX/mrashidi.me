@@ -14,6 +14,6 @@ permissions:
 jobs:
   version:
     name: Version
-    uses: MRdevX/workflows/.github/workflows/version.yml@8153b1117d79ca2c23fd039bd4dda640e76c4d26 # v0.1.1
+    uses: MRdevX/workflows/.github/workflows/version.yml@12bcee99320ec3723081d3a09730d214f973694c # v0.2.0
     permissions:
       contents: write

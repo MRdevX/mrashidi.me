@@ -37,7 +37,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Node and pnpm
-        uses: MRdevX/workflows/actions/setup-node@8153b1117d79ca2c23fd039bd4dda640e76c4d26 # v0.1.1
+        uses: MRdevX/workflows/actions/setup-node@12bcee99320ec3723081d3a09730d214f973694c # v0.2.0
         with:
           node-version-file: .node-version
 
