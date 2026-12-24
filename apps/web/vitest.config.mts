@@ -1,4 +1,5 @@
 import { defineConfig } from "vitest/config";
+import { coverage } from "../../scripts/lib/vitest-coverage.mjs";
 
 export default defineConfig({
   resolve: {
@@ -25,10 +26,6 @@ export default defineConfig({
       "dist/",
       "build/",
     ],
-    coverage: {
-      provider: "v8",
-      reporter: ["text", "json", "html"],
-      exclude: ["node_modules/", "tests/", "**/*.d.ts", "**/*.config.*", "**/coverage/**", ".next/", "dist/", "build/"],
-    },
+    coverage,
   },
 });

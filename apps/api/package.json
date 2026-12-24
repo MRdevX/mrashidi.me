@@ -13,7 +13,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --coverage.reportsDirectory=coverage/unit",
     "fixtures:update": "vitest run --update",
     "db:generate": "drizzle-kit generate",
     "db:migrate:local": "wrangler d1 migrations apply mrashidi-db --local",
@@ -39,6 +39,7 @@
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.11.3",
+    "@vitest/coverage-v8": "^5.1.2",
     "@cloudflare/workers-types": "^5.20261207.1",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",

@@ -73,3 +73,4 @@ this folder covers this site's choices, including how it adopts them
 | [DR-0017](0017-one-ci-check-and-weekly-security-scans.md) | Run one CI check on PRs and the security scans weekly | `accepted` | 2026-12-10 |
 | [DR-0018](0018-capo-skills-from-the-plugin.md) | Take capo's skills and agents from the plugin, vendor only the rules and hooks | `accepted` | 2026-12-12 |
 | [DR-0019](0019-publish-the-draft-release-to-ship.md) | Version with cocogitto on merge and ship the API and infra by publishing the draft release | `accepted` | 2026-12-16 |
+| [DR-0020](0020-cover-95-percent-of-lines-with-floors-that-only-go-up.md) | Cover 95% of lines, and let a floor per workspace only go up until then | `accepted` | 2026-12-24 |

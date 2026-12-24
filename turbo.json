@@ -1,7 +1,12 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
-  "globalDependencies": ["tsconfig.base.json", "pnpm-lock.yaml"],
+  "globalDependencies": [
+    "tsconfig.base.json",
+    "pnpm-lock.yaml",
+    "scripts/lib/vitest-coverage.mjs",
+    "scripts/coverage-scope.json"
+  ],
   "globalEnv": ["NODE_ENV", "ANALYZE", "SENTRY_AUTH_TOKEN", "SENTRY_ORG", "SENTRY_PROJECT"],
   "globalPassThroughEnv": ["GITHUB_ACTIONS", "GITHUB_STEP_SUMMARY", "GITHUB_TOKEN", "VERCEL", "VERCEL_ENV"],
   "tasks": {
@@ -26,7 +31,8 @@
     "test": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
-      "outputs": []
+      "env": ["MRASHIDI_COVERAGE"],
+      "outputs": ["coverage/unit/**"]
     },
     "dev": {
       "cache": false,

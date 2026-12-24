@@ -1,0 +1,28 @@
+{
+  "node": {
+    "@mrashidi/web": {
+      "include": ["src/**/*.{ts,tsx,js,jsx,mjs}", "scripts/**/*.{ts,tsx,js,jsx,mjs}"],
+      "leftOut": {
+        "**/*.test.{ts,tsx}": "tests",
+        "**/*.d.ts": "types only",
+        "**/node_modules/**": "dependencies"
+      }
+    },
+    "@mrashidi/api": {
+      "include": ["src/**/*.{ts,tsx}", "scripts/**/*.ts"],
+      "leftOut": {
+        "**/*.test.ts": "tests",
+        "**/*.d.ts": "types only",
+        "**/node_modules/**": "dependencies"
+      }
+    },
+    "@mrashidi/types": {
+      "include": ["src/**/*.ts", "fixtures/index.ts"],
+      "leftOut": {
+        "**/*.test.ts": "tests",
+        "**/*.d.ts": "types only",
+        "**/node_modules/**": "dependencies"
+      }
+    }
+  }
+}
