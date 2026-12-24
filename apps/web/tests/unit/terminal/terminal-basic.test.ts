@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   formatTimestamp,
+  generateCommandKey,
   isValidCommand,
   normalizeCommand,
+  parseAskCommand,
   resolveQuestion,
 } from "@/features/home/terminal/commandInput";
 import { invalidCommands, validCommands } from "./fixtures";
@@ -64,6 +66,20 @@ describe("Terminal Utils", () => {
       expect(resolveQuestion("skils")).toBeNull();
       expect(resolveQuestion("ask")).toBeNull();
       expect(resolveQuestion("   ")).toBeNull();
+    });
+  });
+
+  describe("parseAskCommand", () => {
+    it("reads the question after ask and ignores other input", () => {
+      expect(parseAskCommand("ask  hello there ")).toBe("hello there");
+      expect(parseAskCommand("help")).toBeNull();
+    });
+  });
+
+  describe("generateCommandKey", () => {
+    it("combines the timestamp, input and index", () => {
+      const timestamp = new Date("2026-01-15T14:30:45Z");
+      expect(generateCommandKey({ timestamp, input: "help" }, 2)).toBe(`${timestamp.getTime()}-help-2`);
     });
   });
 });

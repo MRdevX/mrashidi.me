@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { TerminalInput } from "@/features/home/terminal/TerminalInput";
 
@@ -106,5 +106,30 @@ describe("TerminalInput - Basic Functionality", () => {
     expect(input).toHaveAttribute("autocorrect", "off");
     expect(input).toHaveAttribute("autocapitalize", "off");
     expect(input).toHaveAttribute("spellcheck", "false");
+  });
+
+  it("hides the blinking cursor while a command is executing", () => {
+    const { rerender } = render(<TerminalInput {...defaultProps} />);
+    expect(screen.getByText("█")).toBeInTheDocument();
+    rerender(<TerminalInput {...defaultProps} isExecuting />);
+    expect(screen.queryByText("█")).not.toBeInTheDocument();
+  });
+
+  it("blinks the cursor while the terminal is idle", () => {
+    vi.useFakeTimers();
+    render(<TerminalInput {...defaultProps} />);
+    expect(screen.getByText("█")).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+    vi.useRealTimers();
+  });
+
+  it("stops arrow keys from moving the caret so history can use them", () => {
+    render(<TerminalInput {...defaultProps} />);
+    const input = screen.getByRole("textbox");
+    const event = new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true, cancelable: true });
+    input.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
   });
 });

@@ -4,6 +4,7 @@ import {
   type ContributionDay,
   computeDynamicLevels,
   formatContributionCount,
+  formatContributionDate,
 } from "@/features/home/contributionCalendar";
 
 const day = (date: string, count: number): ContributionDay => ({ date, count, level: 0 });
@@ -29,12 +30,23 @@ describe("buildCalendar", () => {
     expect(monthLabels.map((m) => m.label)).toEqual(["Sep", "Oct"]);
   });
 
+  it("skips a padded week that has no real day when labelling months", () => {
+    const { weeks, monthLabels } = buildCalendar([day("2026-10-14", 1)]);
+    expect(weeks[0]?.every((entry) => entry === null || entry.date === "2026-10-14")).toBe(true);
+    expect(monthLabels).toEqual([{ weekIndex: 0, label: "Oct" }]);
+  });
+
   it("returns nothing for no days", () => {
     expect(buildCalendar([])).toEqual({ weeks: [], monthLabels: [] });
   });
 });
 
 describe("computeDynamicLevels", () => {
+  it("leaves every day unchanged when nobody contributed", () => {
+    const days = consecutiveDays("2026-01-05", [0, 0, 0]);
+    expect(computeDynamicLevels(days)).toEqual(days);
+  });
+
   it("keeps empty days at level 0 and gives the busiest day the top level", () => {
     const counts = [0, ...Array.from({ length: 20 }, (_, i) => i + 1), 100];
     const days = consecutiveDays("2026-01-05", counts);
@@ -50,5 +62,11 @@ describe("formatContributionCount", () => {
     expect(formatContributionCount(0)).toBe("No contributions");
     expect(formatContributionCount(1)).toBe("1 contribution");
     expect(formatContributionCount(3)).toBe("3 contributions");
+  });
+});
+
+describe("formatContributionDate", () => {
+  it("formats a calendar day in US English", () => {
+    expect(formatContributionDate("2026-01-06")).toBe("Jan 6, 2026");
   });
 });
