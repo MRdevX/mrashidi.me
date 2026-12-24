@@ -6,8 +6,9 @@ description: >-
   reason, or needs a human for each group, proves a dependency bump is safe, and drafts fix
   branches and draft PRs only after a go. Never dismisses an alert and never prints a secret. Use
   when asked about security alerts, vulnerabilities, CVEs, Dependabot or code-scanning findings,
-  a leaked-secret alert, or whether a security bump is safe to merge. Errors users hit in
-  production are `/errors`; a red build is `/ci`.
+  a leaked-secret alert, or whether a security bump is safe to merge. Routine upgrades and a
+  whole maintenance pass are `/maintain`; errors users hit in production are `/errors`; a red
+  build is `/ci`.
 argument-hint: "[owner/repo ...] [fix]"
 ---
 
@@ -55,24 +56,24 @@ not a reason for a second branch.
 | Is a code-scanning alert real? | read the flagged path against the base branch: attacker, input, missing control | real: fix; a false positive: propose dismiss with the line that guards it |
 | Is it a secret? | type, file, age only | always needs a human, step 5 |
 
-## 4. Prove a bump is safe
+## 4. Fix after a go
 
-| Proof | How |
-| --- | --- |
-| The version range | the changelog or release notes from the current to the patched version, breaking changes named, each with its link |
-| The lockfile diff | limited to the bumped package and what it pulls; any other change is explained or reverted |
-| The project's **Gate** | run it; a major bump also needs the tests that use the package |
-| The alert closes | the patched version is at or above the advisory's fixed version for every alert in the group |
-
-After a go: one branch and one draft PR per group, named by the project's conventions, body from
-`/pr`, the alerts it closes listed by number. No merge, no auto-merge.
+One `bobby` (maintainer) per group, in its own worktree, one at a time per repo, briefed with the
+group, the alerts it closes and the project's **Gate**. It makes the smallest bump or fix and
+returns the proofs of [`maintenance.md`](../../shared/references/maintenance.md): the version
+range read, the lockfile diff, the gate, the scan, and the fixed version against each alert. A
+return without its `Outcome:` line is incomplete, never fixed. Start `furio` (security) on each
+fixed diff. Then one draft PR per group, named by the project's conventions, body from `/pr`, the
+alerts it closes listed by number. No merge, no auto-merge.
 
 ## 5. Secret-scanning alerts
 
 Report the secret type, the file and line, the alert's age and its link. Never print the secret or
 any part of it, never test whether it still works, never resolve the alert. Tell the user: a
 leaked secret is rotated by its owner, removing it from the code or the history does not make it
-safe, and the project's incident process applies.
+safe, and the project's incident process applies. Taking the value out of the working tree is a
+`secret` group for `bobby`, by the "Secrets" rules of
+[`maintenance.md`](../../shared/references/maintenance.md), and it comes after the rotation.
 
 ## Report
 
