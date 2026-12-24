@@ -1,0 +1,33 @@
+export const LOOP_PARK_MARKER = 'Parked by the ticket loop';
+export const TRACKER_EXIT = { ok: 0, error: 1, noAuth: 3 };
+export const MAX_BUFFER = 64 * 1024 * 1024;
+
+export function out(payload, code) {
+  console.log(JSON.stringify(payload, null, 2));
+  if (code !== undefined) process.exit(code);
+}
+
+export function fail(message, code = 1) {
+  out({ ok: false, error: message }, code);
+}
+
+export function failWith(error) {
+  fail(String(error?.stderr ?? '').trim() || error?.message || String(error));
+}
+
+export function parseArgs(argv) {
+  const positional = [];
+  const flags = {};
+  for (let i = 0; i < argv.length; i++) {
+    if (!argv[i].startsWith('--')) {
+      positional.push(argv[i]);
+      continue;
+    }
+    const name = argv[i].slice(2);
+    const value = argv[i + 1];
+    if (value === undefined || value.startsWith('--')) fail(`--${name} needs a value`);
+    flags[name] = [...(flags[name] ?? []), value];
+    i++;
+  }
+  return { positional, one: (name) => flags[name]?.at(-1), many: (name) => flags[name] ?? [] };
+}
