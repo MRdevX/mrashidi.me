@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
 - - -
+## [v0.9.2](https://github.com/MRdevX/mrashidi.me/compare/07ac037918226bd22e70586aab5aead02316c862..v0.9.2) - 2026-12-25
+#### Refactoring
+- (**web**) drop unused client directives (#307) - ([07ac037](https://github.com/MRdevX/mrashidi.me/commit/07ac037918226bd22e70586aab5aead02316c862)) - Mahdi Rashidi, Cursor Agent
+
+- - -
+
 ## [v0.9.1](https://github.com/MRdevX/mrashidi.me/compare/e1ed9f717ac158fa90eb1182de696d0e6b3b3252..v0.9.1) - 2026-12-24
 
 - - -
