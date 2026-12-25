@@ -1,5 +1,3 @@
-"use client";
-
 import type { ReactNode } from "react";
 import { SurfaceCard } from "@/components/ui";
 import { getThemeConfig } from "@/config/theme.config";
