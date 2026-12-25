@@ -1,3 +1,5 @@
+import counts from "./capo.counts.json";
+
 export const CAPO_SITE_URL = "https://capo.mrashidi.me";
 export const CAPO_REPO_URL = "https://github.com/MRdevX/capo";
 export const CAPO_DECISIONS_URL = `${CAPO_REPO_URL}/tree/main/docs/decisions`;
@@ -265,7 +267,7 @@ export const capoRelease = {
   license: "MIT",
 } as const;
 
-export const capoCounts = { skills: 27, agents: 10, decisionRecords: 44 } as const;
+export const capoCounts = counts;
 
 export const capoStartSteps = [
   {

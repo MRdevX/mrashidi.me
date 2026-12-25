@@ -12,6 +12,7 @@ jobs:
   capo:
     uses: MRdevX/workflows/.github/workflows/capo-sync.yml@0bffb3692a50fbb15f54722395c1167cc4180214 # v0.4.0
     with:
+      command: node scripts/house-rules.mjs sync && node scripts/sync-capo-counts.mjs
       app-client-id: ${{ vars.CAPO_SYNC_APP_CLIENT_ID }}
     secrets:
       app-private-key: ${{ secrets.CAPO_SYNC_APP_PRIVATE_KEY }}

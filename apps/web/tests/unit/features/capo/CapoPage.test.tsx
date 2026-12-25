@@ -128,8 +128,8 @@ describe("CapoPage", () => {
   it("shows the capo 3.12 release", () => {
     render(<CapoPage />);
     expect(screen.getAllByText(/v3\.12\.0/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/27 skills/)).toBeVisible();
-    expect(screen.getByText(/44 decision records/)).toBeVisible();
+    expect(screen.getByText(new RegExp(`${capoCounts.skills} skills`))).toBeVisible();
+    expect(screen.getByText(new RegExp(`${capoCounts.decisionRecords} decision records`))).toBeVisible();
   });
 
   it("names the same crew size in the roster intro as the hero count", () => {
