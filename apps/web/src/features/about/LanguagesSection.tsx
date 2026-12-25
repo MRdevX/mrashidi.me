@@ -4,13 +4,13 @@ import { motion } from "framer-motion";
 import { getThemeConfig } from "@/config/theme.config";
 import { slideInVariants } from "@/lib/animations";
 import { useContent } from "@/lib/content";
-import { useAboutCardSurface } from "./AboutCardSurface";
+import { aboutCardSurfaceClass } from "./AboutCardSurface";
 import { AboutSection } from "./AboutSection";
 
 export function LanguagesSection() {
   const { getTextColor, getBackgroundColor } = getThemeConfig();
   const { about } = useContent();
-  const cardSurface = useAboutCardSurface();
+  const cardSurface = aboutCardSurfaceClass();
 
   return (
     <AboutSection delay={0.8} iconName="Languages" title="Languages">
