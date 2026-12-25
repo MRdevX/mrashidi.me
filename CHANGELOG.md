@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
 - - -
+## [v0.9.3](https://github.com/MRdevX/mrashidi.me/compare/5a3871502c96d80978552c9436f46844c2aa4165..v0.9.3) - 2026-12-25
+#### Continuous Integration
+- (**version**) push the version commit as the capo app (#308) - ([5a38715](https://github.com/MRdevX/mrashidi.me/commit/5a3871502c96d80978552c9436f46844c2aa4165)) - Mahdi Rashidi
+
+- - -
+
 ## [v0.9.2](https://github.com/MRdevX/mrashidi.me/compare/07ac037918226bd22e70586aab5aead02316c862..v0.9.2) - 2026-12-25
 #### Refactoring
 - (**web**) drop unused client directives (#307) - ([07ac037](https://github.com/MRdevX/mrashidi.me/commit/07ac037918226bd22e70586aab5aead02316c862)) - Mahdi Rashidi, Cursor Agent
