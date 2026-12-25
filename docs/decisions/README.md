@@ -75,3 +75,4 @@ this folder covers this site's choices, including how it adopts them
 | [DR-0019](0019-publish-the-draft-release-to-ship.md) | Version with cocogitto on merge and ship the API and infra by publishing the draft release | `accepted` | 2026-12-16 |
 | [DR-0020](0020-cover-95-percent-of-lines-with-floors-that-only-go-up.md) | Cover 95% of lines, and let a floor per workspace only go up until then | `accepted` | 2026-12-24 |
 | [DR-0021](0021-vendor-capo-for-every-agent-tool.md) | Vendor capo's skills and agents again, so Cursor and cloud agents get them | `accepted` | 2026-12-24 |
+| [DR-0022](0022-publish-content-when-the-data-repo-merges.md) | Publish content from a workflow in the data repo when its main branch changes | `accepted` | 2026-12-25 |

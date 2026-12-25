@@ -72,11 +72,30 @@ on this repo with Secrets, Variables, Environments and Administration write, sto
    `d1_database_id` output into `apps/api/wrangler.toml`.
 6. From `apps/api`: `pnpm db:migrate:remote`, `pnpm exec wrangler deploy`, `wrangler secret put CONTENT_API_TOKEN`, `wrangler secret put CONTENT_API_READ_TOKEN`, `wrangler secret put GH_API_TOKEN`, `wrangler secret put RESEND_API_TOKEN`.
 7. `pnpm infra:apply:production` attaches `api.mrashidi.me`.
-8. `pnpm --filter @mrashidi/api db:seed --source ../mrashidi-data --remote` loads the real content. With
-   `REVALIDATE_URL=https://www.mrashidi.me/api/revalidate` and `REVALIDATE_SECRET` set, it also refreshes the
-   site's content cache; otherwise pages pick up changes within an hour.
+8. `pnpm --filter @mrashidi/api db:seed --source ../mrashidi-data --remote` loads the real content the
+   first time. With `REVALIDATE_URL=https://www.mrashidi.me/api/revalidate` and `REVALIDATE_SECRET` set, it
+   also refreshes the site's content cache; otherwise pages pick up changes within an hour.
+9. Set the [content publishing](#content-publishing) secrets in `mrashidi-data`.
 
-After that, publishing a release applies Terraform and deploys the API through `release.yml`.
+After that, publishing a release applies Terraform and deploys the API through `release.yml`, and a
+merge in `mrashidi-data` publishes content.
+
+## Content publishing
+
+A push to `main` in the private `mrashidi-data` repo runs its `publish.yml`: it checks out this repo
+at the latest published release, seeds a local D1 to validate the content, then seeds production D1
+and calls the revalidate route. A pull request there runs the validation only
+([DR-0022](decisions/0022-publish-content-when-the-data-repo-merges.md)).
+
+`mrashidi-data` needs these, set once from the vault:
+
+```bash
+op read "op://<vault>/mrashidi content CLOUDFLARE_API_TOKEN/credential" | gh secret set CLOUDFLARE_API_TOKEN --repo MRdevX/mrashidi-data
+op read "op://<vault>/mrashidi.me REVALIDATE_SECRET/password" | gh secret set REVALIDATE_SECRET --repo MRdevX/mrashidi-data
+gh variable set CLOUDFLARE_ACCOUNT_ID --repo MRdevX/mrashidi-data --body 7a13fd636e452aa1f621cc114645e586
+```
+
+The Cloudflare token is "mrashidi content": Account · D1 edit, nothing else.
 
 ## Bot Fight Mode
 
@@ -100,5 +119,5 @@ the bucket has `prevent_destroy`, so a plan from empty state cannot delete it.
 ## Rollback
 
 - Worker: `pnpm --filter @mrashidi/api exec wrangler rollback`.
-- Content: re-run the seed from an earlier commit of `mrashidi-data`.
+- Content: revert the commit in `mrashidi-data`; the merge republishes.
 - D1 schema: migrations are append-only; ship a new migration that reverses the change.
