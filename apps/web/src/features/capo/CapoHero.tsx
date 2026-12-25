@@ -1,5 +1,3 @@
-"use client";
-
 import { CyberpunkButton } from "@/components/ui";
 import { CapoGithubBadge } from "./CapoGithubBadge";
 import { CapoIcon } from "./CapoIcon";
