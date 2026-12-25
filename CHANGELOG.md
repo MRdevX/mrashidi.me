@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file. See [CONTRIBUTING.md](CONTRIBUTING.md) for commit guidelines.
 
 - - -
+## [v0.9.4](https://github.com/MRdevX/mrashidi.me/compare/46964a4e9c325470b4cf75e990c588bf7f6e3b1d..v0.9.4) - 2026-12-25
+#### Bug Fixes
+- (**deps**) patch vulnerable domutils, semver, terser and minimatch (#309) - ([46964a4](https://github.com/MRdevX/mrashidi.me/commit/46964a4e9c325470b4cf75e990c588bf7f6e3b1d)) - Mahdi Rashidi
+
+- - -
+
 ## [v0.9.3](https://github.com/MRdevX/mrashidi.me/compare/5a3871502c96d80978552c9436f46844c2aa4165..v0.9.3) - 2026-12-25
 #### Continuous Integration
 - (**version**) push the version commit as the capo app (#308) - ([5a38715](https://github.com/MRdevX/mrashidi.me/commit/5a3871502c96d80978552c9436f46844c2aa4165)) - Mahdi Rashidi
