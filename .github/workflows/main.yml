@@ -14,6 +14,12 @@ permissions:
 jobs:
   version:
     name: Version
-    uses: MRdevX/workflows/.github/workflows/version.yml@12bcee99320ec3723081d3a09730d214f973694c # v0.2.0
+    uses: MRdevX/workflows/.github/workflows/version.yml@f5d27773e72a31464d7ecfdccb84bb12023fece0 # v0.5.0
     permissions:
       contents: write
+    # The App pushes the version commit: it is the one actor that may bypass main's required
+    # check, which the job token cannot be.
+    with:
+      app-client-id: ${{ vars.CAPO_SYNC_APP_CLIENT_ID }}
+    secrets:
+      app-private-key: ${{ secrets.CAPO_SYNC_APP_PRIVATE_KEY }}
