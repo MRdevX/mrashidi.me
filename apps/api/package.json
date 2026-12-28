@@ -30,11 +30,11 @@
     "agents": "^0.38.1",
     "ai": "catalog:",
     "drizzle-orm": "^0.45.4",
-    "fast-xml-parser": "^5.12.1",
-    "hono": "^5.0.5",
+    "fast-xml-parser": "^5.12.2",
+    "hono": "^5.0.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-email": "^6.11.22",
+    "react-email": "^6.11.23",
     "zod": "catalog:"
   },
   "devDependencies": {
