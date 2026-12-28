@@ -77,6 +77,16 @@ copy into `.agents/` with `house-rules sync`; edit the source repo, never the co
   re-derive. Not for routine features, fixes, copy, or dependency bumps.
 - Records are immutable once accepted. Current behaviour is described in `docs/`, which is
   rewritten in place.
+- The size of a change sets the spec it needs. The guarantee parts apply only when the project's
+  **Guarantees** fact is set ([`guarantees.md`](shared/references/guarantees.md)).
+
+  | Change | Spec |
+  | ------ | ---- |
+  | Styling, copy, dependencies, infrastructure | none beyond the pull request |
+  | Behaviour fix | the guarantee it restores, and a test that failed before |
+  | Feature | a ticket with Acceptance, and the guarantees it changes |
+  | Epic or new domain | a decision record first, then tickets |
+
 - Skill: `decide`.
 
 ## 6. Leave it better: boy-scout refactoring
@@ -156,6 +166,7 @@ use:
 | Worktrees | command that creates and removes a worktree, or `git worktree` |
 | Review evals | folder with reference reviews and `SCORES.md` for `/review eval`, or none |
 | Code structure | naming guide and the check that enforces it, e.g. `docs/agent/code-structure.md`, `pnpm check:structure`, or none |
+| Guarantees | the guides that carry guarantee tables, e.g. `docs/guides/*.md`, or none |
 | Security | the project's known edges: how entry points are guarded, which helpers mask data, where secrets come from, a threat model or security standard to read |
 | Security scan | semgrep rule files for `sec-scan.sh`, e.g. `.semgrep/`, or none |
 | Data protection | who signs off a new collection, storage or sharing of data about people, and how to ask |
@@ -200,6 +211,10 @@ detail that is true for one owner only is a Project fact, never skill text
 - A public repository never runs a job on a self-hosted runner: a fork's pull request could run
   code on it. Private repositories run CI on the workstation first
   ([HR-0043](https://github.com/MRdevX/capo/blob/main/docs/decisions/0043-workstation-runners-first.md)).
+- A pull request a bot opens gets a check before it merges, and that check never runs with a
+  person's access: a hosted runner, or a container thrown away after the job. Auto-merge is only
+  for a branch that requires the check
+  ([HR-0045](https://github.com/MRdevX/capo/blob/main/docs/decisions/0045-update-automation-in-three-tiers.md)).
 - A change that collects, stores or shares data about people in a new way is flagged to the
   person in the **Data protection** fact before it goes live.
 - The scan and the review pass: [`security.md`](shared/references/security.md), agent `furio`

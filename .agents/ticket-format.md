@@ -24,6 +24,11 @@ record or the sibling implementation that motivates it.
 Which apps and slices change, the files or modules by name, what stays untouched, and what to
 mirror ("endpoints exactly as iOS `ReplanModel` uses them; read it, do not invent").
 
+Optional, and only in a project whose Guarantees fact is set (ids as in
+shared/references/guarantees.md); `Guarantees: none` is the other form:
+
+Guarantees: adds <id>, changes <id>, removes <id>
+
 ## Acceptance
 
 - One bullet per guarantee, each judgeable by a command or a deterministic check.
@@ -64,6 +69,8 @@ refinement, not to an implementer.
 10. `References` names the thing to mirror when one exists (the other platform's model, the
     shared type, the API path), so the implementer copies rather than invents.
 
+A ticket without the `Guarantees:` line is still ready.
+
 ## Epics
 
 An epic is a parent issue, never claimable. Its first line is **Deliberately not
@@ -100,7 +107,7 @@ never removes one a person made.
 ## Loop comment markers
 
 The loop writes only what a person needs to continue the ticket, five lines at most, apart from
-the comparison a `Parked` comment carries. The first
+the comparison or the spec findings a `Parked` comment carries. The first
 words are fixed, so a later pass can tell a loop park from a person's block. The reasoning
 behind a refinement lives in the description itself; the tracker keeps its history.
 
@@ -110,7 +117,7 @@ behind a refinement lives in the description itself; the tracker keeps its histo
 | `Shipped by the ticket loop` | Workspace mode: `Shipped by the ticket loop: <PR> (merged \| open, merge exit <n>). Gate: <gate line>.` plus `Follow-ups:` as above |
 | `Epic PR opened by the ticket loop` | On the epic, when its first ticket lands: `Epic PR opened by the ticket loop: <PR>. It is a draft and grows with each ticket. Review comments on it are answered between tickets.` |
 | `Epic PR finished by the ticket loop` | On the epic, after a green Finish: `Epic PR finished by the ticket loop: <PR>. Merged: <id>, <id>. Parked: <id>.` |
-| `Parked by the ticket loop` | `Parked by the ticket loop: <one-line reason>.`, then numbered one-line questions, then `Reply and set Todo to continue.` A researched question is followed by its comparison: the options table, `Recommended:`, `Against it:`, `Reversible:` and the source links; the last line is then `Reply with the option, or "as recommended", and set Todo to continue.` |
+| `Parked by the ticket loop` | `Parked by the ticket loop: <one-line reason>.`, then numbered one-line questions, then `Reply and set Todo to continue.` After a spec check the comment starts `Parked by the ticket loop: spec check,`, which tells a later pass it is not a question park; the reason follows (`2 findings open`, or `the check did not finish`), and the numbered lines are the findings still open, one each, in place of questions. A researched question is followed by its comparison: the options table, `Recommended:`, `Against it:`, `Reversible:` and the source links; the last line is then `Reply with the option, or "as recommended", and set Todo to continue.` |
 | `Decided by the ticket loop` | Only in a run with `--decide`. `Decided by the ticket loop:`, then one line per question: `<question> → <choice>, because <reason> (<link>). Undo: <what it costs>.` |
 | `Refined by the ticket loop` | `Refined by the ticket loop: description updated.` plus `Un-parked to Todo.` when it was parked |
 | `Split by the ticket loop` | `Split by the ticket loop into <id>, <id>. This ticket now covers <last piece>.` |

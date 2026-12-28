@@ -24,6 +24,14 @@ classifier denies once. No ticket-loop.json: stop and say the project is not set
 1. Packet: `issue <id>` (relations, latest comment if it is a loop marker, and a person's
    reply to a `Parked` comment), the epic's
    description (cache per epic), sibling ids and titles.
+   A ticket still `blocked` whose latest comment starts with
+   `Parked by the ticket loop: spec check,` has no answer: any later comment is a reply, and a
+   person setting Todo also ends the park. Then, by who is running this:
+   - **`autopilot`, with or without `--decide`:** change nothing, write no comment, return
+     `parked`. Findings are not researched.
+   - **A person, in a session,** for one ticket or an epic: show the findings and ask. What they
+     say goes to `artie` as `answers`; a ticket they leave open stays as it is, with no second
+     comment.
 2. Dispatch `artie` with the packet and any triage result. It returns
    `{decidable, patch, relations_to_add, split, questions, decisions}`.
 3. `split` non-empty: go to section 2.

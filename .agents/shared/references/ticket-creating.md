@@ -93,5 +93,7 @@ history to restore from, and show the new body before the edit.
   the control case whenever success and failure return the same thing, or the steps prove nothing.
 - **Acceptance criteria** are the spec the fix is judged against. Include the constraint that makes
   the fix non-trivial, not only the happy path, so a later "simplification" cannot undo it.
+- **Guarantees** ([`guarantees.md`](guarantees.md)): in a project whose Guarantees fact is set, Scope
+  may carry one line, `Guarantees: adds <id>, changes <id>, removes <id>` or `Guarantees: none`.
 - Tone and wording: [`writing.md`](writing.md). Library internals go in Dev
   notes, never the story or criteria.
