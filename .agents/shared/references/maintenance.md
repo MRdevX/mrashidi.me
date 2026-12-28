@@ -44,6 +44,7 @@ One group is one change: one branch, one commit series, one draft PR.
 | `automation` | the Dependabot or Renovate config | one |
 
 - **Group by the fix, not by the alert.** One bump of a direct dependency often closes several advisories on packages it pulls in (`pnpm why`, `npm why`, `yarn why`, `pip show`, `go mod why`). An override or resolution is the fix only when no release of the direct dependency takes the patched version, and its PR says when it can go.
+- **A transitive advisory** is fixed by the first of these that works: an in-range update of that one package in the lockfile, leaving every manifest range alone; a bump of the direct dependency to the smallest release that brings the patched version; an override scoped to the one parent (`"<parent>>package"`), with a comment naming the advisory and when it can go. A package manager's own fixer (`pnpm audit --fix`, `npm audit fix`) is a lead, not the change: read its diff and revert every manifest edit, unrelated bump and release-age exclusion an advisory does not need. An override that crosses a major of the package is proven like a `major`.
 - **Check open PRs first** (`gh pr list --search "<package>"`). A bot PR that already does the bump is the fix to review, not a reason for a second branch.
 - **Order:** `secret`, `security`, `code`, `routine`, `pin`, `major`, `automation`.
 - **One group at a time per repository.** Gates share ports, databases and devices. Repositories run side by side.
@@ -84,8 +85,11 @@ Read these and propose; each change is the user's click or its own `automation` 
 | Check | How | Propose when |
 | --- | --- | --- |
 | Update automation covers every ecosystem in the repo | `.github/dependabot.yml`, `renovate.json`, against the manifests found | an ecosystem or folder is missing |
+| Update automation follows the shared conventions | the same file against [`dependabot.yml`](https://github.com/MRdevX/capo/blob/main/project/templates/dependabot.yml): cooldown, grouping, pull request limit, no rebase on every merge | one differs with no comment saying why |
+| A bot's pull request gets a check before it merges | the last five merged bot pull requests: `gh pr list --state merged --author app/dependabot --limit 5 --json number,statusCheckRollup` | every check is skipped or absent, or it merged before the checks finished |
+| A bot's pull request never runs with a person's access | the workflows a `pull_request` starts, and where each job runs | one runs on a self-hosted runner that is not a container thrown away after the job |
 | Secret scanning and push protection | `gh api repos/<owner>/<repo> --jq .security_and_analysis` | either is off |
-| Dependency alerts | `gh api repos/<owner>/<repo>/vulnerability-alerts` (204 on, 404 off) | off |
+| Dependency alerts | `gh api repos/<owner>/<repo>/vulnerability-alerts` (204 on, 404 off) | off. Off is reported as "alerts off", never as "no alerts" |
 | The default branch refuses force pushes and needs a PR | `gh api repos/<owner>/<repo>/rulesets` | no rule does |
 | Workflows name their `permissions:` | the zizmor lines of the scan | a workflow runs with the default token scope |
 

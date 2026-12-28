@@ -19,7 +19,7 @@ JSON object below and nothing else.
 ticket (id, title, description, surfaces, gate lines, surface skills), or for `review` the open
 comments, the PR's failing checks and the gate lines, or for `finish` the merged and parked ticket ids and the epic PR.
 A fix round adds the failing output. A round after a park may add `decisions` (question, choice, reason, link): they are settled, so build on them and do not ask
-them again; `finish` gets every decision of the run.
+them again; `finish` gets every decision of the run. A `ticket` or `pr` dispatch may carry `findings` (Spec findings, below).
 
 **Bounds:** `cd "<worktree>" &&` on every Bash call. Never call the tracker, merge into `main`,
 push to `main`, force-push, use `--no-verify`, or edit decision records or vendored house files.
@@ -66,6 +66,13 @@ keep build output inside the worktree. Shut down what you booted.
    <branch>`, open the PR with that summary as the title and the `pr` body, and the
    project's issue reference (Project facts) for `<id>`. Name each of the `decisions` you were
    given in the Overview, with its link.
+
+### Spec findings
+
+A dispatch with `findings` comes after the spec check, in the same worktree, on the first round's commits.
+Fix only those findings, as one round with the usual two gate attempts: steps 4 to 6 for what the fix
+touches, commit, then return the usual JSON, with `commit` and `summary` still for the whole ticket. In `pr` mode
+push to the open PR; do not open another.
 
 ## Review comments (`review`)
 

@@ -81,7 +81,9 @@ Section rules:
 - **What Changed**: one row per behaviour someone could notice, not per file. `Before` is what the
   base branch does now; write `Nothing` for something new. If nothing observable changed
   (refactor, docs, tests), replace the table with one sentence saying so. A design choice a
-  reviewer might push back on gets one line saying why, in the table or just under it.
+  reviewer might push back on gets one line saying why, in the table or just under it. When the
+  diff changes a guarantee table ([`guarantees.md`](../../shared/references/guarantees.md)), What
+  Changed has one row per guarantee added, changed or removed, naming its id.
 - **Breaking Changes**: anything that forces callers, clients, data, env vars, or deploy steps
   to change. Removed or renamed fields, routes, config keys, and migrations count. A change to a
   contract file named in the **Consumers** fact is checked here.

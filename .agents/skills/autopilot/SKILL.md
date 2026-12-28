@@ -15,7 +15,8 @@ effort: medium
 You orchestrate: tracker, rank, worktrees, dispatch, merge, report. Subagents write the code and
 judge, returning JSON only: `hesh` (Haiku), `artie` (Opus),
 `christopher` (Sonnet, or Opus when triage says so). `meadow` (Opus) researches a question
-before it parks a ticket and returns a text block.
+before it parks a ticket, `melfi` (Sonnet) checks a finished one against its Acceptance; both
+return a text block.
 
 Read first, in the repo root: `.agents/ticket-format.md` (the ticket standard, states, comment
 markers), `docs/agent/ticket-loop.md` (this project's surfaces, gate lines, skills, size line,
@@ -131,24 +132,27 @@ exist.
    - Tickets have landed but `state` is null: `publish`.
    - PR open: `feedback`. When `open` is not empty, dispatch the implementer with `mode: review`,
      the epic worktree, those comments and the gate lines. Then `epic push`, then `reply` with its
-     `replies`, in that order, so the commit links work. File its `debt` as in step 10.
+     `replies`, in that order, so the commit links work. File its `debt` as in step 11.
    - `checks.state` is `red`: hand its `failing` to the same `mode: review` dispatch, or to one of
      its own when no comment is open, then `epic push`. Never wait for `pending`. Red again after
-     that, with no `green` seen between: claim nothing more and go to Finish.
+     that, with no `green` seen between: claim nothing more. Run steps 1 to 3 (again after a
+     release), then go to Finish instead of step 4.
 1. **Load.** The epic's order line once (`issue <epic>`), then the rank input. Epic mode adds
    `"epicBranch": "<branch>"` to it. MCP path: build `{mode, me, order, epicBranch, issues:
    [{id, title, status, labels, priority, assignee, hasChildren, blockedBy, branch, startedAt,
    lastCommentByLoop}]}`; `lastCommentByLoop` is whether a `blocked` issue's latest comment
    starts with `Parked by the ticket loop`.
 2. **Rank.** Pipe it to `node $LOOP/agent-loop.mjs rank`: `claimable`, `waiting`, `stale`,
-   `merged`. Hand back each `merged` (step 10). Exit 2: nothing claimable, go to Finish.
-3. **Release** each `stale` claim: `todo`, assignee none, `Released` comment. Re-rank.
-4. **Triage** the first claimable with its description, labels, mode, parked flag and host
-   tools. `host_can_run` false: skip it this run and report the missing tool.
+   `merged`. Hand back each `merged` (step 11). With no `stale` claim left, nothing is claimable
+   on `rank` exit 2 or once every claimable ticket is skipped (steps 4 and 5): go to Finish.
+3. **Release** each `stale` claim, also on exit 2: `todo`, assignee none, `Released` comment.
+   Released any: back to 1.
+4. **Triage** the first claimable not skipped, with its description, labels, mode, parked flag
+   and host tools. `host_can_run` false: skip it for the run and report the missing tool.
 5. **Refine or split** when `ready` is false, `too_big`, or a loop park: run `refine`
    (`too_big` goes to its split), as `autopilot`, with `--decide` when you have it; it never
-   asks the user. `refined`: triage
-   again. `split`: back to 1. `parked`: next claimable.
+   asks the user. `refined`: triage again. `split`: back to 1. `parked`: next claimable, and
+   skip this one while `rank` lists it as `parked`; a person setting Todo ends that.
 6. **Claim.** `inProgress`, assignee me, then `node $LOOP/agent-loop.mjs worktree add <id>
    <branch> --base <epic-branch>` (workspace mode: no `--base`). Non-zero: park with the output
    and stop the run. Epic PR open: `publish` without `landed`, so it shows what is in progress.
@@ -157,29 +161,32 @@ exist.
    lines and skills from ticket-loop.md, and with `mode: ticket` whether the config lists
    `requiredChecks` (the PR runs the full gate). It returns `{outcome, commit, pr, summary, questions,
    split, debt, gate, attempts, error}`. `stuck`: go to "When a commit or push fails
-   mid-run". `too_big`: hand `split` to the refine skill, `worktree remove <id>`, back to 1.
+   mid-run". `too_big`: hand `split` to the refine skill, `worktree remove <id>`, back to 0.
 8. **Research** when it returned `parked`, as
    [`deciding.md`](../../shared/references/deciding.md) says: one `meadow` per researchable
    question, in one message. With `--decide` and every question passing its rule: one `Decided`
    comment, then the implementer once more in the same worktree with `decisions` (question,
-   choice, reason, link), and on from its new return. Otherwise park (step 10) with her
+   choice, reason, link), and on from its new return. Otherwise park (step 11) with her
    comparisons.
-9. **Land.**
-   - Epic mode: `node $LOOP/agent-loop.mjs epic merge <id> "<commit>" --into <epic-branch>`.
-     Exit 3 (epic moved): one round with the implementer, "rebase onto <epic-branch>", then
-     merge again. Then `epic push`, file its `debt` (step 10), and `publish` with `landed`.
-     `publish` exits 3 when the PR was merged or closed: hand back, tell the user and stop. Any
-     other `publish` failure does not hold up the work: send the same data in the next pass.
-   - Workspace mode with `--auto-merge`: `node $LOOP/agent-merge.mjs merge <pr>`. Exit 4: one
-     fix round, merge again; still red, park with the PR. Exit 5 or 6: leave it open.
-10. **Hand back.**
-   - Landed: `inReview`; each `debt` item is a backlog ticket (search the title first); one
-     `Merged` (epic mode) or `Shipped` comment. When `publish` just created the PR: one `Epic PR
-     opened` comment on the epic.
-   - Parked: `blocked`, remove the ready label, clear the assignee, one `Parked` comment, with
-     the comparison for each researched question. Epic PR open: `publish` without `landed`.
-   - Always: `worktree remove <id>` and a ledger line `<id> | outcome | sha or PR | model |
-     attempts | researched, decided`. Back to 1.
+9. **Spec check.** On `shipped`, before Land, `melfi` compares the ticket's diff with the ticket
+   (workspace mode: its PR is open and not yet merged), as
+   [`spec-check.md`](references/spec-check.md) says. Findings still open after a fix round park it.
+10. **Land.**
+    - Epic mode: `node $LOOP/agent-loop.mjs epic merge <id> "<commit>" --into <epic-branch>`.
+      Exit 3 (epic moved): one round with the implementer, "rebase onto <epic-branch>", then
+      merge again. Then `epic push`, file its `debt` (step 11), and `publish` with `landed`.
+      `publish` exits 3 when the PR was merged or closed: hand back, tell the user and stop. Any
+      other `publish` failure does not hold up the work: send the same data in the next pass.
+    - Workspace mode with `--auto-merge`: `node $LOOP/agent-merge.mjs merge <pr>`. Exit 4: one
+      fix round, merge again; still red, park with the PR. Exit 5 or 6: leave it open.
+11. **Hand back.**
+    - Landed: `inReview`; each `debt` item is a backlog ticket (search the title first); one
+      `Merged` (epic mode) or `Shipped` comment. When `publish` just created the PR: one `Epic PR
+      opened` comment on the epic.
+    - Parked: `blocked`, remove the ready label, clear the assignee, one `Parked` comment, with
+      the comparison for each researched question. Epic PR open: `publish` without `landed`.
+    - Always: `worktree remove <id>` and a ledger line `<id> | outcome | sha or PR | model |
+      attempts | researched, decided`. Back to 0.
 
 ## When a commit or push fails mid-run
 
@@ -192,8 +199,8 @@ more, then handle its error as that step says. It fails:
 2. Keep the ticket claimed and its worktree as it is, since the work in it may be uncommitted.
    Do not park it, run `worktree remove`, claim another ticket or dispatch an implementer.
 3. Do the work that needs no commit: triage the other open tickets in scope, waiting ones
-   included, and run `refine` on each that is not ready or too big (step 5, with its mode's
-   limits).
+   included, and run `refine` on each that is not ready or too big (step 5, with its skip and
+   its mode's limits).
 4. Run the preflight again after each refined ticket, and every 15 minutes once none is left
    (a background `sleep 900`, never a tight loop).
 5. It passes: finish the failed step first. For `stuck`, dispatch the implementer again in the
@@ -207,14 +214,16 @@ changing the key, the signer, the remote or its credentials. Those are the user'
 
 ## Finish (epic mode)
 
-When rank exits 2 and a fresh `status` says `needsFinish` (step 0 has answered the open comments):
+When nothing is claimable (step 2) and a fresh `status` says `needsFinish` (step 0 has answered
+the open comments):
 
 1. Dispatch the implementer with `mode: finish`, the epic worktree, the branch, the PR, the
    merged and parked ticket ids, and every decision you made with `--decide`. It merges
    `origin/main`, runs the full gate and one review on the combined diff, and returns `{outcome,
    title, body, gate, questions, error}`. `stuck` goes the same way as for a ticket.
 2. Green: `epic push`, `publish` without `landed`, then `finish` with its title and body.
-   Tickets still parked or waiting: add `--draft-reason` naming them, and the PR stays a draft.
+   Tickets still parked, waiting, skipped or unclaimed: add `--draft-reason` naming them, and the
+   PR stays a draft.
    A `note` in the result means GitHub refused the draft switch, as in cloud sessions: tell the
    user to mark it ready. One `Epic PR finished` comment on the epic.
 3. Red after its fix round: push nothing, `finish --gate red --draft-reason "<gate>: <failure in
