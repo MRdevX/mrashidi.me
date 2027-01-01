@@ -41,7 +41,7 @@ jobs:
           ref: ${{ inputs.ref }}
 
       - name: Require Worker secrets
-        uses: MRdevX/workflows/actions/require-secrets@12bcee99320ec3723081d3a09730d214f973694c # v0.2.0
+        uses: MRdevX/workflows/actions/require-secrets@f5d27773e72a31464d7ecfdccb84bb12023fece0 # v0.5.0
         env:
           CONTENT_API_TOKEN: ${{ secrets.CONTENT_API_TOKEN }}
           CONTENT_API_READ_TOKEN: ${{ secrets.CONTENT_API_READ_TOKEN }}
@@ -51,7 +51,7 @@ jobs:
           required: CONTENT_API_TOKEN CONTENT_API_READ_TOKEN GH_API_TOKEN RESEND_API_TOKEN
 
       - name: Setup Node and pnpm
-        uses: MRdevX/workflows/actions/setup-node@12bcee99320ec3723081d3a09730d214f973694c # v0.2.0
+        uses: MRdevX/workflows/actions/setup-node@f5d27773e72a31464d7ecfdccb84bb12023fece0 # v0.5.0
         with:
           node-version-file: .node-version
 

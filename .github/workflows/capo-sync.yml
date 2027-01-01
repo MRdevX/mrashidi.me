@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   capo:
-    uses: MRdevX/workflows/.github/workflows/capo-sync.yml@0bffb3692a50fbb15f54722395c1167cc4180214 # v0.4.0
+    uses: MRdevX/workflows/.github/workflows/capo-sync.yml@f5d27773e72a31464d7ecfdccb84bb12023fece0 # v0.5.0
     with:
       command: node scripts/house-rules.mjs sync && node scripts/sync-capo-counts.mjs
       app-client-id: ${{ vars.CAPO_SYNC_APP_CLIENT_ID }}
